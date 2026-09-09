@@ -1,0 +1,64 @@
+<!-- Contenedor principal -->
+<div class="d-flex" style="height: 100vh;">
+
+  <!-- Sidebar -->
+  <nav class="sidebar" [class.active]="sidebarAbierto">
+    <div class="sidebar-header">
+      <img src="logotipo5.svg" alt="Logo" class="logo-img">
+      <button class="btn-toggle" (click)="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+      </button>
+    </div>
+    <ul class="menu-list">
+      <li><a href="#"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
+      <li><a href="#"><i class="fas fa-book"></i> Préstamos</a></li>
+      <li><a href="#"><i class="fas fa-folder-open"></i> Textos</a></li>
+      <li><a href="#"><i class="fas fa-users"></i> Usuarios</a></li>
+    </ul>
+  </nav>
+
+  <!-- Contenido principal -->
+  <div class="main-content">
+    <header class="topbar">
+      <span class="fecha">{{ fechaLiteral }}</span>
+      <div class="topbar-right">
+        <select class="form-select form-select-sm" style="width: 150px; margin-right: 15px;">
+          <option value="">Roles</option>
+        </select>
+        <img src="usuario.png" alt="Usuario" class="user-img-small" (click)="toggleUserMenu()">
+      </div>
+    </header>
+
+    <div class="content-area">
+      <router-outlet></router-outlet>
+    </div>
+  </div>
+</div>
+
+<!-- Modal B-3 (FUERA del contenedor flex) -->
+<div class="modal fade" [ngClass]="{'show d-block': mostrarModalB3}" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <button type="button" class="btn-close" (click)="toggleUserMenu()"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row align-items-center">
+          <div class="col-4 text-center">
+            <img src="usuario.png" alt="Foto" class="img-fluid rounded border mb-2" width="100" height="100">
+            <br>
+            <button class="btn btn-sm btn-outline-secondary">Cambiar foto</button>
+          </div>
+          <div class="col-8 d-flex align-items-center justify-content-center">
+            <p class="fw-bold mb-0">{{ usuarioConectado }}</p>
+          </div>
+        </div>
+        <div class="text-center mt-3">
+          <button class="btn btn-primary w-50" (click)="abrirLogin()">
+            {{ usuarioConectado === 'Invitado' ? 'Conectarse' : 'Desconectar' }}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
