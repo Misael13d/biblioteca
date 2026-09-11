@@ -1,3 +1,6 @@
+/* =========================================================
+   CONFIGURACIÓN GENERAL
+   ========================================================= */
 
 .sidebar,
 .main-content,
@@ -6,10 +9,9 @@
   box-sizing: border-box;
 }
 
-
-/* 
+/* =========================================================
    SIDEBAR
-*/
+   ========================================================= */
 
 .sidebar {
   width: 70px;
@@ -22,20 +24,31 @@
   flex-shrink: 0;
 }
 
+/* Sidebar abierto */
 .sidebar.active {
-  width: 250px;
+  width: 200px;
 }
+
+
+/* =========================================================
+   HEADER DEL SIDEBAR
+   ========================================================= */
 
 .sidebar-header {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;  /* Centra el contenido */
+  gap: 15px;                /* Separación entre logo y botón */
   padding: 15px;
   border-bottom: 1px solid rgba(255,255,255,0.1);
 }
 
+/* =========================================================
+   LOGO
+   ========================================================= */
+
 .logo-img {
-  max-height: 200px;
+  max-height: 180px;
   display: none;
 }
 
@@ -43,12 +56,17 @@
   display: block;
 }
 
+/* =========================================================
+   BOTÓN HAMBURGUESA
+   ========================================================= */
+
 .btn-toggle {
   background: none;
   border: none;
   color: #fff;
   font-size: 1.2rem;
   cursor: pointer;
+  padding: 5px;
 }
 
 
@@ -78,12 +96,14 @@
   color: #fff;
 }
 
+/* Iconos del menú */
 .menu-list li a i {
   margin-right: 15px;
   width: 20px;
   text-align: center;
 }
 
+/* Texto del menú */
 .menu-list li a span {
   opacity: 0;
   transition: opacity 0.2s;
@@ -95,12 +115,32 @@
 
 
 /* =========================================================
+   SIDEBAR COLAPSADO
+   ========================================================= */
+
+/* Ocultar texto */
+.sidebar:not(.active) .menu-list li a {
+  font-size: 0;
+  justify-content: center;
+  padding-left: 0;
+  padding-right: 0;
+}
+
+/* Mantener visibles los iconos */
+.sidebar:not(.active) .menu-list li a i {
+  font-size: 1rem;
+  margin-right: 0;
+  width: 20px;
+}
+
+
+/* =========================================================
    CONTENIDO PRINCIPAL
    ========================================================= */
 
 .main-content {
   flex-grow: 1;
-  background: #f4f6f9;
+  background: #cbd3dd;
   display: flex;
   flex-direction: column;
   min-width: 0;
@@ -112,38 +152,25 @@
    ========================================================= */
 
 .topbar {
-  background: #fff;
-  padding: 10px 20px;
-
-  /*
-   * Tres columnas:
-   * 1 = espacio izquierdo
-   * 2 = fecha
-   * 3 = roles + usuario
-   *
-   * Esto permite que la fecha quede
-   * exactamente en el centro.
-   */
+  background: #1e2a38;
+  padding: 17px 30px;
   display: grid;
   grid-template-columns: 1fr auto 1fr;
-
   align-items: center;
-
   border-bottom: 1px solid #ddd;
 }
 
 
-/* Fecha */
+/* =========================================================
+   FECHA
+   ========================================================= */
 
 .fecha {
   grid-column: 2;
   grid-row: 1;
-
   justify-self: center;
-
   font-size: 14px;
-  color: #333;
-
+  color: #fff;
   white-space: nowrap;
 }
 
@@ -155,17 +182,16 @@
 .topbar-right {
   grid-column: 3;
   grid-row: 1;
-
   justify-self: end;
-
   display: flex;
   align-items: center;
-
   gap: 10px;
 }
 
 
-/* Imagen del usuario */
+/* =========================================================
+   IMAGEN DEL USUARIO
+   ========================================================= */
 
 .user-img-small {
   width: 35px;
@@ -208,110 +234,142 @@
 }
 
 
-/* 
-   SIDEBAR COLAPSADO
-   */
+/* =========================================================
+   CONTENEDOR DEL USUARIO
+   ========================================================= */
 
-/* Ocultar el texto cuando el sidebar está colapsado */
-
-.sidebar:not(.active) .menu-list li a {
-  font-size: 0;
-
-  justify-content: center;
-
-  padding-left: 0;
-  padding-right: 0;
+.user-menu-container {
+  position: relative;
+  display: inline-block;
 }
 
 
-/*  visibles los iconos */
+/* =========================================================
+   DROPDOWN DEL USUARIO
+   ========================================================= */
 
-.sidebar:not(.active) .menu-list li a i {
-  font-size: 1rem;
-
-  margin-right: 0;
+.user-dropdown {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 10px;
+  width: 350px;
+  background: #fff;
+  border-radius: 8px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  z-index: 1000;
+  animation: fadeInDown 0.2s ease;
 }
 
 
-/* 
+/* =========================================================
+   FLECHA
+   ========================================================= */
+
+.dropdown-arrow {
+  position: absolute;
+  top: -8px;
+  right: 15px;
+  width: 0;
+  height: 0;
+  border-left: 8px solid transparent;
+  border-right: 8px solid transparent;
+  border-bottom: 8px solid #fff;
+}
+
+
+/* =========================================================
+   CONTENIDO
+   ========================================================= */
+
+.dropdown-content {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+
+/* =========================================================
+   ANIMACIÓN
+   ========================================================= */
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* =========================================================
+   BOTÓN CAMBIAR FOTO
+   ========================================================= */
+
+.btn-cambiar-foto {
+  font-size: 12px;
+  padding: 10px 8px;
+  line-height: 1.2;
+}
+
+
+/* =========================================================
    RESPONSIVE
- */
+   ========================================================= */
 
 @media (max-width: 768px) {
 
-
   .topbar {
     grid-template-columns: 1fr auto 1fr;
-
     padding: 10px;
     gap: 5px;
   }
 
-
   /* Fecha */
-
   .fecha {
     grid-column: 2;
-
     font-size: 11px;
-
     white-space: nowrap;
-
     overflow: hidden;
-
     text-overflow: ellipsis;
-
     max-width: 45vw;
   }
 
-
-  /* Roles  usuario */
-
+  /* Parte derecha */
   .topbar-right {
     grid-column: 3;
-
     justify-self: end;
-
     display: flex;
-
     flex-direction: row;
-
     align-items: center;
-
     gap: 6px;
-
     flex-shrink: 0;
   }
 
-
   /* Selector de roles */
-
   .topbar-right .form-select {
     width: 100px !important;
-
     margin-right: 0 !important;
   }
 
-
   /* Usuario */
-
   .user-img-small {
     width: 32px;
     height: 32px;
   }
 
-
   /* Contenido */
-
   .main-content {
     margin-left: 0;
   }
 }
 
 
-/* 
-   PANTALLAS MUY PEQUEÑAS
- */
+/* =========================================================
+   PANTALLAS PEQUEÑAS
+   ========================================================= */
 
 @media (max-width: 500px) {
 
@@ -320,26 +378,17 @@
     gap: 3px;
   }
 
-
-
   .fecha {
     font-size: 10px;
-
     max-width: 38vw;
   }
-
-
 
   .topbar-right .form-select {
     width: 85px !important;
   }
 
-
- 
-
   .user-img-small {
     width: 30px;
     height: 30px;
   }
-
 }

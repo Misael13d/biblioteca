@@ -1,30 +1,23 @@
-<div class="d-flex justify-content-center align-items-center vh-100 bg-light">
-  <div class="card shadow-sm" style="width: 400px;">
-    <div class="card-header bg-primary text-white">
-      <h5 class="mb-0">Conexión al sistema</h5>
-    </div>
-    <div class="card-body">
-      <div class="mb-3">
-        <label for="login" class="form-label">Usuario:</label>
-        <input type="text" class="form-control" id="login" [(ngModel)]="login" placeholder="Ingrese su usuario">
-      </div>
-      <div class="mb-3">
-        <label for="password" class="form-label">Password:</label>
-        <input type="password" class="form-control" id="password" [(ngModel)]="password" placeholder="Ingrese su contraseña">
-      </div>
+<div>
+  <div class="mb-3">
+    <label for="login" class="form-label">Usuario:</label>
+    <input type="text" class="form-control" id="login" [(ngModel)]="login" placeholder="Ingrese su usuario">
+  </div>
+  <div class="mb-3">
+    <label for="password" class="form-label">Password:</label>
+    <input type="password" class="form-control" id="password" [(ngModel)]="password" placeholder="Ingrese su contraseña">
+  </div>
 
-      <!-- Mensaje de error -->
-      <div *ngIf="errorMessage" class="alert alert-danger py-2">
-        {{ errorMessage }}
-      </div>
+  <!-- Mensaje de error -->
+  <div *ngIf="errorMessage" class="alert alert-danger py-2">
+    {{ errorMessage }}
+  </div>
 
-      <!-- Botones -->
-      <div class="d-flex justify-content-between">
-        <button class="btn btn-secondary" (click)="onCancel()">Cancelar</button>
-        <button class="btn btn-primary" (click)="onLogin()" [disabled]="loading">
-          {{ loading ? 'Conectando...' : 'Aceptar' }}
-        </button>
-      </div>
-    </div>
+  <!-- Botones -->
+  <div class="d-flex justify-content-between">
+    <button class="btn btn-secondary" (click)="onCancel()">Cancelar</button>
+    <button class="btn btn-primary" (click)="onLogin()" [disabled]="loading">
+      {{ loading ? 'Conectando...' : 'Aceptar' }}
+    </button>
   </div>
 </div>

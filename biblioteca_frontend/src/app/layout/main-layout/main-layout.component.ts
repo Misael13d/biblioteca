@@ -1,32 +1,30 @@
 import { Component, OnInit, HostListener } from '@angular/core';
 import { RouterOutlet, Router } from '@angular/router';
 import { CommonModule } from '@angular/common';
-
+import { LoginComponent } from '../../features/auth/login/login.component';
 
 @Component({
   selector: 'app-main-layout',
   standalone: true,
-  imports: [RouterOutlet, CommonModule],
+  imports: [RouterOutlet, CommonModule, LoginComponent],
   templateUrl: './main-layout.component.html',
   styleUrls: ['./main-layout.component.css']
 })
 export class MainLayoutComponent implements OnInit {
   fechaLiteral: string = '';
   mostrarModalB3: boolean = false;
+  mostrarModalLogin: boolean = false;
   usuarioConectado: string = 'Invitado';
-  sidebarAbierto: boolean = true; // Inicia ABIERTO
+  sidebarAbierto: boolean = true;
 
   constructor(private router: Router) {}
 
   ngOnInit(): void {
     this.generarFechaLiteral();
     this.obtenerUsuarioConectado();
-
-    // Verificar el tamaño inicial de la ventana
     this.sidebarAbierto = window.innerWidth > 768;
   }
 
-  // Alterna entre abierto y colapsado
   toggleSidebar() {
     this.sidebarAbierto = !this.sidebarAbierto;
   }
@@ -35,14 +33,26 @@ export class MainLayoutComponent implements OnInit {
     this.mostrarModalB3 = !this.mostrarModalB3;
   }
 
+  // Abre el modal de login (desde B-3)
   abrirLogin() {
     if (this.usuarioConectado !== 'Invitado') {
       localStorage.removeItem('token');
       localStorage.removeItem('login');
       this.usuarioConectado = 'Invitado';
+      this.mostrarModalB3 = false;
+      return;
     }
     this.mostrarModalB3 = false;
-    this.router.navigate(['/login']);
+    this.mostrarModalLogin = true;
+  }
+
+  cerrarModalLogin() {
+    this.mostrarModalLogin = false;
+  }
+
+  onLoginSuccess() {
+    this.mostrarModalLogin = false;
+    this.obtenerUsuarioConectado();
   }
 
   obtenerUsuarioConectado() {
@@ -61,7 +71,7 @@ export class MainLayoutComponent implements OnInit {
   }
 
   @HostListener('window:resize')
-    onResize() {
+  onResize() {
     this.sidebarAbierto = window.innerWidth > 768;
   }
 }

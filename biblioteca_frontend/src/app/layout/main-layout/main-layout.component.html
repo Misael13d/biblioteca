@@ -4,7 +4,7 @@
   <!-- Sidebar -->
   <nav class="sidebar" [class.active]="sidebarAbierto">
     <div class="sidebar-header">
-      <img src="logotipo5.svg" alt="Logo" class="logo-img">
+      <img src="logotipo10.svg" alt="Logo" class="logo-img">
       <button class="btn-toggle" (click)="toggleSidebar()">
         <i class="fas fa-bars"></i>
       </button>
@@ -19,45 +19,66 @@
 
   <!-- Contenido principal -->
   <div class="main-content">
+  
     <header class="topbar">
       <span class="fecha">{{ fechaLiteral }}</span>
       <div class="topbar-right">
         <select class="form-select form-select-sm" style="width: 150px; margin-right: 15px;">
           <option value="">Roles</option>
         </select>
-        <img src="usuario.png" alt="Usuario" class="user-img-small" (click)="toggleUserMenu()">
+
+        <!-- Contenedor relativo para el icono y el dropdown -->
+        <div class="user-menu-container">
+          <img src="usuario.png" alt="Usuario" class="user-img-small" (click)="toggleUserMenu()">
+
+          <!-- Dropdown B-3 debajo del icono -->
+          <div class="user-dropdown" *ngIf="mostrarModalB3">
+            <div class="dropdown-arrow"></div>
+            <div class="dropdown-content">
+              <!-- Cuerpo del modal original -->
+              <div class="p-3">
+                <div class="row align-items-center">
+                  <!-- Columna izquierda: Foto y botón cambiar foto -->
+                  <div class="col-4 text-center">
+                    <img src="usuario.png" alt="Foto Usuario" class="img-fluid rounded border mb-2" width="88" height="88">
+                    <br>
+                    <button class="btn btn-outline-secondary btn-cambiar-foto">Cambiar foto</button>
+                  </div>
+                  <!-- Columna derecha: Nombre del usuario -->
+                  <div class="col-8 d-flex align-items-center justify-content-center">
+                    <p class="fw-bold mb-0">{{ usuarioConectado }}</p>
+                  </div>
+                </div>
+                <!-- Botón Conectarse centrado abajo -->
+                <div class="text-center mt-3">
+                  <button class="btn btn-primary w-50" (click)="abrirLogin()">
+                    {{ usuarioConectado === 'Invitado' ? 'Conectarse' : 'Desconectar' }}
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </header>
 
+    <!-- Área de contenido -->
     <div class="content-area">
       <router-outlet></router-outlet>
     </div>
   </div>
 </div>
 
-<!-- Modal B-3 (FUERA del contenedor flex) -->
-<div class="modal fade" [ngClass]="{'show d-block': mostrarModalB3}" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+<!-- Modal de Login (B-3.1)  -->
+<div class="modal fade" [ngClass]="{'show d-block': mostrarModalLogin}" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
   <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
     <div class="modal-content">
       <div class="modal-header">
-        <button type="button" class="btn-close" (click)="toggleUserMenu()"></button>
+        <h5 class="modal-title">Conexión al sistema</h5>
+        <button type="button" class="btn-close" (click)="cerrarModalLogin()"></button>
       </div>
       <div class="modal-body">
-        <div class="row align-items-center">
-          <div class="col-4 text-center">
-            <img src="usuario.png" alt="Foto" class="img-fluid rounded border mb-2" width="100" height="100">
-            <br>
-            <button class="btn btn-sm btn-outline-secondary">Cambiar foto</button>
-          </div>
-          <div class="col-8 d-flex align-items-center justify-content-center">
-            <p class="fw-bold mb-0">{{ usuarioConectado }}</p>
-          </div>
-        </div>
-        <div class="text-center mt-3">
-          <button class="btn btn-primary w-50" (click)="abrirLogin()">
-            {{ usuarioConectado === 'Invitado' ? 'Conectarse' : 'Desconectar' }}
-          </button>
-        </div>
+        <app-login (loginSuccess)="onLoginSuccess()" (cancel)="cerrarModalLogin()"></app-login>
       </div>
     </div>
   </div>
