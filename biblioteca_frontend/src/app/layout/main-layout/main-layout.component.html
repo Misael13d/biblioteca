@@ -51,9 +51,11 @@
                 </div>
                 <!-- Botón Conectarse centrado abajo -->
                 <div class="text-center mt-3">
-                  <button class="btn btn-primary w-50" (click)="abrirLogin()">
-                    {{ usuarioConectado === 'Invitado' ? 'Conectarse' : 'Desconectar' }}
-                  </button>
+                  <div class="text-center mt-3">
+                    <button class="btn btn-primary w-50" (click)="onBotonConectar()">
+                      {{ usuarioConectado === 'Invitado' ? 'Conectarse' : 'Desconectar' }}
+                    </button>
+                  </div>
                 </div>
               </div>
             </div>
@@ -70,7 +72,7 @@
 </div>
 
 <!-- Modal de Login (B-3.1)  -->
-<div class="modal fade" [ngClass]="{'show d-block': mostrarModalLogin}" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+<div class="modal fade show d-block" *ngIf="mostrarModalLogin" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
   <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
     <div class="modal-content">
       <div class="modal-header">
@@ -79,6 +81,25 @@
       </div>
       <div class="modal-body">
         <app-login (loginSuccess)="onLoginSuccess()" (cancel)="cerrarModalLogin()"></app-login>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal de Confirmación de Desconexión -->
+<div class="modal fade show d-block" *ngIf="mostrarModalDesconectar" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
+    <div class="modal-content">
+      <div class="modal-header">
+    
+        <button type="button" class="btn-close" (click)="cerrarModalDesconectar()"></button>
+      </div>
+      <div class="modal-body text-center">
+        <p class="mb-4">¿Está seguro que desea desconectarse?</p>
+        <div class="d-flex justify-content-center gap-3">
+          <button class="btn btn-secondary" (click)="cerrarModalDesconectar()">Cancelar</button>
+          <button class="btn btn-danger" (click)="confirmarDesconexion()">Desconectar</button>
+        </div>
       </div>
     </div>
   </div>

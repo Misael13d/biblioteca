@@ -1,11 +1,22 @@
 <div>
   <div class="mb-3">
     <label for="login" class="form-label">Usuario:</label>
-    <input type="text" class="form-control" id="login" [(ngModel)]="login" placeholder="Ingrese su usuario">
+    <input type="text" 
+          class="form-control" 
+          [class.is-invalid]="errorMessage && !login.trim()"
+          id="login" 
+          [(ngModel)]="login" 
+          placeholder="Ingrese su usuario">
   </div>
+
   <div class="mb-3">
     <label for="password" class="form-label">Password:</label>
-    <input type="password" class="form-control" id="password" [(ngModel)]="password" placeholder="Ingrese su contraseña">
+    <input type="password" 
+          class="form-control" 
+          [class.is-invalid]="errorMessage && !password.trim()"
+          id="password" 
+          [(ngModel)]="password" 
+          placeholder="Ingrese su contraseña">
   </div>
 
   <!-- Mensaje de error -->

@@ -7,7 +7,6 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
-import org.springframework.security.authentication.BadCredentialsException;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -45,29 +44,21 @@ public class AuthController {
 
     @PostMapping("/login")
     public ResponseEntity<AuthResponseDTO> login(@Valid @RequestBody LoginRequestDTO loginDTO) {
-        try {
-            Authentication authentication = authenticationManager.authenticate(
-                    new UsernamePasswordAuthenticationToken(loginDTO.getLogin(), loginDTO.getPassword())
-            );
 
-            String token = jwtUtils.generateToken(authentication.getName());
+        Authentication authentication = authenticationManager.authenticate(
+                new UsernamePasswordAuthenticationToken(loginDTO.getLogin(), loginDTO.getPassword())
+        );
 
-            AuthResponseDTO response = AuthResponseDTO.builder()
-                    .login(authentication.getName())
-                    .message("Inicio de sesión exitoso.")
-                    .jwt(token)
-                    .status(true)
-                    .build();
+        String token = jwtUtils.generateToken(authentication.getName());
 
-            return ResponseEntity.ok(response);
+        AuthResponseDTO response = AuthResponseDTO.builder()
+                .login(authentication.getName())
+                .message("Inicio de sesión exitoso.")
+                .jwt(token)
+                .status(true)
+                .build();
 
-        } catch (BadCredentialsException e) {
-            AuthResponseDTO response = AuthResponseDTO.builder()
-                    .message("Usuario o contraseña incorrectos.")
-                    .status(false)
-                    .build();
-            return ResponseEntity.status(HttpStatus.UNAUTHORIZED).body(response);
-        }
+        return ResponseEntity.ok(response);
     }
 
     @PostMapping("/register")

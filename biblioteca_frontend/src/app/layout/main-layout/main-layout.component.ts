@@ -16,6 +16,7 @@ export class MainLayoutComponent implements OnInit {
   mostrarModalLogin: boolean = false;
   usuarioConectado: string = 'Invitado';
   sidebarAbierto: boolean = true;
+  mostrarModalDesconectar: boolean = false;
 
   constructor(private router: Router) {}
 
@@ -33,17 +34,34 @@ export class MainLayoutComponent implements OnInit {
     this.mostrarModalB3 = !this.mostrarModalB3;
   }
 
-  // Abre el modal de login (desde B-3)
-  abrirLogin() {
+  // Abre el modal de login desde B-3
+  onBotonConectar() {
     if (this.usuarioConectado !== 'Invitado') {
-      localStorage.removeItem('token');
-      localStorage.removeItem('login');
-      this.usuarioConectado = 'Invitado';
       this.mostrarModalB3 = false;
-      return;
+      this.mostrarModalDesconectar = true;
+    } else {
+      this.mostrarModalB3 = false;
+      this.mostrarModalLogin = true;
     }
+  }
+
+  // Abre el modal de login
+  abrirLogin() {
     this.mostrarModalB3 = false;
     this.mostrarModalLogin = true;
+  }
+
+  // Cierra el modal de confirmación 
+  cerrarModalDesconectar() {
+    this.mostrarModalDesconectar = false;
+  }
+
+  // Confirma y ejecuta la desconexión
+  confirmarDesconexion() {
+    localStorage.removeItem('token');
+    localStorage.removeItem('login');
+    this.usuarioConectado = 'Invitado';
+    this.mostrarModalDesconectar = false;
   }
 
   cerrarModalLogin() {

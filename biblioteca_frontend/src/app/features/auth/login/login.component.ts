@@ -39,8 +39,9 @@ export class LoginComponent {
           this.errorMessage = response.message;
         }
       },
-      error: () => {
-        this.errorMessage = 'Usuario o contraseña incorrectos.';
+      error: (error) => {
+        // backend
+        this.errorMessage = error?.error?.message || error?.message
         this.loading = false;
       },
       complete: () => {

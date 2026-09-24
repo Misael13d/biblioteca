@@ -319,6 +319,14 @@
    RESPONSIVE
    ========================================================= */
 
+@media (max-width: 950px){
+    /* Selector de roles */
+  .topbar-right .form-select {
+    width: 100px !important;
+    margin-right: 0 !important;
+  }
+}
+
 @media (max-width: 768px) {
 
   .topbar {
