@@ -1,12 +1,15 @@
 import { Component, OnInit, HostListener } from '@angular/core';
-import { RouterOutlet, Router } from '@angular/router';
+import { RouterOutlet, Router, RouterLink } from '@angular/router';   // ← Agrega RouterLink
 import { CommonModule } from '@angular/common';
+import { FormsModule } from '@angular/forms';
 import { LoginComponent } from '../../features/auth/login/login.component';
+import { AuthService } from '../../features/auth/auth.service';
+import { RolDTO, MenuDTO } from '../../core/models/api-response.model';
 
 @Component({
   selector: 'app-main-layout',
   standalone: true,
-  imports: [RouterOutlet, CommonModule, LoginComponent],
+  imports: [RouterOutlet, CommonModule, FormsModule, LoginComponent, RouterLink],
   templateUrl: './main-layout.component.html',
   styleUrls: ['./main-layout.component.css']
 })
@@ -14,27 +17,46 @@ export class MainLayoutComponent implements OnInit {
   fechaLiteral: string = '';
   mostrarModalB3: boolean = false;
   mostrarModalLogin: boolean = false;
+  mostrarModalDesconectar: boolean = false;
   usuarioConectado: string = 'Invitado';
   sidebarAbierto: boolean = true;
-  mostrarModalDesconectar: boolean = false;
 
-  constructor(private router: Router) {}
+  // NUEVAS PROPIEDADES
+  roles: RolDTO[] = [];
+  rolSeleccionado: number | null = null;
+  menus: MenuDTO[] = [];
+  rolesAbierto: boolean = false;
+
+  constructor(
+    private router: Router,
+    private authService: AuthService
+  ) {}
 
   ngOnInit(): void {
     this.generarFechaLiteral();
     this.obtenerUsuarioConectado();
     this.sidebarAbierto = window.innerWidth > 768;
+
+    // Si el usuario ya estaba logueado, cargar sus roles
+    if (this.usuarioConectado !== 'Invitado') {
+      this.cargarRoles();
+    }
   }
 
+  // ============================
+  // SIDEBAR
+  // ============================
   toggleSidebar() {
     this.sidebarAbierto = !this.sidebarAbierto;
   }
 
+  // ============================
+  // DROPDOWN DE USUARIO (B-3)
+  // ============================
   toggleUserMenu() {
     this.mostrarModalB3 = !this.mostrarModalB3;
   }
 
-  // Abre el modal de login desde B-3
   onBotonConectar() {
     if (this.usuarioConectado !== 'Invitado') {
       this.mostrarModalB3 = false;
@@ -45,41 +67,80 @@ export class MainLayoutComponent implements OnInit {
     }
   }
 
-  // Abre el modal de login
   abrirLogin() {
     this.mostrarModalB3 = false;
     this.mostrarModalLogin = true;
-  }
-
-  // Cierra el modal de confirmación 
-  cerrarModalDesconectar() {
-    this.mostrarModalDesconectar = false;
-  }
-
-  // Confirma y ejecuta la desconexión
-  confirmarDesconexion() {
-    localStorage.removeItem('token');
-    localStorage.removeItem('login');
-    this.usuarioConectado = 'Invitado';
-    this.mostrarModalDesconectar = false;
   }
 
   cerrarModalLogin() {
     this.mostrarModalLogin = false;
   }
 
+  cerrarModalDesconectar() {
+    this.mostrarModalDesconectar = false;
+  }
+
+  confirmarDesconexion() {
+    localStorage.removeItem('token');
+    localStorage.removeItem('username');
+    localStorage.removeItem('user');
+    localStorage.removeItem('cedula');
+    localStorage.removeItem('fecha');
+    this.usuarioConectado = 'Invitado';
+    this.roles = [];
+    this.menus = [];
+    this.rolSeleccionado = null;
+    this.mostrarModalDesconectar = false;
+  }
+
+  // ============================
+  // LOGIN / ROLES / MENUS
+  // ============================
   onLoginSuccess() {
     this.mostrarModalLogin = false;
     this.obtenerUsuarioConectado();
+    this.cargarRoles();
   }
 
   obtenerUsuarioConectado() {
-    const login = localStorage.getItem('login');
-    if (login) {
-      this.usuarioConectado = login;
+    const user = localStorage.getItem('user');
+    if (user) {
+      this.usuarioConectado = user;
+    } else {
+      this.usuarioConectado = 'Invitado';
     }
   }
 
+  cargarRoles() {
+    this.authService.obtenerRoles().subscribe({
+      next: (data) => {
+        this.roles = data;
+        // Seleccionar automáticamente el primer rol
+        if (this.roles.length > 0) {
+          this.cambiarRol(this.roles[0].codr);
+        }
+      },
+      error: (err) => {
+        console.error('Error al cargar roles:', err);
+      }
+    });
+  }
+
+  cambiarRol(codr: number) {
+    this.rolSeleccionado = codr;
+    this.authService.obtenerMenus(codr).subscribe({
+      next: (data) => {
+        this.menus = data;
+      },
+      error: (err) => {
+        console.error('Error al cargar menús:', err);
+      }
+    });
+  }
+
+  // ============================
+  // FECHA LITERAL
+  // ============================
   generarFechaLiteral() {
     const meses = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio',
                    'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
@@ -92,4 +153,51 @@ export class MainLayoutComponent implements OnInit {
   onResize() {
     this.sidebarAbierto = window.innerWidth > 768;
   }
+
+    // Propiedad para controlar el estado de cada submenú
+    menuAbierto: { [key: number]: boolean } = {};
+
+  // Método para alternar cada submenú
+  toggleMenu(codm: number): void {
+    if (!this.sidebarAbierto) {
+      this.sidebarAbierto = true;
+    }
+    this.menuAbierto[codm] = !this.menuAbierto[codm];
+  }
+
+  obtenerIconoMenu(nombre: string): string {
+    const iconos: { [key: string]: string } = {
+      'Sistema':   'fa-cogs',
+      'Cliente':   'fa-user-friends',
+      'Prestamos':    'fa-hand-holding',
+      'Reportes':  'fa-chart-bar',
+      'Almacen':   'fa-boxes'
+    };
+    return iconos[nombre] || 'fa-folder'; 
+  }
+
+  get rolSeleccionadoNombre(): string {
+    const rol = this.roles.find(r => r.codr === this.rolSeleccionado);
+    return rol ? rol.nombre : '';
+  }
+
+  toggleRoles() {
+    this.rolesAbierto = !this.rolesAbierto;
+  }
+
+  seleccionarRol(codr: number) {
+    this.cambiarRol(codr);
+    this.rolesAbierto = false;
+  }
+
+  @HostListener('document:click', ['$event'])
+    onDocumentClick(event: MouseEvent) {
+      const target = event.target as HTMLElement;
+      if (!target.closest('.roles-dropdown')) {
+        this.rolesAbierto = false;
+      }
+      if (!target.closest('.user-menu-container')) {
+        this.mostrarModalB3 = false;
+      }
+    }
 }

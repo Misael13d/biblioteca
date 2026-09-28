@@ -8,8 +8,9 @@ import lombok.Getter;
 @AllArgsConstructor
 @Builder
 public class AuthResponseDTO {
-    private String login;
-    private String message;
-    private String jwt;
-    private boolean status;
+    private String fecha;
+    private String cedula;
+    private String user;
+    private String token;
+    private String username;
 }

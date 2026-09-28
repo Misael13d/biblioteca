@@ -9,6 +9,7 @@
   box-sizing: border-box;
 }
 
+
 /* =========================================================
    SIDEBAR
    ========================================================= */
@@ -24,9 +25,8 @@
   flex-shrink: 0;
 }
 
-/* Sidebar abierto */
 .sidebar.active {
-  width: 200px;
+  width: 180px;
 }
 
 
@@ -37,24 +37,26 @@
 .sidebar-header {
   display: flex;
   align-items: center;
-  justify-content: center;  /* Centra el contenido */
-  gap: 15px;                /* Separación entre logo y botón */
-  padding: 15px;
-  border-bottom: 1px solid rgba(255,255,255,0.1);
+  justify-content: center;
+  gap: 15px;
+  padding: 20px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
+
 
 /* =========================================================
    LOGO
    ========================================================= */
 
 .logo-img {
-  max-height: 180px;
+  max-height: 170px;
   display: none;
 }
 
 .sidebar.active .logo-img {
   display: block;
 }
+
 
 /* =========================================================
    BOTÓN HAMBURGUESA
@@ -66,7 +68,7 @@
   color: #fff;
   font-size: 1.2rem;
   cursor: pointer;
-  padding: 5px;
+  padding: 0px;
 }
 
 
@@ -92,18 +94,16 @@
 }
 
 .menu-list li a:hover {
-  background: rgba(255,255,255,0.1);
+  background: rgba(255, 255, 255, 0.1);
   color: #fff;
 }
 
-/* Iconos del menú */
 .menu-list li a i {
   margin-right: 15px;
   width: 20px;
   text-align: center;
 }
 
-/* Texto del menú */
 .menu-list li a span {
   opacity: 0;
   transition: opacity 0.2s;
@@ -115,22 +115,104 @@
 
 
 /* =========================================================
+   ITEM DEL MENÚ CON DESPLEGABLE
+   ========================================================= */
+
+.menu-item > a {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.menu-item > a span {
+  flex-grow: 1;
+}
+
+.menu-item > a .arrow {
+  margin-left: auto;
+  margin-right: 0;
+  padding-left: 15px;
+  font-size: 0.80rem;
+  transition: transform 0.9s;
+}
+
+
+/* =========================================================
+   SUBMENÚ (DESPLEGABLE)
+   ========================================================= */
+
+.submenu {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  background: rgba(0, 0, 0, 0.15);
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease, opacity 0.5s ease;
+  opacity: 0;
+}
+
+.submenu.open {
+  max-height: 500px;
+  opacity: 1;
+}
+
+.submenu li a {
+  padding: 10px 15px 10px 65px;
+  font-size: 0.9rem;
+  color: #ccc;
+  display: block;
+  text-decoration: none;
+}
+
+.submenu li a:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+
+/* =========================================================
    SIDEBAR COLAPSADO
    ========================================================= */
 
-/* Ocultar texto */
+/* Ocultar texto y centrar cada opción */
 .sidebar:not(.active) .menu-list li a {
-  font-size: 0;
-  justify-content: center;
-  padding-left: 0;
-  padding-right: 0;
+    justify-content: center;
+    padding-left: 0;
+    padding-right: 0;
 }
 
-/* Mantener visibles los iconos */
+/* Mantener únicamente el icono centrado */
 .sidebar:not(.active) .menu-list li a i {
-  font-size: 1rem;
-  margin-right: 0;
-  width: 20px;
+    font-size: 1rem;
+    margin-right: 0;
+    width: 20px;
+    min-width: 20px;
+    text-align: center;
+}
+
+/* Ocultar completamente el texto */
+.sidebar:not(.active) .menu-list li a span {
+    display: none;
+}
+
+/* Eliminar completamente las flechas al colapsar */
+.sidebar:not(.active) .menu-item > a .arrow {
+    display: none;
+}
+
+/* Ocultar completamente los submenús */
+.sidebar:not(.active) .submenu {
+    display: none;
+}
+
+/* Evitar que los elementos del submenú se desplacen */
+.sidebar:not(.active) .submenu li a {
+    padding: 0;
+    justify-content: center;
 }
 
 
@@ -160,24 +242,14 @@
   border-bottom: 1px solid #ddd;
 }
 
-
-/* =========================================================
-   FECHA
-   ========================================================= */
-
 .fecha {
   grid-column: 2;
   grid-row: 1;
   justify-self: center;
-  font-size: 14px;
+  font-size: 15px;
   color: #fff;
   white-space: nowrap;
 }
-
-
-/* =========================================================
-   PARTE DERECHA DE LA BARRA
-   ========================================================= */
 
 .topbar-right {
   grid-column: 3;
@@ -219,7 +291,7 @@
 .modal-content {
   background-color: #fff;
   border-radius: 8px;
-  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
   border: none;
 }
 
@@ -235,18 +307,13 @@
 
 
 /* =========================================================
-   CONTENEDOR DEL USUARIO
+   DROPDOWN DEL USUARIO
    ========================================================= */
 
 .user-menu-container {
   position: relative;
   display: inline-block;
 }
-
-
-/* =========================================================
-   DROPDOWN DEL USUARIO
-   ========================================================= */
 
 .user-dropdown {
   position: absolute;
@@ -256,15 +323,10 @@
   width: 350px;
   background: #fff;
   border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
   z-index: 1000;
   animation: fadeInDown 0.2s ease;
 }
-
-
-/* =========================================================
-   FLECHA
-   ========================================================= */
 
 .dropdown-arrow {
   position: absolute;
@@ -277,20 +339,10 @@
   border-bottom: 8px solid #fff;
 }
 
-
-/* =========================================================
-   CONTENIDO
-   ========================================================= */
-
 .dropdown-content {
   overflow: hidden;
   border-radius: 8px;
 }
-
-
-/* =========================================================
-   ANIMACIÓN
-   ========================================================= */
 
 @keyframes fadeInDown {
   from {
@@ -316,11 +368,90 @@
 
 
 /* =========================================================
+   DROPDOWN DE ROLES
+   ========================================================= */
+
+.roles-dropdown {
+  position: relative;
+  margin-right: 15px;
+}
+
+.roles-trigger {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #fff;
+  color: #1e2a38;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 6px;
+  padding: 6px 12px;
+  min-width: 160px;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: background 0.2s;
+  font-weight: 500;
+}
+
+.roles-trigger:hover {
+  background: #fff;
+}
+
+.roles-trigger span {
+  flex-grow: 1;
+  text-align: left;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.roles-trigger .arrow {
+  font-size: 0.7rem;
+  transition: transform 0.2s;
+}
+
+/* Lista desplegable */
+.roles-list {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  margin-top: 6px;
+  min-width: 180px;
+  background: #1e2a38;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  list-style: none;
+  padding: 5px 0;
+  margin: 6px 0 0 0;
+  z-index: 1001;
+  animation: fadeInDown 0.2s ease;
+}
+
+.roles-list li {
+  padding: 8px 15px;
+  color: #ddd;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+
+.roles-list li:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: #fff;
+}
+
+.roles-list li.active {
+  background: rgba(255, 255, 255, 0.15);
+  color: #fff;
+  font-weight: 600;
+}
+
+/* =========================================================
    RESPONSIVE
    ========================================================= */
 
-@media (max-width: 950px){
-    /* Selector de roles */
+@media (max-width: 950px) {
   .topbar-right .form-select {
     width: 100px !important;
     margin-right: 0 !important;
@@ -335,7 +466,6 @@
     gap: 5px;
   }
 
-  /* Fecha */
   .fecha {
     grid-column: 2;
     font-size: 11px;
@@ -345,7 +475,6 @@
     max-width: 45vw;
   }
 
-  /* Parte derecha */
   .topbar-right {
     grid-column: 3;
     justify-self: end;
@@ -356,28 +485,20 @@
     flex-shrink: 0;
   }
 
-  /* Selector de roles */
   .topbar-right .form-select {
     width: 100px !important;
     margin-right: 0 !important;
   }
 
-  /* Usuario */
   .user-img-small {
     width: 32px;
     height: 32px;
   }
 
-  /* Contenido */
   .main-content {
     margin-left: 0;
   }
 }
-
-
-/* =========================================================
-   PANTALLAS PEQUEÑAS
-   ========================================================= */
 
 @media (max-width: 500px) {
 

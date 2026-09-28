@@ -24,27 +24,30 @@ public class GlobalExceptionHandler {
     }
 
     //manejo de error de credenciales
-    @ExceptionHandler(MethodArgumentNotValidException.class)
-    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public ErrorResponse handleGenericException(MethodArgumentNotValidException ex) {
-        log.error("Error no controlado: ", ex);
-        return new ErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR.value(), "Los campos son obligatios");
+    @ExceptionHandler(value = MethodArgumentNotValidException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorResponse handleNoSuchElementException(MethodArgumentNotValidException ex) {
+        return new ErrorResponse(HttpStatus.NOT_FOUND.value(), "Los campos son obligatios");
     }
 
-    //manejo de error usuario no existe
-    @ExceptionHandler(UsernameNotFoundException.class)
-    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public ErrorResponse handleGenericException(UsernameNotFoundException ex) {
-        log.error("Error no controlado: ", ex);
-        return new ErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR.value(), "Credenciales incorrectas, o el usuario no existe");
+//    //manejo de error usuario no exist
+
+    @ExceptionHandler(value = UsernameNotFoundException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorResponse handleNoSuchElementException(UsernameNotFoundException ex) {
+        return new ErrorResponse(HttpStatus.NOT_FOUND.value(), "Credenciales incorrectas, o el usuario no existe");
     }
 
-    //manejo de error de credenciales
-    @ExceptionHandler(BadCredentialsException.class)
-    @ResponseStatus(HttpStatus.INTERNAL_SERVER_ERROR)
-    public ErrorResponse handleGenericException(BadCredentialsException ex) {
-        log.error("Error no controlado: ", ex);
-        return new ErrorResponse(HttpStatus.INTERNAL_SERVER_ERROR.value(), "Credenciales incorrectas, o el usuario no existe");
+    @ExceptionHandler(value = BadCredentialsException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorResponse handleNoSuchElementException(BadCredentialsException ex) {
+        return new ErrorResponse(HttpStatus.NOT_FOUND.value(), "Credenciales incorrectas, o el usuario no existe");
+    }
+
+    @ExceptionHandler(value = RuntimeException.class)
+    @ResponseStatus(HttpStatus.NOT_FOUND)
+    public ErrorResponse handleNoSuchElementException(RuntimeException ex) {
+        return new ErrorResponse(HttpStatus.NOT_FOUND.value(), ex.getMessage());
     }
 
 }

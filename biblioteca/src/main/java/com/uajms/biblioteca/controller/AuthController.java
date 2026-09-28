@@ -1,7 +1,8 @@
 package com.uajms.biblioteca.controller;
 
-
+import com.uajms.biblioteca.model.DatosE;
 import com.uajms.biblioteca.model.PersonasE;
+import com.uajms.biblioteca.repository.DatosRepo;
 import com.uajms.biblioteca.repository.PersonasRepo;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
@@ -9,6 +10,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.Authentication;
+import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
@@ -21,7 +23,7 @@ import com.uajms.biblioteca.security.jwt.JwtUtils;
 
 import jakarta.validation.Valid;
 
-
+import java.time.LocalDate;
 
 @RestController
 @RequestMapping("/auth")
@@ -42,6 +44,9 @@ public class AuthController {
     @Autowired
     private JwtUtils jwtUtils;
 
+    @Autowired
+    private DatosRepo datosRepo;
+
     @PostMapping("/login")
     public ResponseEntity<AuthResponseDTO> login(@Valid @RequestBody LoginRequestDTO loginDTO) {
 
@@ -49,13 +54,39 @@ public class AuthController {
                 new UsernamePasswordAuthenticationToken(loginDTO.getLogin(), loginDTO.getPassword())
         );
 
-        String token = jwtUtils.generateToken(authentication.getName());
+        // Obtener el usuario completo desde la BD
+        UsuariosE usuario = usuariosRepo.findByLogin(authentication.getName())
+                .orElseThrow(() -> new UsernameNotFoundException("Usuario no encontrado"));
 
+        // Obtener la persona asociada al usuario
+        PersonasE persona = usuario.getPersona();
+
+        // nombre completo
+        StringBuilder userBuilder = new StringBuilder();
+        userBuilder.append(persona.getNombre());
+        if (persona.getAp() != null && !persona.getAp().isEmpty()) {
+            userBuilder.append(" ").append(persona.getAp());
+        }
+        if (persona.getAm() != null && !persona.getAm().isEmpty()) {
+            userBuilder.append(" ").append(persona.getAm());
+        }
+        String nombreCompleto = userBuilder.toString();
+
+        // Obtener la cédula desde la tabla DATOS
+        String cedula = datosRepo.findByPersona_Codper(persona.getCodper())
+                .map(d -> d.getCi().toString())
+                .orElse("");
+
+        // Generar el token JWT
+        String token = jwtUtils.generateToken(usuario.getLogin());
+
+        // Construir la respuesta con los campos requeridos
         AuthResponseDTO response = AuthResponseDTO.builder()
-                .login(authentication.getName())
-                .message("Inicio de sesión exitoso.")
-                .jwt(token)
-                .status(true)
+                .fecha(LocalDate.now().toString())
+                .cedula(cedula)
+                .user(nombreCompleto)
+                .token(token)
+                .username(usuario.getLogin())
                 .build();
 
         return ResponseEntity.ok(response);
@@ -64,16 +95,23 @@ public class AuthController {
     @PostMapping("/register")
     public ResponseEntity<AuthResponseDTO> register(@Valid @RequestBody RegisterRequestDTO registerDTO) {
 
-        // Verificar si el login ya existe
+        //Verificar que el login no exista
         if (usuariosRepo.existsByLogin(registerDTO.getLogin())) {
-            AuthResponseDTO response = AuthResponseDTO.builder()
-                    .message("El nombre de usuario ya está registrado.")
-                    .status(false)
-                    .build();
-            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(response);
+            throw new RuntimeException("El login ya está registrado.");
         }
 
-        // Crear la persona CON codper manual
+        //Verificar que el codper no exista
+        if (personasRepo.existsById(registerDTO.getCodper())) {
+            throw new RuntimeException("El código de persona ya existe.");
+        }
+
+        //Verificar que la cédula no exista
+        Integer cedula = Integer.parseInt(registerDTO.getCedula());
+        if (datosRepo.existsById(cedula)) {
+            throw new RuntimeException("La cédula ya está registrada.");
+        }
+
+        //Crear la persona
         PersonasE persona = PersonasE.builder()
                 .codper(registerDTO.getCodper())
                 .nombre(registerDTO.getNombre())
@@ -87,7 +125,15 @@ public class AuthController {
 
         personasRepo.save(persona);
 
-        // Crear el usuario
+        //Crear el registro en DATOS
+        DatosE datos = DatosE.builder()
+                .ci(cedula)
+                .persona(persona)
+                .build();
+
+        datosRepo.save(datos);
+
+        //Crear el usuario
         UsuariosE nuevoUsuario = UsuariosE.builder()
                 .login(registerDTO.getLogin())
                 .password(passwordEncoder.encode(registerDTO.getPassword()))
@@ -100,10 +146,11 @@ public class AuthController {
         String token = jwtUtils.generateToken(nuevoUsuario.getLogin());
 
         AuthResponseDTO response = AuthResponseDTO.builder()
-                .login(nuevoUsuario.getLogin())
-                .message("Usuario registrado con éxito.")
-                .jwt(token)
-                .status(true)
+                .fecha(LocalDate.now().toString())
+                .cedula(registerDTO.getCedula())
+                .user(registerDTO.getNombre())
+                .token(token)
+                .username(nuevoUsuario.getLogin())
                 .build();
 
         return ResponseEntity.status(HttpStatus.CREATED).body(response);

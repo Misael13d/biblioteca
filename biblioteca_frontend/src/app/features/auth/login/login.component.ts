@@ -23,25 +23,35 @@ export class LoginComponent {
   constructor(private authService: AuthService) {}
 
   onLogin() {
-    if (!this.login || !this.password) {
-      this.errorMessage = 'Por favor ingrese usuario y contraseña.';
+    const loginLimpio = this.login?.trim();
+    const passwordLimpio = this.password?.trim();
+
+    if (!loginLimpio) {
+      this.errorMessage = 'El campo Usuario es obligatorio.';
       return;
     }
 
+    if (!passwordLimpio) {
+      this.errorMessage = 'El campo Password es obligatorio.';
+      return;
+    }
+
+    this.errorMessage = '';
     this.loading = true;
-    this.authService.login(this.login, this.password).subscribe({
+
+    this.authService.login(loginLimpio, passwordLimpio).subscribe({
       next: (response) => {
-        if (response.status) {
-          localStorage.setItem('token', response.jwt);
-          localStorage.setItem('login', response.login);
-          this.loginSuccess.emit();
-        } else {
-          this.errorMessage = response.message;
-        }
+        // guardar los nuevos campos en localstorage
+        localStorage.setItem('token', response.token);
+        localStorage.setItem('username', response.username);
+        localStorage.setItem('user', response.user);
+        localStorage.setItem('cedula', response.cedula);
+        localStorage.setItem('fecha', response.fecha);
+
+        this.loginSuccess.emit();
       },
       error: (error) => {
-        // backend
-        this.errorMessage = error?.error?.message || error?.message
+        this.errorMessage = error?.error?.message || error?.error?.error
         this.loading = false;
       },
       complete: () => {

@@ -2,20 +2,33 @@
 <div class="d-flex" style="height: 100vh;">
 
   <!-- Sidebar -->
-  <nav class="sidebar" [class.active]="sidebarAbierto">
-    <div class="sidebar-header">
-      <img src="logotipo10.svg" alt="Logo" class="logo-img">
-      <button class="btn-toggle" (click)="toggleSidebar()">
-        <i class="fas fa-bars"></i>
-      </button>
-    </div>
-    <ul class="menu-list">
-      <li><a href="#"><i class="fas fa-tachometer-alt"></i> Dashboard</a></li>
-      <li><a href="#"><i class="fas fa-book"></i> Préstamos</a></li>
-      <li><a href="#"><i class="fas fa-folder-open"></i> Textos</a></li>
-      <li><a href="#"><i class="fas fa-users"></i> Usuarios</a></li>
-    </ul>
-  </nav>
+    <nav class="sidebar" [class.active]="sidebarAbierto">
+      <div class="sidebar-header">
+        <img src="logotipo10.svg" alt="Logo" class="logo-img">
+        <button class="btn-toggle" (click)="toggleSidebar()">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+       <ul class="menu-list">
+          <li class="menu-item" 
+              *ngFor="let menu of menus" 
+              [class.open]="menuAbierto[menu.codm]">
+            
+            <a (click)="toggleMenu(menu.codm)">
+              <i class="fas" [ngClass]="obtenerIconoMenu(menu.nombre)"></i>
+              <span>{{ menu.nombre }}</span>
+              <i class="fas arrow" 
+                [ngClass]="menuAbierto[menu.codm] ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+            </a>
+            
+            <ul class="submenu" [class.open]="menuAbierto[menu.codm]">
+              <li *ngFor="let proceso of menu.procesos">
+                <a [routerLink]="proceso.enlace">{{ proceso.nombre }}</a>
+              </li>
+            </ul>
+          </li>
+        </ul>
+    </nav>
 
   <!-- Contenido principal -->
   <div class="main-content">
@@ -23,9 +36,25 @@
     <header class="topbar">
       <span class="fecha">{{ fechaLiteral }}</span>
       <div class="topbar-right">
-        <select class="form-select form-select-sm" style="width: 150px; margin-right: 15px;">
-          <option value="">Roles</option>
-        </select>
+        <!-- Roles -->
+        <div class="roles-dropdown" [class.open]="rolesAbierto">
+          <button class="roles-trigger" (click)="$event.stopPropagation(); toggleRoles()">
+            <span>{{ rolSeleccionadoNombre || 'Roles' }}</span>
+            <i class="fas arrow" 
+              [ngClass]="rolesAbierto ? 'fa-chevron-up' : 'fa-chevron-down'"></i>
+          </button>
+
+          <ul class="roles-list"
+            *ngIf="roles.length > 0 && rolesAbierto"
+            (click)="$event.stopPropagation()">
+
+            <li *ngFor="let rol of roles" 
+                [class.active]="rol.codr === rolSeleccionado"
+                (click)="seleccionarRol(rol.codr)">
+              {{ rol.nombre }}
+            </li>
+          </ul>
+        </div>
 
         <!-- Contenedor relativo para el icono y el dropdown -->
         <div class="user-menu-container">
@@ -51,11 +80,9 @@
                 </div>
                 <!-- Botón Conectarse centrado abajo -->
                 <div class="text-center mt-3">
-                  <div class="text-center mt-3">
                     <button class="btn btn-primary w-50" (click)="onBotonConectar()">
                       {{ usuarioConectado === 'Invitado' ? 'Conectarse' : 'Desconectar' }}
                     </button>
-                  </div>
                 </div>
               </div>
             </div>

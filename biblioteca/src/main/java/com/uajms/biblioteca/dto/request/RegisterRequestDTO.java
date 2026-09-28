@@ -28,4 +28,7 @@ public class RegisterRequestDTO {
     private String genero;
 
     private Integer codper;
+
+    @NotBlank(message = "La cédula es obligatoria.")
+    private String cedula;
 }
