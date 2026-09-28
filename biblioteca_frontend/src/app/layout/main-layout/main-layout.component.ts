@@ -80,18 +80,20 @@ export class MainLayoutComponent implements OnInit {
     this.mostrarModalDesconectar = false;
   }
 
-  confirmarDesconexion() {
-    localStorage.removeItem('token');
-    localStorage.removeItem('username');
-    localStorage.removeItem('user');
-    localStorage.removeItem('cedula');
-    localStorage.removeItem('fecha');
-    this.usuarioConectado = 'Invitado';
-    this.roles = [];
-    this.menus = [];
-    this.rolSeleccionado = null;
-    this.mostrarModalDesconectar = false;
-  }
+confirmarDesconexion() {
+  localStorage.removeItem('token');
+  localStorage.removeItem('username');
+  localStorage.removeItem('user');
+  localStorage.removeItem('cedula');
+  localStorage.removeItem('fecha');
+  
+  this.usuarioConectado = 'Invitado';
+  this.roles = [];
+  this.menus = [];
+  this.rolSeleccionado = null;
+  this.mostrarModalDesconectar = false;
+  this.router.navigate(['/']);
+}
 
   // ============================
   // LOGIN / ROLES / MENUS
