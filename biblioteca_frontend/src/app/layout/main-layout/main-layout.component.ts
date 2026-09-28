@@ -133,6 +133,15 @@ confirmarDesconexion() {
     this.authService.obtenerMenus(codr).subscribe({
       next: (data) => {
         this.menus = data;
+
+        // Verificar si la ruta actual sigue permitida con el nuevo rol
+        const urlActual = this.router.url;  
+        const rutasPermitidas = this.menus.flatMap(m => m.procesos.map(p => p.enlace));
+
+        // Si la URL actual no está en las rutas permitidas navegar a la raíz
+        if (urlActual !== '/' && !rutasPermitidas.includes(urlActual)) {
+          this.router.navigate(['/']);
+        }
       },
       error: (err) => {
         console.error('Error al cargar menús:', err);
