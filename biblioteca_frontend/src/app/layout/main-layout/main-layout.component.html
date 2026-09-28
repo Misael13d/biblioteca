@@ -23,7 +23,11 @@
             
             <ul class="submenu" [class.open]="menuAbierto[menu.codm]">
               <li *ngFor="let proceso of menu.procesos">
-                <a [routerLink]="proceso.enlace">{{ proceso.nombre }}</a>
+                <a
+                  [routerLink]="proceso.enlace"
+                  routerLinkActive="active">
+                  {{ proceso.nombre }}
+                </a>
               </li>
             </ul>
           </li>

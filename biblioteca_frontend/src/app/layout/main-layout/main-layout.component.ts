@@ -1,5 +1,5 @@
 import { Component, OnInit, HostListener } from '@angular/core';
-import { RouterOutlet, Router, RouterLink } from '@angular/router';   // ← Agrega RouterLink
+import { RouterOutlet, Router, RouterLink, RouterLinkActive } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { LoginComponent } from '../../features/auth/login/login.component';
@@ -9,7 +9,7 @@ import { RolDTO, MenuDTO } from '../../core/models/api-response.model';
 @Component({
   selector: 'app-main-layout',
   standalone: true,
-  imports: [RouterOutlet, CommonModule, FormsModule, LoginComponent, RouterLink],
+  imports: [RouterOutlet, CommonModule, FormsModule, LoginComponent, RouterLink, RouterLinkActive],
   templateUrl: './main-layout.component.html',
   styleUrls: ['./main-layout.component.css']
 })
