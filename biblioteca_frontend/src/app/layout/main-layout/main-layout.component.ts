@@ -86,6 +86,7 @@ confirmarDesconexion() {
   localStorage.removeItem('user');
   localStorage.removeItem('cedula');
   localStorage.removeItem('fecha');
+  localStorage.removeItem('rutasPermitidas');
   
   this.usuarioConectado = 'Invitado';
   this.roles = [];
@@ -134,11 +135,14 @@ confirmarDesconexion() {
       next: (data) => {
         this.menus = data;
 
-        // Verificar si la ruta actual sigue permitida con el nuevo rol
-        const urlActual = this.router.url;  
+        // Extraer todas las rutas permitidas
         const rutasPermitidas = this.menus.flatMap(m => m.procesos.map(p => p.enlace));
+        
+        // Guardar en localStorage para que el guard lo use
+        localStorage.setItem('rutasPermitidas', JSON.stringify(rutasPermitidas));
 
-        // Si la URL actual no está en las rutas permitidas navegar a la raíz
+        // Verificar si la URL actual sigue permitida con el nuevo rol
+        const urlActual = this.router.url;
         if (urlActual !== '/' && !rutasPermitidas.includes(urlActual)) {
           this.router.navigate(['/']);
         }

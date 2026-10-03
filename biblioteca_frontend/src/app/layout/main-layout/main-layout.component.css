@@ -86,7 +86,7 @@
 .menu-list li a {
   display: flex;
   align-items: center;
-  color: #ddd;
+  color: #ddddddb7;
   text-decoration: none;
   padding: 12px 15px;
   white-space: nowrap;
