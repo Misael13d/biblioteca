@@ -1,9 +1,15 @@
 package com.uajms.biblioteca.controller;
 
+import com.uajms.biblioteca.dto.request.LoginRequestDTO;
+import com.uajms.biblioteca.dto.request.RegisterRequestDTO;
+import com.uajms.biblioteca.dto.response.AuthResponseDTO;
 import com.uajms.biblioteca.model.DatosE;
 import com.uajms.biblioteca.model.PersonasE;
+import com.uajms.biblioteca.model.UsuariosE;
 import com.uajms.biblioteca.repository.DatosRepo;
 import com.uajms.biblioteca.repository.PersonasRepo;
+import com.uajms.biblioteca.repository.UsuariosRepo;
+import com.uajms.biblioteca.security.jwt.JwtUtils;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -14,16 +20,9 @@ import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 
-import com.uajms.biblioteca.model.UsuariosE;
-import com.uajms.biblioteca.dto.response.AuthResponseDTO;
-import com.uajms.biblioteca.dto.request.LoginRequestDTO;
-import com.uajms.biblioteca.dto.request.RegisterRequestDTO;
-import com.uajms.biblioteca.repository.UsuariosRepo;
-import com.uajms.biblioteca.security.jwt.JwtUtils;
-
 import jakarta.validation.Valid;
 
-import java.time.LocalDate;
+import java.time.LocalDate; //para la fecha
 
 @RestController
 @RequestMapping("/auth")
@@ -80,13 +79,15 @@ public class AuthController {
         // Generar el token JWT
         String token = jwtUtils.generateToken(usuario.getLogin());
 
-        // Construir la respuesta con los campos requeridos
+        // respuesta para el localstarage
         AuthResponseDTO response = AuthResponseDTO.builder()
-                .fecha(LocalDate.now().toString())
+                .fecha(LocalDate.now().toString()) //para la fecha
                 .cedula(cedula)
                 .user(nombreCompleto)
                 .token(token)
                 .username(usuario.getLogin())
+                .foto(persona.getFoto())
+                .codper(persona.getCodper())
                 .build();
 
         return ResponseEntity.ok(response);
@@ -95,25 +96,23 @@ public class AuthController {
     @PostMapping("/register")
     public ResponseEntity<AuthResponseDTO> register(@Valid @RequestBody RegisterRequestDTO registerDTO) {
 
-        //Verificar que el login no exista
+        //verificar que el login no exista
         if (usuariosRepo.existsByLogin(registerDTO.getLogin())) {
             throw new RuntimeException("El login ya está registrado.");
         }
 
-        //Verificar que el codper no exista
-        if (personasRepo.existsById(registerDTO.getCodper())) {
-            throw new RuntimeException("El código de persona ya existe.");
-        }
-
-        //Verificar que la cédula no exista
+        //verificar que la cedula no exista
         Integer cedula = Integer.parseInt(registerDTO.getCedula());
         if (datosRepo.existsById(cedula)) {
             throw new RuntimeException("La cédula ya está registrada.");
         }
 
-        //Crear la persona
+        //generar CODPER automaticamente
+        Integer nuevoCodper = personasRepo.findMaxCodper() + 1;
+
+        //crear la persona con el codper generado
         PersonasE persona = PersonasE.builder()
-                .codper(registerDTO.getCodper())
+                .codper(nuevoCodper)
                 .nombre(registerDTO.getNombre())
                 .ap(registerDTO.getAp())
                 .am(registerDTO.getAm())
@@ -125,7 +124,7 @@ public class AuthController {
 
         personasRepo.save(persona);
 
-        //Crear el registro en DATOS
+        //crear el registro en DATOS
         DatosE datos = DatosE.builder()
                 .ci(cedula)
                 .persona(persona)
@@ -133,7 +132,7 @@ public class AuthController {
 
         datosRepo.save(datos);
 
-        //Crear el usuario
+        //crear el usuario
         UsuariosE nuevoUsuario = UsuariosE.builder()
                 .login(registerDTO.getLogin())
                 .password(passwordEncoder.encode(registerDTO.getPassword()))

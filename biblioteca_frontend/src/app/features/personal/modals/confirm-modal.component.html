@@ -1,0 +1,32 @@
+<div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
+    <div class="modal-content">
+
+      <div class="modal-header">
+        <h5 class="modal-title">{{ titulo }}</h5>
+      </div>
+
+      <div class="modal-body text-center">
+
+        <p class="mb-4">{{ mensaje }}</p>
+
+        <div class="d-flex justify-content-center gap-3">
+          <button class="btn btn-secondary" (click)="onCancelar()" *ngIf="!soloAceptar">
+            {{ textoCancelar }}
+          </button>
+          <button class="btn" 
+                  [ngClass]="{
+                    'btn-danger': tipo === 'danger',
+                    'btn-success': tipo === 'success',
+                    'btn-warning': tipo === 'warning',
+                    'btn-info': tipo === 'info'
+                  }"
+                  (click)="onConfirmar()">
+            {{ textoConfirmar }}
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

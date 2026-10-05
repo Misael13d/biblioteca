@@ -47,6 +47,8 @@ export class LoginComponent {
         localStorage.setItem('user', response.user);
         localStorage.setItem('cedula', response.cedula);
         localStorage.setItem('fecha', response.fecha);
+        localStorage.setItem('foto', response.foto || '');
+        localStorage.setItem('codper', response.codper.toString());
 
         this.loginSuccess.emit();
       },

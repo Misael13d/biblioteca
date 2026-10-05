@@ -1,0 +1,69 @@
+<div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 500px;">
+    <div class="modal-content">
+
+      <!-- Encabezado -->
+      <div class="modal-header">
+        <h5 class="modal-title">
+          {{ esAsignar ? 'Asignar Datos de Acceso' : 'Modificar Datos de Acceso' }}
+        </h5>
+      </div>
+
+      <!-- Cuerpo -->
+      <div class="modal-body">
+
+        <!-- Datos de la persona (solo lectura) -->
+        <div class="mb-3">
+          <p class="fw-bold mb-0">{{ nombreCompleto }}</p>
+        </div>
+
+        <!-- Login -->
+        <div class="mb-2 row">
+          <label class="col-sm-5 col-form-label">Nombre del Usuario:</label>
+          <div class="col-sm-7">
+            <input type="text" 
+                   class="form-control form-control-sm" 
+                   [(ngModel)]="login"
+                   [readonly]="!esAsignar"
+                   [class.bg-light]="!esAsignar">
+          </div>
+        </div>
+
+        <!-- Password -->
+        <div class="mb-2 row">
+          <label class="col-sm-5 col-form-label">Password:</label>
+          <div class="col-sm-7">
+            <input type="password" 
+                   class="form-control form-control-sm" 
+                   [(ngModel)]="password">
+          </div>
+        </div>
+
+        <!-- Repetir Password -->
+        <div class="mb-2 row">
+          <label class="col-sm-5 col-form-label">Repetir Password:</label>
+          <div class="col-sm-7">
+            <input type="password" 
+                   class="form-control form-control-sm" 
+                   [(ngModel)]="repetirPassword">
+          </div>
+        </div>
+
+        <!-- Error interno -->
+        <div *ngIf="errorMessage" class="alert alert-danger py-2 mt-3 mb-0">
+          {{ errorMessage }}
+        </div>
+
+      </div>
+
+      <!-- Pie -->
+      <div class="modal-footer justify-content-center">
+        <button class="btn btn-secondary" (click)="onCancelar()">Cancelar</button>
+        <button class="btn btn-primary" (click)="onGuardar()">
+          {{ esAsignar ? 'Guardar' : 'Modificar' }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

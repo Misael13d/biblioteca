@@ -36,14 +36,15 @@
 
 .sidebar-header {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   justify-content: center;
-  gap: 15px;
-  padding: 20px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  gap: 10px;
+  padding: 12px;
 }
 
-
+.btn-toggle {
+  margin-top: -5px;
+}
 /* =========================================================
    LOGO
    ========================================================= */
@@ -68,7 +69,8 @@
   color: #fff;
   font-size: 1.2rem;
   cursor: pointer;
-  padding: 0px;
+  padding: 0px;           /* ← empuja el botón a la derecha */
+  margin-top: 10px; 
 }
 
 
@@ -470,7 +472,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 770px) {
 
   .topbar {
     grid-template-columns: 1fr auto 1fr;

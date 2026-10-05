@@ -13,4 +13,6 @@ public class AuthResponseDTO {
     private String user;
     private String token;
     private String username;
+    private String foto;
+    private Integer codper;
 }

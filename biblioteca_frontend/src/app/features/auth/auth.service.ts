@@ -39,4 +39,14 @@ export class AuthService {
       'Authorization': `Bearer ${token}`
     });
   }
+
+  //cambiar la foto del usuario logueado
+  cambiarFoto(archivo: File): Observable<any> {
+    const formData = new FormData();
+    formData.append('archivo', archivo);
+
+    return this.http.post(`${this.apiUrl}/usuario/foto`, formData, {
+      headers: this.getAuthHeaders()
+    });
+  }
 }

@@ -1,0 +1,83 @@
+<div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 550px;">
+    <div class="modal-content" id="print-area">
+
+      <!--encabezado -->
+      <div class="modal-header">
+        <h5 class="modal-title">Datos del Personal</h5>
+        <button type="button" class="btn-close" (click)="onCerrar()"></button>
+      </div>
+
+      <div class="modal-body">
+
+        <!--foto -->
+        <div class="text-center mb-3">
+          <img [src]="getFotoUrl(personal.foto)" 
+               alt="Foto" 
+               class="rounded-circle border"
+               width="120" height="120">
+        </div>
+
+        <!-- nombre -->
+        <h5 class="text-center mb-4">
+          {{ personal.nombre }} {{ personal.ap || '' }} {{ personal.am || '' }}
+        </h5>
+
+        <!-- datos -->
+        <table class="table table-sm table-borderless">
+          <tbody>
+            <tr>
+              <td class="fw-bold" style="width: 40%;">Código de Persona:</td>
+              <td>{{ personal.codper }}</td>
+            </tr>
+            <tr>
+              <td class="fw-bold">Cédula:</td>
+              <td>{{ personal.cedula || '—' }}</td>
+            </tr>
+            <tr>
+              <td class="fw-bold">Género:</td>
+              <td>{{ personal.genero === 'M' ? 'Masculino' : 'Femenino' }}</td>
+            </tr>
+            <tr>
+              <td class="fw-bold">Tipo de Personal:</td>
+              <td>{{ personal.tipoper === 'A' ? 'Administrativo' : 'Público' }}</td>
+            </tr>
+            <tr>
+              <td class="fw-bold">Estado:</td>
+              <td>
+                {{ personal.estado === 1 ? 'Activo' : 'Inactivo' }}
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-bold">Teléfonos:</td>
+              <td>
+                <span *ngIf="personal.telefonos && personal.telefonos.length > 0">
+                  <div *ngFor="let tel of personal.telefonos">{{ tel }}</div>
+                </span>
+                <span *ngIf="!personal.telefonos || personal.telefonos.length === 0">—</span>
+              </td>
+            </tr>
+            <tr>
+              <td class="fw-bold">Usuario de Acceso:</td>
+              <td>
+                <span *ngIf="personal.tieneAcceso">{{ personal.login }}</span>
+                <span *ngIf="!personal.tieneAcceso">Sin acceso</span>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+
+      </div>
+
+      <div class="modal-footer justify-content-center">
+        <button class="btn btn-secondary" (click)="onCerrar()">
+          <i class="fas fa-times"></i> Cerrar
+        </button>
+        <button class="btn btn-primary" (click)="onImprimir()">
+          <i class="fas fa-print"></i> Imprimir
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

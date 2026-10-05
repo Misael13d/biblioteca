@@ -20,12 +20,18 @@ export class MainLayoutComponent implements OnInit {
   mostrarModalDesconectar: boolean = false;
   usuarioConectado: string = 'Invitado';
   sidebarAbierto: boolean = true;
-
-  // NUEVAS PROPIEDADES
   roles: RolDTO[] = [];
   rolSeleccionado: number | null = null;
   menus: MenuDTO[] = [];
   rolesAbierto: boolean = false;
+  fotoUsuario: string = 'usuario.png';
+
+  mostrarMensaje: boolean = false;
+  tituloMensaje: string = '';
+  textoMensaje: string = '';
+  tipoMensaje: 'danger' | 'success' | 'warning' | 'info' = 'success';
+  soloAceptarMensaje: boolean = true;
+  
 
   constructor(
     private router: Router,
@@ -80,21 +86,26 @@ export class MainLayoutComponent implements OnInit {
     this.mostrarModalDesconectar = false;
   }
 
-confirmarDesconexion() {
-  localStorage.removeItem('token');
-  localStorage.removeItem('username');
-  localStorage.removeItem('user');
-  localStorage.removeItem('cedula');
-  localStorage.removeItem('fecha');
-  localStorage.removeItem('rutasPermitidas');
-  
-  this.usuarioConectado = 'Invitado';
-  this.roles = [];
-  this.menus = [];
-  this.rolSeleccionado = null;
-  this.mostrarModalDesconectar = false;
-  this.router.navigate(['/']);
-}
+  confirmarDesconexion() {
+    localStorage.removeItem('token');
+    localStorage.removeItem('username');
+    localStorage.removeItem('user');
+    localStorage.removeItem('cedula');
+    localStorage.removeItem('fecha');
+    localStorage.removeItem('foto');
+    localStorage.removeItem('rutasPermitidas');
+    localStorage.removeItem('codper');  
+    
+    
+    this.usuarioConectado = 'Invitado';
+    this.fotoUsuario = 'usuario.png';
+    this.roles = [];
+    this.menus = [];
+    this.rolSeleccionado = null;
+    this.mostrarModalDesconectar = false;
+    this.mostrarMensaje = false;
+    this.router.navigate(['/']);
+  }
 
   // ============================
   // LOGIN / ROLES / MENUS
@@ -107,10 +118,18 @@ confirmarDesconexion() {
 
   obtenerUsuarioConectado() {
     const user = localStorage.getItem('user');
+    const foto = localStorage.getItem('foto');
+
     if (user) {
       this.usuarioConectado = user;
     } else {
       this.usuarioConectado = 'Invitado';
+    }
+
+    if (foto && foto.trim() !== '') {
+      this.fotoUsuario = `http://localhost:8080/uploads/${foto}?_=${Date.now()}`;
+    } else {
+      this.fotoUsuario = 'usuario.png';
     }
   }
 
@@ -215,4 +234,40 @@ confirmarDesconexion() {
         this.mostrarModalB3 = false;
       }
     }
+
+  // cambio de foto del usuario logueado
+  onCambiarFoto(event: any) {
+    const archivo: File = event.target.files[0];
+    if (!archivo) return;
+
+    // Validar extensión
+    const nombre = archivo.name.toLowerCase();
+    if (!nombre.endsWith('.jpg') && !nombre.endsWith('.jpeg') && !nombre.endsWith('.png')) {
+      this.mostrarMensajeModal('Error', 'Solo se permiten archivos .jpg, .jpeg o .png.', 'danger');
+      return;
+    }
+
+    this.authService.cambiarFoto(archivo).subscribe({
+      next: (respuesta: any) => {
+        localStorage.setItem('foto', respuesta.foto);
+        this.fotoUsuario = `http://localhost:8080/uploads/${respuesta.foto}?_=${Date.now()}`;
+        this.mostrarMensajeModal('Éxito', 'Foto actualizada correctamente.', 'success');
+      },
+      error: (err) => {
+        this.mostrarMensajeModal('Error', err?.error?.message || 'Error al cambiar la foto.', 'danger');
+      }
+    });
+  }
+
+  // Mostrar mensaje (éxito, error o info) usando el modal
+  mostrarMensajeModal(titulo: string, texto: string, tipo: 'danger' | 'success' | 'warning' | 'info') {
+    this.tituloMensaje = titulo;
+    this.textoMensaje = texto;
+    this.tipoMensaje = tipo;
+    this.mostrarMensaje = true;
+  }
+
+  cerrarMensajeModal() {
+    this.mostrarMensaje = false;
+  }
 }

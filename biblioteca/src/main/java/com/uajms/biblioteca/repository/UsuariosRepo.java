@@ -10,4 +10,6 @@ public interface UsuariosRepo extends JpaRepository<UsuariosE, String> {
     Optional<UsuariosE> findByLogin(String login);
 
     boolean existsByLogin(String login);
+
+    Optional<UsuariosE> findByPersona_Codper(Integer codper);
 }

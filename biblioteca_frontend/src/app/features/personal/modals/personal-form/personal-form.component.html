@@ -1,0 +1,135 @@
+<div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 550px;">
+    <div class="modal-content">
+
+      <!-- Encabezado -->
+      <div class="modal-header">
+        <h5 class="modal-title">
+          {{ modo === 'crear' ? 'Adicionar Nueva Persona' : 'Modificar Datos del Personal' }}
+        </h5>
+      </div>
+
+      <!-- Cuerpo -->
+      <div class="modal-body">
+
+        <!-- ci -->
+        <div class="mb-2 row">
+          <label class="col-sm-4 col-form-label">Cédula:</label>
+          <div class="col-sm-8">
+            <input type="text" class="form-control form-control-sm" [(ngModel)]="cedula">
+          </div>
+        </div>
+
+        <!-- Nombre -->
+        <div class="mb-2 row">
+          <label class="col-sm-4 col-form-label">Nombre:</label>
+          <div class="col-sm-8">
+            <input type="text" class="form-control form-control-sm" [(ngModel)]="nombre">
+          </div>
+        </div>
+
+        <!-- ap -->
+        <div class="mb-2 row">
+          <label class="col-sm-4 col-form-label">Ap. Paterno:</label>
+          <div class="col-sm-8">
+            <input type="text" class="form-control form-control-sm" [(ngModel)]="ap">
+          </div>
+        </div>
+
+        <!-- am -->
+        <div class="mb-2 row">
+          <label class="col-sm-4 col-form-label">Ap. Materno:</label>
+          <div class="col-sm-8">
+            <input type="text" class="form-control form-control-sm" [(ngModel)]="am">
+          </div>
+        </div>
+
+        <!-- genero -->
+        <div class="mb-2 row">
+          <label class="col-sm-4 col-form-label">Género:</label>
+          <div class="col-sm-8 d-flex gap-3 align-items-center">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="genero" 
+                     value="M" [(ngModel)]="genero" id="generoM">
+              <label class="form-check-label" for="generoM">Masculino</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="genero" 
+                     value="F" [(ngModel)]="genero" id="generoF">
+              <label class="form-check-label" for="generoF">Femenino</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tipo Personal -->
+        <div class="mb-2 row">
+          <label class="col-sm-4 col-form-label">Tipo Personal:</label>
+          <div class="col-sm-8">
+            <select class="form-select form-select-sm" [(ngModel)]="tipoper">
+              <option value="A">Administrativo</option>
+              <option value="P">Público</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Foto -->
+        <div class="mb-2 row">
+          <label class="col-sm-4 col-form-label">Foto:</label>
+          <div class="col-sm-8 d-flex gap-2">
+            <input type="text" class="form-control form-control-sm" 
+                   [value]="nombreArchivoFoto || foto || ''" readonly>
+            <label class="btn btn-outline-secondary btn-sm mb-0">
+              Browse
+              <input type="file" hidden accept=".jpg,.jpeg,.png" (change)="onFileSelected($event)">
+            </label>
+          </div>
+        </div>
+
+        <!-- telefono -->
+        <div class="mb-2 row">
+            <label class="col-sm-4 col-form-label">Número Teléfono:</label>
+            <div class="col-sm-8">
+
+                <!-- lista de telefonos-->
+                <div *ngFor="let tel of telefonos; let i = index; trackBy: trackByIndex" 
+                        class="d-flex gap-2 mb-1">
+                    <input type="text" 
+                            class="form-control form-control-sm" 
+                            [(ngModel)]="telefonos[i]"
+                            (input)="soloNumerosInput($event, i)"
+                            maxlength="15">
+                    <button class="btn btn-sm btn-outline-danger" 
+                            type="button"
+                            (click)="eliminarTelefono(i)">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+
+                <!-- Botón + debajo -->
+                <button class="btn btn-sm btn-outline-success mt-1" 
+                        type="button"
+                        (click)="agregarTelefono()">
+                <i class="fas fa-plus"></i>
+                </button>
+
+            </div>
+        </div>
+
+        <!--errores del forntend -->
+        <div *ngIf="errorMessage" class="alert alert-danger py-2 mt-2 mb-0">
+          {{ errorMessage }}
+        </div>
+
+      </div>
+
+      <!-- botonees eliminar -->
+      <div class="modal-footer justify-content-center">
+        <button class="btn btn-secondary" (click)="onCancelar()">Cancelar</button>
+        <button class="btn btn-primary" (click)="onGuardar()">
+          {{ modo === 'crear' ? 'Guardar' : 'Modificar' }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>
