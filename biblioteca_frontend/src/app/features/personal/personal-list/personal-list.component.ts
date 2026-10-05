@@ -199,16 +199,16 @@ export class PersonalListComponent implements OnInit {
               next: () => {
                 this.mostrarFormModal = false;
                 this.cargarListado();
-                this.mostrarMensajeExito('Persona registrada correctamente.');
+                this.mostrarMensajeExito('Persona registrada correctamente');
               },
               error: (err) => {
-                this.mostrarMensajeExito('Persona registrada, pero la foto no se pudo subir.');
+                this.mostrarMensajeExito('Persona registrada, pero la foto no se pudo subir');
               }
             });
           } else {
             this.mostrarFormModal = false;
             this.cargarListado();
-            this.mostrarMensajeExito('Persona registrada correctamente.');
+            this.mostrarMensajeExito('Persona registrada correctamente');
           }
         },
         error: (err) => {
@@ -227,18 +227,18 @@ export class PersonalListComponent implements OnInit {
               next: () => {
                 this.mostrarFormModal = false;
                 this.cargarListado();
-                this.mostrarMensajeExito('Persona modificada correctamente.');
+                this.mostrarMensajeExito('Persona modificada correctamente');
               },
               error: () => {
                 this.mostrarFormModal = false;
                 this.cargarListado();
-                this.mostrarMensajeExito('Persona modificada, pero la foto no se pudo actualizar.');
+                this.mostrarMensajeExito('Persona modificada, pero la foto no se pudo actualizar');
               }
             });
           } else {
             this.mostrarFormModal = false;
             this.cargarListado();
-            this.mostrarMensajeExito('Persona modificada correctamente.');
+            this.mostrarMensajeExito('Persona modificada correctamente');
           }
         },
         error: (err) => {
@@ -311,7 +311,7 @@ export class PersonalListComponent implements OnInit {
   }
 
 
-  // Eliminar (baja lógica)
+  // Eliminar
   onEliminar(persona: PersonalDTO) {
     this.abrirConfirmacion(
       'Eliminar Personal',

@@ -29,6 +29,5 @@ public class PersonalCreateDTO {
 
     private String foto;
 
-    // Lista de teléfonos
     private List<String> telefonos;
 }

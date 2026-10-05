@@ -148,7 +148,7 @@ public class PersonalController {
         // generar el siguiente CODPER
         Integer nuevoCodper = personasRepo.findMaxCodper() + 1;
 
-        // crear la persona
+        // crear la persona datos en la tapla PERSONA
         PersonasE persona = PersonasE.builder()
                 .codper(nuevoCodper)
                 .nombre(dto.getNombre())
@@ -162,7 +162,7 @@ public class PersonalController {
 
         personasRepo.save(persona);
 
-        // guardar la cédula en DATOS
+        // guardar la cédula en la tabla DATOS
         DatosE datos = DatosE.builder()
                 .ci(cedula)
                 .persona(persona)
@@ -170,7 +170,7 @@ public class PersonalController {
 
         datosRepo.save(datos);
 
-        // guardar los teléfonos
+        // guardar los teléfonos en la tabla TELEFONOS
         if (dto.getTelefonos() != null && !dto.getTelefonos().isEmpty()) {
             for (String numero : dto.getTelefonos()) {
                 if (numero != null && !numero.trim().isEmpty()) {
