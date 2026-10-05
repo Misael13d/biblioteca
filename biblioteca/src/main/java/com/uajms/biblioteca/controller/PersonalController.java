@@ -50,14 +50,14 @@ public class PersonalController {
     @Autowired
     private FileStorageService fileStorageService;
 
-    // GET /personal Listado con filtros y paginacion
+    // GET /personal filtros y paginacion
     @GetMapping
     public ResponseEntity<List<PersonalResponseDTO>> listar(
             @RequestParam(required = false) String filtro,
             @RequestParam(required = false) String tipoper,
             @RequestParam(required = false) Integer estado,
             @RequestParam(defaultValue = "0") int page,
-            @RequestParam(defaultValue = "15") int size
+            @RequestParam(defaultValue = "10") int size
     ) {
 
         Pageable pageable = PageRequest.of(page, size);
@@ -135,8 +135,7 @@ public class PersonalController {
     }
 
 
-// POST /personal — Adicionar nueva persona
-
+    // POST /personal nueva persona
     @PostMapping
     public ResponseEntity<PersonalResponseDTO> crear(@Valid @RequestBody PersonalCreateDTO dto) {
 
@@ -401,7 +400,7 @@ public class PersonalController {
     }
 
 
-// POST /personal/{codper}/foto  Subir modificar la foto
+// POST /personal/{codper}/foto  modificar la foto
     @PostMapping("/{codper}/foto")
     public ResponseEntity<PersonalResponseDTO> subirFoto(
             @PathVariable Integer codper,
