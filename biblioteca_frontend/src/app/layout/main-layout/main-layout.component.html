@@ -74,7 +74,8 @@
                   <div class="col-4 text-center">
                     <img [src]="fotoUsuario" alt="Foto Usuario" class="img-fluid rounded border mb-2" width="88" height="88">
                     <br>
-                    <label class="btn btn-outline-secondary btn-cambiar-foto">
+                    <label class="btn btn-outline-secondary btn-cambiar-foto"
+                           *ngIf="usuarioConectado !== 'Invitado'">
                       Cambiar foto
                       <input type="file" hidden accept=".jpg,.jpeg,.png" (change)="onCambiarFoto($event)">
                     </label>

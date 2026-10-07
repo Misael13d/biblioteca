@@ -10,7 +10,6 @@ import java.util.List;
 @Setter
 public class PersonalUpdateDTO {
 
-    @NotBlank(message = "La cédula es obligatoria.")
     private String cedula;
 
     @NotBlank(message = "El nombre es obligatorio.")

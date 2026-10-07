@@ -7,6 +7,7 @@ import com.uajms.biblioteca.repository.PersonasRepo;
 import com.uajms.biblioteca.repository.TelefonosRepo;
 import com.uajms.biblioteca.repository.UsuariosRepo;
 import com.uajms.biblioteca.service.FileStorageService;
+import lombok.Setter;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
@@ -26,7 +27,6 @@ import com.uajms.biblioteca.dto.request.PersonalCreateDTO;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.multipart.MultipartFile;
-
 
 @RestController
 @RequestMapping("/personal")
@@ -89,8 +89,14 @@ public class PersonalController {
             pagina = personasRepo.findAll(pageable);
         }
 
+        long total = pagina.getTotalElements();
+
         List<PersonalResponseDTO> respuesta = pagina.getContent().stream()
-                .map(this::construirDTO)
+                .map(persona -> {
+                    PersonalResponseDTO dto = construirDTO(persona);
+                    dto.setTotalRegistros(total);
+                    return dto;
+                })
                 .collect(Collectors.toList());
 
         return ResponseEntity.ok(respuesta);
@@ -139,16 +145,19 @@ public class PersonalController {
     @PostMapping
     public ResponseEntity<PersonalResponseDTO> crear(@Valid @RequestBody PersonalCreateDTO dto) {
 
-        //validar que la cedula no exista
-        Integer cedula = Integer.parseInt(dto.getCedula());
-        if (datosRepo.existsById(cedula)) {
-            throw new RuntimeException("La cédula ya está registrada.");
+        //validar solo si viene el ci
+        Integer cedula = null;
+        if (dto.getCedula() != null && !dto.getCedula().trim().isEmpty()) {
+            cedula = Integer.parseInt(dto.getCedula());
+            if (datosRepo.existsById(cedula)) {
+                throw new RuntimeException("La cédula ya está registrada.");
+            }
         }
 
-        // generar el siguiente CODPER
+        //generar CODPER
         Integer nuevoCodper = personasRepo.findMaxCodper() + 1;
 
-        // crear la persona datos en la tapla PERSONA
+        // crear la persona
         PersonasE persona = PersonasE.builder()
                 .codper(nuevoCodper)
                 .nombre(dto.getNombre())
@@ -162,15 +171,16 @@ public class PersonalController {
 
         personasRepo.save(persona);
 
-        // guardar la cédula en la tabla DATOS
-        DatosE datos = DatosE.builder()
-                .ci(cedula)
-                .persona(persona)
-                .build();
+        //guardar en DATOS solo si hay cédula
+        if (cedula != null) {
+            DatosE datos = DatosE.builder()
+                    .ci(cedula)
+                    .persona(persona)
+                    .build();
+            datosRepo.save(datos);
+        }
 
-        datosRepo.save(datos);
-
-        // guardar los teléfonos en la tabla TELEFONOS
+        //guardar los teléfonos
         if (dto.getTelefonos() != null && !dto.getTelefonos().isEmpty()) {
             for (String numero : dto.getTelefonos()) {
                 if (numero != null && !numero.trim().isEmpty()) {
@@ -183,12 +193,8 @@ public class PersonalController {
             }
         }
 
-        //respuesta
-        PersonalResponseDTO respuesta = construirDTO(persona);
-
-        return ResponseEntity.status(HttpStatus.CREATED).body(respuesta);
+        return ResponseEntity.status(HttpStatus.CREATED).body(construirDTO(persona));
     }
-
 // GET /personal/{codper}
     @GetMapping("/{codper}")
     public ResponseEntity<PersonalResponseDTO> obtenerPorCodper(@PathVariable Integer codper) {
@@ -201,7 +207,7 @@ public class PersonalController {
         return ResponseEntity.ok(respuesta);
     }
 
-// PUT /personal/{codper} modificar dtos de la persona
+    // PUT /personal/{codper} modificar dtos de la persona
     @PutMapping("/{codper}")
     @Transactional
     public ResponseEntity<PersonalResponseDTO> modificar(
@@ -209,31 +215,36 @@ public class PersonalController {
             @Valid @RequestBody PersonalUpdateDTO dto
     ) {
 
-        //verificar que la persona exista
         PersonasE persona = personasRepo.findById(codper)
                 .orElseThrow(() -> new RuntimeException("Persona no encontrada con codper: " + codper));
 
-        //verificar la cédula
-        Integer nuevaCedula = Integer.parseInt(dto.getCedula());
+        // cambiar o quedar vacía
         Optional<DatosE> datosActuales = datosRepo.findByPersona_Codper(codper);
 
-        if (datosActuales.isPresent()) {
-            //ai cambió la cédula, verificar que la nueva no esté en otra persona
-            if (!datosActuales.get().getCi().equals(nuevaCedula)) {
-                if (datosRepo.existsById(nuevaCedula)) {
-                    throw new RuntimeException("La cédula ya está registrada en otra persona");
+        if (dto.getCedula() != null && !dto.getCedula().trim().isEmpty()) {
+            // Viene cedula>>> validar y actualizar/crear
+            Integer nuevaCedula = Integer.parseInt(dto.getCedula());
+
+            if (datosActuales.isPresent()) {
+                // Ya existía>>>verificar que no choque con otra persona
+                if (!datosActuales.get().getCi().equals(nuevaCedula)) {
+                    if (datosRepo.existsById(nuevaCedula)) {
+                        throw new RuntimeException("La cédula ya está registrada en otra persona");
+                    }
+                    datosActuales.get().setCi(nuevaCedula);
+                    datosRepo.save(datosActuales.get());
                 }
-                // Actualizar el registro DATOS
-                datosActuales.get().setCi(nuevaCedula);
-                datosRepo.save(datosActuales.get());
+            } else {
+                // No existe>>> crear
+                DatosE nuevoDatos = DatosE.builder()
+                        .ci(nuevaCedula)
+                        .persona(persona)
+                        .build();
+                datosRepo.save(nuevoDatos);
             }
         } else {
-            // Si no tenía datos, crearlos
-            DatosE nuevoDatos = DatosE.builder()
-                    .ci(nuevaCedula)
-                    .persona(persona)
-                    .build();
-            datosRepo.save(nuevoDatos);
+            // No viene cedula>>>si existía antes, eliminar el registro DATOS
+            datosActuales.ifPresent(datosRepo::delete);
         }
 
         //actualizar los datos de la persona
@@ -243,10 +254,9 @@ public class PersonalController {
         persona.setGenero(dto.getGenero());
         persona.setTipoper(dto.getTipoper());
         persona.setFoto(dto.getFoto());
-
         personasRepo.save(persona);
 
-        //actualizar los teléfonos (eliminar todos y volver a insertar)
+        // actualizar teléfonos
         telefonosRepo.deleteByPersona_Codper(codper);
 
         if (dto.getTelefonos() != null && !dto.getTelefonos().isEmpty()) {
@@ -261,12 +271,8 @@ public class PersonalController {
             }
         }
 
-        //construir la respuesta
-        PersonalResponseDTO respuesta = construirDTO(persona);
-
-        return ResponseEntity.ok(respuesta);
+        return ResponseEntity.ok(construirDTO(persona));
     }
-
 
 // DELETE /personal/{codper}
     @DeleteMapping("/{codper}")
@@ -278,7 +284,7 @@ public class PersonalController {
 
         // verificar que no este ya dado de baja
         if (persona.getEstado() == 0) {
-            throw new RuntimeException("La persona ya está dada de baja.");
+            throw new RuntimeException("La persona ya está dada de baja");
         }
 
         //cambiar el estado a 0

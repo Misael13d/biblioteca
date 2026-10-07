@@ -34,10 +34,11 @@ export interface PersonalDTO {
   estado: number;
   tipoper: string;
   foto: string | null;
-  cedula: string;
+  cedula: string | null;
   telefonos: string[];
   tieneAcceso: boolean;
   login: string; 
+  totalRegistros?: number;
 }
 
 export interface PersonalCreateDTO {

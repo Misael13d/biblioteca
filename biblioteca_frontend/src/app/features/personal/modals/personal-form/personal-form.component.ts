@@ -12,83 +12,75 @@ import { PersonalDTO } from '../../../../core/models/api-response.model';
 })
 export class PersonalFormComponent implements OnInit {
 
-  //crear o modificar
   @Input() modo: 'crear' | 'modificar' = 'crear';
-
-  //cargar datos para modificar
   @Input() personal: PersonalDTO | null = null;
 
-  //eventos hacia el padre
   @Output() guardar = new EventEmitter<any>();
   @Output() cancelar = new EventEmitter<void>();
 
-  //formulario
-  cedula: string = '';
+  //campos del formulario
+  cedula: string = '';   
   nombre: string = '';
   ap: string = '';
   am: string = '';
-  genero: string = 'M';
-  tipoper: string = 'A';
+  genero: string = '';   
+  tipoper: string = '';    
   foto: string | null = null;
   telefonos: string[] = [];
 
-  //fotos
+  // Foto
   archivoFoto: File | null = null;
   nombreArchivoFoto: string = '';
 
-  //errores frontend
+  // Errores
   errorMessage: string = '';
 
   ngOnInit(): void {
     if (this.modo === 'modificar' && this.personal) {
-      this.cedula = this.personal.cedula;
+      this.cedula = this.personal.cedula || '';
       this.nombre = this.personal.nombre;
       this.ap = this.personal.ap || '';
       this.am = this.personal.am || '';
       this.genero = this.personal.genero;
       this.tipoper = this.personal.tipoper;
       this.foto = this.personal.foto;
-      this.telefonos = this.personal.telefonos ? [...this.personal.telefonos] : [];
+      this.telefonos = this.personal.telefonos && this.personal.telefonos.length > 0
+        ? [...this.personal.telefonos]
+        : [''];
     } else {
-      //telfono vacio
       this.telefonos = [''];
     }
   }
 
-  //adicionar telefono
   agregarTelefono() {
     this.telefonos.push('');
   }
 
-  //eliminar telefono
-    eliminarTelefono(index: number) {
+  eliminarTelefono(index: number) {
     if (this.telefonos.length === 1) {
-        this.telefonos[0] = '';
+      this.telefonos[0] = '';
     } else {
-        this.telefonos.splice(index, 1);
+      this.telefonos.splice(index, 1);
     }
+  }
+
+  trackByIndex(index: number, item: any): number {
+    return index;
+  }
+
+  soloNumerosInput(event: any, index: number) {
+    const valorOriginal = event.target.value;
+    const valorLimpio = valorOriginal.replace(/[^0-9+\-]/g, '');
+
+    if (valorOriginal !== valorLimpio) {
+      event.target.value = valorLimpio;
+      this.telefonos[index] = valorLimpio;
     }
+  }
 
-    trackByIndex(index: number, item: any): number {
-        return index;
-    }
-
-    //filtro de teclas para los numeros
-    soloNumerosInput(event: any, index: number) {
-        const valorOriginal = event.target.value;
-        const valorLimpio = valorOriginal.replace(/[^0-9+\-]/g, '');
-
-        if (valorOriginal !== valorLimpio) {
-            event.target.value = valorLimpio;
-            this.telefonos[index] = valorLimpio;
-        }
-    }
-
-  //manejo del archivo para la fotografia
   onFileSelected(event: any) {
     const archivo: File = event.target.files[0];
     if (archivo) {
-      //validar extension del lado del frontend
       const nombre = archivo.name.toLowerCase();
       if (!nombre.endsWith('.jpg') && !nombre.endsWith('.jpeg') && !nombre.endsWith('.png')) {
         this.errorMessage = 'Solo se permiten archivos .jpg, .jpeg o .png';
@@ -100,19 +92,42 @@ export class PersonalFormComponent implements OnInit {
     }
   }
 
-  // guardar
   onGuardar() {
-    // verficar que todos los campos esten llenados
-    if (!this.cedula || !this.nombre || !this.genero || !this.tipoper) {
-      this.errorMessage = 'Complete todos los campos';
+    //nombre obligatorio
+    if (!this.nombre || !this.nombre.trim()) {
+      this.errorMessage = 'El nombre es obligatorio.';
       return;
     }
 
-    // telefonos vacios
+    //al menos uno de los dos apellidos
+    const tieneAp = this.ap && this.ap.trim() !== '';
+    const tieneAm = this.am && this.am.trim() !== '';
+    if (!tieneAp && !tieneAm) {
+      this.errorMessage = 'Debe ingresar al menos un apellido';
+      return;
+    }
+
+    //genero obligatorio
+    if (!this.genero) {
+      this.errorMessage = 'Debe seleccionar el género.';
+      return;
+    }
+
+    //tipo de personal obligatorio
+    if (!this.tipoper) {
+      this.errorMessage = 'Debe seleccionar el tipo de personal.';
+      return;
+    }
+
+    //cedula opcional
+    const cedulaLimpia = this.cedula && this.cedula.trim() !== '' ? this.cedula.trim() : null;
+
+    //filtrar telefonos vacíos
     const telefonosLimpios = this.telefonos.filter(t => t && t.trim() !== '');
 
+    //armar datos
     const datos = {
-      cedula: this.cedula,
+      cedula: cedulaLimpia,
       nombre: this.nombre,
       ap: this.ap,
       am: this.am,
@@ -122,14 +137,12 @@ export class PersonalFormComponent implements OnInit {
       telefonos: telefonosLimpios
     };
 
-    //guardar todo y enviar
     this.guardar.emit({
       datos: datos,
       archivo: this.archivoFoto
     });
   }
 
-  // cancelar
   onCancelar() {
     this.cancelar.emit();
   }

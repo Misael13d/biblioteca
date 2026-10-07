@@ -195,7 +195,7 @@
   </div>
 
   <!-- paginacion -->
-  <div class="d-flex justify-content-center mt-3">
+  <div class="d-flex justify-content-center mt-3" *ngIf="totalPaginas > 1">
     <div class="d-flex gap-1">
       <button class="pagination-btn"
               (click)="irAPagina(page - 1)"
@@ -210,7 +210,7 @@
       </button>
       <button class="pagination-btn"
               (click)="irAPagina(page + 1)"
-              [disabled]="listaPersonal.length < size">
+              [disabled]="page >= totalPaginas - 1">
         >>
       </button>
     </div>

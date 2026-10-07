@@ -50,6 +50,8 @@ export class PersonalListComponent implements OnInit {
   mostrarVerModal: boolean = false;
   personalVer: PersonalDTO | null = null;
 
+  totalRegistros: number = 0;
+
   constructor(
     private personalService: PersonalService
   ) {}
@@ -57,6 +59,7 @@ export class PersonalListComponent implements OnInit {
   ngOnInit(): void {
     this.cargarListado();
   }
+
 
   cargarListado() {
     this.loading = true;
@@ -71,6 +74,17 @@ export class PersonalListComponent implements OnInit {
     ).subscribe({
       next: (data) => {
         this.listaPersonal = data;
+
+        //obtener todos los registros
+        if (data && data.length > 0 && data[0].totalRegistros !== undefined) {
+          this.totalRegistros = data[0].totalRegistros;
+        } else {
+          this.totalRegistros = 0;
+        }
+
+        //total paginas
+        this.totalPaginas = Math.ceil(this.totalRegistros / this.size);
+
         this.actualizarPaginas();
         this.loading = false;
       },
@@ -112,20 +126,17 @@ export class PersonalListComponent implements OnInit {
 
   // Actualizar lista
   actualizarPaginas() {
-
-    const hayMas = this.listaPersonal.length === this.size;
-
-    // Calcular un rango de páginas para mostrar (por ejemplo, 5 alrededor de la actual)
     const inicio = Math.max(0, this.page - 2);
-    const fin = hayMas ? this.page + 2 : this.page;
+    const fin = Math.min(this.totalPaginas - 1, this.page + 2);
 
     this.paginas = [];
     for (let i = inicio; i <= fin; i++) {
       this.paginas.push(i);
     }
   }
+
   irAPagina(pagina: number) {
-    if (pagina < 0) return;
+    if (pagina < 0 || pagina >= this.totalPaginas) return;
     this.page = pagina;
     this.cargarListado();
   }

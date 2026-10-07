@@ -12,9 +12,9 @@
       <!-- Cuerpo -->
       <div class="modal-body">
 
-        <!-- ci -->
+        <!-- Cédula (opcional) -->
         <div class="mb-2 row">
-          <label class="col-sm-4 col-form-label">Cédula:</label>
+          <label class="col-sm-4 col-form-label">Cédula: <small class="text-muted">(opcional)</small></label>
           <div class="col-sm-8">
             <input type="text" class="form-control form-control-sm" [(ngModel)]="cedula">
           </div>
@@ -22,13 +22,13 @@
 
         <!-- Nombre -->
         <div class="mb-2 row">
-          <label class="col-sm-4 col-form-label">Nombre:</label>
+          <label class="col-sm-4 col-form-label">Nombre: <span class="text-danger">*</span></label>
           <div class="col-sm-8">
             <input type="text" class="form-control form-control-sm" [(ngModel)]="nombre">
           </div>
         </div>
 
-        <!-- ap -->
+        <!-- Ap. Paterno -->
         <div class="mb-2 row">
           <label class="col-sm-4 col-form-label">Ap. Paterno:</label>
           <div class="col-sm-8">
@@ -36,17 +36,18 @@
           </div>
         </div>
 
-        <!-- am -->
+        <!-- Ap. Materno -->
         <div class="mb-2 row">
           <label class="col-sm-4 col-form-label">Ap. Materno:</label>
           <div class="col-sm-8">
             <input type="text" class="form-control form-control-sm" [(ngModel)]="am">
+            <small class="text-muted">Al menos uno de los dos apellidos es obligatorio.</small>
           </div>
         </div>
 
-        <!-- genero -->
+        <!-- Género -->
         <div class="mb-2 row">
-          <label class="col-sm-4 col-form-label">Género:</label>
+          <label class="col-sm-4 col-form-label">Género: <span class="text-danger">*</span></label>
           <div class="col-sm-8 d-flex gap-3 align-items-center">
             <div class="form-check">
               <input class="form-check-input" type="radio" name="genero" 
@@ -63,9 +64,10 @@
 
         <!-- Tipo Personal -->
         <div class="mb-2 row">
-          <label class="col-sm-4 col-form-label">Tipo Personal:</label>
+          <label class="col-sm-4 col-form-label">Tipo Personal: <span class="text-danger">*</span></label>
           <div class="col-sm-8">
             <select class="form-select form-select-sm" [(ngModel)]="tipoper">
+              <option value="" disabled>Seleccione el tipo de Personal</option>
               <option value="A">Administrativo</option>
               <option value="P">Público</option>
             </select>
@@ -85,44 +87,39 @@
           </div>
         </div>
 
-        <!-- telefono -->
+        <!-- Teléfonos -->
         <div class="mb-2 row">
-            <label class="col-sm-4 col-form-label">Número Teléfono:</label>
-            <div class="col-sm-8">
-
-                <!-- lista de telefonos-->
-                <div *ngFor="let tel of telefonos; let i = index; trackBy: trackByIndex" 
-                        class="d-flex gap-2 mb-1">
-                    <input type="text" 
-                            class="form-control form-control-sm" 
-                            [(ngModel)]="telefonos[i]"
-                            (input)="soloNumerosInput($event, i)"
-                            maxlength="15">
-                    <button class="btn btn-sm btn-outline-danger" 
-                            type="button"
-                            (click)="eliminarTelefono(i)">
-                        <i class="fas fa-times"></i>
-                    </button>
-                </div>
-
-                <!-- Botón + debajo -->
-                <button class="btn btn-sm btn-outline-success mt-1" 
-                        type="button"
-                        (click)="agregarTelefono()">
-                <i class="fas fa-plus"></i>
-                </button>
-
+          <label class="col-sm-4 col-form-label">Número Teléfono:</label>
+          <div class="col-sm-8">
+            <div *ngFor="let tel of telefonos; let i = index; trackBy: trackByIndex" 
+                 class="d-flex gap-2 mb-1">
+              <input type="text" 
+                     class="form-control form-control-sm" 
+                     [(ngModel)]="telefonos[i]"
+                     (input)="soloNumerosInput($event, i)"
+                     maxlength="15">
+              <button class="btn btn-sm btn-outline-danger" 
+                      type="button"
+                      (click)="eliminarTelefono(i)">
+                <i class="fas fa-times"></i>
+              </button>
             </div>
+            <button class="btn btn-sm btn-outline-success mt-1" 
+                    type="button"
+                    (click)="agregarTelefono()">
+              <i class="fas fa-plus"></i>
+            </button>
+          </div>
         </div>
 
-        <!--errores del forntend -->
+        <!-- Errores del frontend -->
         <div *ngIf="errorMessage" class="alert alert-danger py-2 mt-2 mb-0">
           {{ errorMessage }}
         </div>
 
       </div>
 
-      <!-- botonees eliminar -->
+      <!-- Botones -->
       <div class="modal-footer justify-content-center">
         <button class="btn btn-secondary" (click)="onCancelar()">Cancelar</button>
         <button class="btn btn-primary" (click)="onGuardar()">

@@ -12,7 +12,7 @@ import java.util.List;
 @Setter
 public class PersonalCreateDTO {
 
-    @NotBlank(message = "La cédula es obligatoria.")
+
     private String cedula;
 
     @NotBlank(message = "El nombre es obligatorio.")
@@ -21,10 +21,10 @@ public class PersonalCreateDTO {
     private String ap;
     private String am;
 
-    @NotBlank(message = "El género es obligatorio.")
+    @NotBlank(message = "El género es obligatorio")
     private String genero;
 
-    @NotBlank(message = "El tipo de personal es obligatorio.")
+    @NotBlank(message = "El tipo de personal es obligatorio")
     private String tipoper;
 
     private String foto;
