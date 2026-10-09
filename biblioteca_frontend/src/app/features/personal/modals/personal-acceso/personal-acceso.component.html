@@ -9,10 +9,9 @@
         </h5>
       </div>
 
-      <!-- Cuerpo -->
       <div class="modal-body">
 
-        <!-- Datos de la persona (solo lectura) -->
+        <!-- Datos de la persona-->
         <div class="mb-3">
           <p class="fw-bold mb-0">{{ nombreCompleto }}</p>
         </div>
@@ -22,10 +21,11 @@
           <label class="col-sm-5 col-form-label">Nombre del Usuario:</label>
           <div class="col-sm-7">
             <input type="text" 
-                   class="form-control form-control-sm" 
-                   [(ngModel)]="login"
-                   [readonly]="!esAsignar"
-                   [class.bg-light]="!esAsignar">
+                  class="form-control form-control-sm" 
+                  [(ngModel)]="login"
+                  [readonly]="!esAsignar"
+                  [class.bg-light]="!esAsignar"
+                  (keydown)="sinEspacios($event)">
           </div>
         </div>
 
@@ -34,8 +34,10 @@
           <label class="col-sm-5 col-form-label">Password:</label>
           <div class="col-sm-7">
             <input type="password" 
-                   class="form-control form-control-sm" 
-                   [(ngModel)]="password">
+              class="form-control form-control-sm" 
+              [(ngModel)]="password"
+              (keydown)="sinEspacios($event)"
+              placeholder="Al menos 6 digitos">
           </div>
         </div>
 
@@ -44,12 +46,14 @@
           <label class="col-sm-5 col-form-label">Repetir Password:</label>
           <div class="col-sm-7">
             <input type="password" 
-                   class="form-control form-control-sm" 
-                   [(ngModel)]="repetirPassword">
+                  class="form-control form-control-sm" 
+                  [(ngModel)]="repetirPassword"
+                  (keydown)="sinEspacios($event)"
+                  placeholder="Al menos 6 digitos">
           </div>
         </div>
 
-        <!-- Error interno -->
+        <!-- Error -->
         <div *ngIf="errorMessage" class="alert alert-danger py-2 mt-3 mb-0">
           {{ errorMessage }}
         </div>

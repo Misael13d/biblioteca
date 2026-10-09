@@ -12,6 +12,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 import com.uajms.biblioteca.dto.request.PersonalUpdateDTO;
@@ -60,7 +61,8 @@ public class PersonalController {
             @RequestParam(defaultValue = "10") int size
     ) {
 
-        Pageable pageable = PageRequest.of(page, size);
+        //ordenar por codigo de persona, el mas antiguo primero
+        Pageable pageable = PageRequest.of(page, size, Sort.by("codper").descending());
         Page<PersonasE> pagina;
 
         boolean tieneTexto = filtro != null && !filtro.trim().isEmpty();
@@ -222,20 +224,35 @@ public class PersonalController {
         Optional<DatosE> datosActuales = datosRepo.findByPersona_Codper(codper);
 
         if (dto.getCedula() != null && !dto.getCedula().trim().isEmpty()) {
-            // Viene cedula>>> validar y actualizar/crear
+            // validar cedula
             Integer nuevaCedula = Integer.parseInt(dto.getCedula());
 
             if (datosActuales.isPresent()) {
-                // Ya existía>>>verificar que no choque con otra persona
+                // Ya existía → verificar si cambió
                 if (!datosActuales.get().getCi().equals(nuevaCedula)) {
+                    // Va a cambiar → validar duplicado en OTRA persona
                     if (datosRepo.existsById(nuevaCedula)) {
-                        throw new RuntimeException("La cédula ya está registrada en otra persona");
+                        throw new RuntimeException("La cédula ya está registrada en otra persona.");
                     }
-                    datosActuales.get().setCi(nuevaCedula);
-                    datosRepo.save(datosActuales.get());
+
+                    // Eliminar la fila antigua (NO modificar la PK)
+                    datosRepo.delete(datosActuales.get());
+                    datosRepo.flush();   // Forzar DELETE antes del INSERT
+
+                    // Crear la nueva fila con la nueva cédula
+                    DatosE nuevoDatos = DatosE.builder()
+                            .ci(nuevaCedula)
+                            .persona(persona)
+                            .build();
+                    datosRepo.save(nuevoDatos);
                 }
+                // Si la cédula es la misma, no hacemos nada
             } else {
-                // No existe>>> crear
+                // No existía → validar duplicado ANTES de crear
+                if (datosRepo.existsById(nuevaCedula)) {
+                    throw new RuntimeException("La cédula ya está registrada en otra persona.");
+                }
+
                 DatosE nuevoDatos = DatosE.builder()
                         .ci(nuevaCedula)
                         .persona(persona)
@@ -243,7 +260,7 @@ public class PersonalController {
                 datosRepo.save(nuevoDatos);
             }
         } else {
-            // No viene cedula>>>si existía antes, eliminar el registro DATOS
+            // No viene cédula → si existía antes, eliminar el registro DATOS
             datosActuales.ifPresent(datosRepo::delete);
         }
 

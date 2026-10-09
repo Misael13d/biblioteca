@@ -12,11 +12,15 @@
       <!-- Cuerpo -->
       <div class="modal-body">
 
-        <!-- Cédula (opcional) -->
+        <!-- Cedula -->
         <div class="mb-2 row">
           <label class="col-sm-4 col-form-label">Cédula: <small class="text-muted">(opcional)</small></label>
           <div class="col-sm-8">
-            <input type="text" class="form-control form-control-sm" [(ngModel)]="cedula">
+            <input type="text" 
+                  class="form-control form-control-sm" 
+                  [(ngModel)]="cedula"
+                  (input)="soloDigitosInput($event)"
+                  maxlength="15">
           </div>
         </div>
 
@@ -96,7 +100,7 @@
               <input type="text" 
                      class="form-control form-control-sm" 
                      [(ngModel)]="telefonos[i]"
-                     (input)="soloNumerosInput($event, i)"
+                     (input)="soloNumerosInput($event, i)" 
                      maxlength="15">
               <button class="btn btn-sm btn-outline-danger" 
                       type="button"

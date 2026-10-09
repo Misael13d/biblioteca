@@ -69,7 +69,7 @@
   color: #fff;
   font-size: 1.2rem;
   cursor: pointer;
-  padding: 0px;           /* ← empuja el botón a la derecha */
+  padding: 0px;          
   margin-top: 10px; 
 }
 
@@ -281,7 +281,7 @@
    ========================================================= */
 
 .content-area {
-  padding: 20px;
+  padding: 0px;
   flex-grow: 1;
   overflow: auto;
 }
@@ -303,6 +303,7 @@
   justify-content: flex-end;
   padding-bottom: 0;
 }
+
 
 .modal-body {
   padding-top: 0;
@@ -450,16 +451,84 @@
   font-weight: 600;
 }
 
+/* Botón hamburguesa móvil: oculto por defecto (desktop) */
+.btn-toggle-mobile {
+  display: none;
+  background: none;
+  border: none;
+  color: #fff;
+  font-size: 1.3rem;
+  cursor: pointer;
+  padding: 0;
+  margin-right: 15px;
+}
 
+/* =========================================================
+   OCULTAR SIDEBAR EN PANTALLAS MUY PEQUEÑAS
+   ========================================================= */
+@media (max-width: 810px) {
 
+  .btn-toggle-mobile {
+    display: inline-flex;
+    align-items: center;
+  }
 
+  /* Aquí está la clave: override de la transición */
+  .sidebar,
+  .sidebar.active {
+    transition: transform 0.0s ease !important;
+  }
 
+  .sidebar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 100vh;
+    z-index: 2000;
+    width: 250px !important;
+    transform: translateX(-100%);
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+  }
 
+  .sidebar.active {
+    transform: translateX(0);
+  }
 
+  .sidebar.active::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 250px;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: -1;
+  }
 
+  .sidebar .logo-img {
+    display: block;
+  }
 
+  .sidebar .menu-list li a span {
+    opacity: 1;
+  }
 
+  .sidebar .menu-item > a .arrow {
+    display: inline;
+  }
 
+  .sidebar .submenu {
+    display: block;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+  }
+
+  .sidebar .submenu.open {
+    max-height: 500px;
+  }
+}
 
 /* =========================================================
    RESPONSIVE

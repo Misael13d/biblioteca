@@ -5,11 +5,20 @@ import { FormsModule } from '@angular/forms';
 import { LoginComponent } from '../../features/auth/login/login.component';
 import { AuthService } from '../../features/auth/auth.service';
 import { RolDTO, MenuDTO } from '../../core/models/api-response.model';
+import { AuthImageDirective } from '../../shared/directives/auth-image.directive';   // ← NUEVO
 
 @Component({
   selector: 'app-main-layout',
   standalone: true,
-  imports: [RouterOutlet, CommonModule, FormsModule, LoginComponent, RouterLink, RouterLinkActive],
+  imports: [
+    RouterOutlet, 
+    CommonModule, 
+    FormsModule, 
+    LoginComponent, 
+    RouterLink, 
+    RouterLinkActive,
+    AuthImageDirective               // ← NUEVO
+  ],
   templateUrl: './main-layout.component.html',
   styleUrls: ['./main-layout.component.css']
 })
@@ -24,14 +33,15 @@ export class MainLayoutComponent implements OnInit {
   rolSeleccionado: number | null = null;
   menus: MenuDTO[] = [];
   rolesAbierto: boolean = false;
-  fotoUsuario: string = 'usuario.png';
+
+  // ← CAMBIO: ahora guarda solo el NOMBRE del archivo, no la URL
+  fotoUsuarioNombre: string = '';
 
   mostrarMensaje: boolean = false;
   tituloMensaje: string = '';
   textoMensaje: string = '';
   tipoMensaje: 'danger' | 'success' | 'warning' | 'info' = 'success';
   soloAceptarMensaje: boolean = true;
-  
 
   constructor(
     private router: Router,
@@ -43,7 +53,6 @@ export class MainLayoutComponent implements OnInit {
     this.obtenerUsuarioConectado();
     this.sidebarAbierto = window.innerWidth > 768;
 
-    // Si el usuario ya estaba logueado, cargar sus roles
     if (this.usuarioConectado !== 'Invitado') {
       this.cargarRoles();
     }
@@ -94,11 +103,10 @@ export class MainLayoutComponent implements OnInit {
     localStorage.removeItem('fecha');
     localStorage.removeItem('foto');
     localStorage.removeItem('rutasPermitidas');
-    localStorage.removeItem('codper');  
-    
-    
+    localStorage.removeItem('codper');
+
     this.usuarioConectado = 'Invitado';
-    this.fotoUsuario = 'usuario.png';
+    this.fotoUsuarioNombre = '';        // ← CAMBIO (antes: fotoUsuario = 'usuario.png')
     this.roles = [];
     this.menus = [];
     this.rolSeleccionado = null;
@@ -126,10 +134,11 @@ export class MainLayoutComponent implements OnInit {
       this.usuarioConectado = 'Invitado';
     }
 
+    // ← CAMBIO: guardar solo el nombre, sin construir la URL
     if (foto && foto.trim() !== '') {
-      this.fotoUsuario = `http://localhost:8080/uploads/${foto}?_=${Date.now()}`;
+      this.fotoUsuarioNombre = foto;
     } else {
-      this.fotoUsuario = 'usuario.png';
+      this.fotoUsuarioNombre = '';
     }
   }
 
@@ -137,7 +146,6 @@ export class MainLayoutComponent implements OnInit {
     this.authService.obtenerRoles().subscribe({
       next: (data) => {
         this.roles = data;
-        // Seleccionar automáticamente el primer rol
         if (this.roles.length > 0) {
           this.cambiarRol(this.roles[0].codr);
         }
@@ -154,13 +162,9 @@ export class MainLayoutComponent implements OnInit {
       next: (data) => {
         this.menus = data;
 
-        // Extraer todas las rutas permitidas
         const rutasPermitidas = this.menus.flatMap(m => m.procesos.map(p => p.enlace));
-        
-        // Guardar en localStorage para que el guard lo use
         localStorage.setItem('rutasPermitidas', JSON.stringify(rutasPermitidas));
 
-        // Verificar si la URL actual sigue permitida con el nuevo rol
         const urlActual = this.router.url;
         if (urlActual !== '/' && !rutasPermitidas.includes(urlActual)) {
           this.router.navigate(['/']);
@@ -185,13 +189,11 @@ export class MainLayoutComponent implements OnInit {
 
   @HostListener('window:resize')
   onResize() {
-    this.sidebarAbierto = window.innerWidth > 768;
+    this.sidebarAbierto = window.innerWidth > 910;
   }
 
-    // Propiedad para controlar el estado de cada submenú
-    menuAbierto: { [key: number]: boolean } = {};
+  menuAbierto: { [key: number]: boolean } = {};
 
-  // Método para alternar cada submenú
   toggleMenu(codm: number): void {
     if (!this.sidebarAbierto) {
       this.sidebarAbierto = true;
@@ -207,7 +209,7 @@ export class MainLayoutComponent implements OnInit {
       'Reportes':  'fa-chart-bar',
       'Almacen':   'fa-boxes'
     };
-    return iconos[nombre] || 'fa-folder'; 
+    return iconos[nombre] || 'fa-folder';
   }
 
   get rolSeleccionadoNombre(): string {
@@ -225,22 +227,21 @@ export class MainLayoutComponent implements OnInit {
   }
 
   @HostListener('document:click', ['$event'])
-    onDocumentClick(event: MouseEvent) {
-      const target = event.target as HTMLElement;
-      if (!target.closest('.roles-dropdown')) {
-        this.rolesAbierto = false;
-      }
-      if (!target.closest('.user-menu-container')) {
-        this.mostrarModalB3 = false;
-      }
+  onDocumentClick(event: MouseEvent) {
+    const target = event.target as HTMLElement;
+    if (!target.closest('.roles-dropdown')) {
+      this.rolesAbierto = false;
     }
+    if (!target.closest('.user-menu-container')) {
+      this.mostrarModalB3 = false;
+    }
+  }
 
   // cambio de foto del usuario logueado
   onCambiarFoto(event: any) {
     const archivo: File = event.target.files[0];
     if (!archivo) return;
 
-    // Validar extensión
     const nombre = archivo.name.toLowerCase();
     if (!nombre.endsWith('.jpg') && !nombre.endsWith('.jpeg') && !nombre.endsWith('.png')) {
       this.mostrarMensajeModal('Error', 'Solo se permiten archivos .jpg, .jpeg o .png.', 'danger');
@@ -250,8 +251,11 @@ export class MainLayoutComponent implements OnInit {
     this.authService.cambiarFoto(archivo).subscribe({
       next: (respuesta: any) => {
         localStorage.setItem('foto', respuesta.foto);
-        this.fotoUsuario = `http://localhost:8080/uploads/${respuesta.foto}?_=${Date.now()}`;
-        this.mostrarMensajeModal('Éxito', 'Foto actualizada correctamente.', 'success');
+
+        // ← CAMBIO: guardar solo el nombre del archivo
+        this.fotoUsuarioNombre = respuesta.foto;
+
+        this.mostrarMensajeModal('Exito', 'Foto actualizada correctamente.', 'success');
       },
       error: (err) => {
         this.mostrarMensajeModal('Error', err?.error?.message || 'Error al cambiar la foto.', 'danger');
@@ -259,7 +263,7 @@ export class MainLayoutComponent implements OnInit {
     });
   }
 
-  // Mostrar mensaje (éxito, error o info) usando el modal
+  // Mostrar mensaje usando el modal
   mostrarMensajeModal(titulo: string, texto: string, tipo: 'danger' | 'success' | 'warning' | 'info') {
     this.tituloMensaje = titulo;
     this.textoMensaje = texto;

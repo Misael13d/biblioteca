@@ -2,11 +2,12 @@ import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { PersonalDTO } from '../../../../core/models/api-response.model';
 import { PersonalService } from '../../personal.service';
+import { AuthImageDirective } from '../../../../shared/directives/auth-image.directive';
 
 @Component({
   selector: 'app-personal-ver',
   standalone: true,
-  imports: [CommonModule],
+  imports: [CommonModule, AuthImageDirective],
   templateUrl: './personal-ver.component.html',
   styleUrls: ['./personal-ver.component.css']
 })

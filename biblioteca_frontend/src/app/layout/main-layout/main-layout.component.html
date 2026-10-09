@@ -2,13 +2,22 @@
 
   <!-- Sidebar -->
     <nav class="sidebar" [class.active]="sidebarAbierto">
-      <div class="sidebar-header">
-        <img src="logotipo10.svg" alt="Logo" class="logo-img">
-        <button class="btn-toggle" (click)="toggleSidebar()">
-          <i class="fas fa-bars"></i>
-        </button>
-      </div>
+        <div class="sidebar-header">
+          <img src="logotipo10.svg" alt="Logo" class="logo-img">
+          <button class="btn-toggle" (click)="toggleSidebar()">
+            <i class="fas fa-bars"></i>
+          </button>
+        </div>
        <ul class="menu-list">
+          <!-- Inicio (fijo, sin desplegable) -->
+          <li class="menu-item">
+            <a routerLink="/" 
+              routerLinkActive="active"
+              [routerLinkActiveOptions]="{ exact: true }">
+              <i class="fas fa-home"></i>
+              <span>Inicio</span>
+            </a>
+          </li>
           <li class="menu-item" 
               *ngFor="let menu of menus" 
               [class.open]="menuAbierto[menu.codm]">
@@ -37,6 +46,13 @@
   <div class="main-content">
   
     <header class="topbar">
+      <!-- Botón hamburguesa (solo móvil) -->
+      <button class="btn-toggle-mobile" 
+              [class.d-none]="sidebarAbierto"
+              (click)="toggleSidebar()">
+        <i class="fas fa-bars"></i>
+      </button>
+
       <span class="fecha">{{ fechaLiteral }}</span>
       <div class="topbar-right">
         <!-- Roles -->
@@ -61,7 +77,10 @@
 
         <!-- icono y menu -->
         <div class="user-menu-container">
-          <img [src]="fotoUsuario" alt="Usuario" class="user-img-small" (click)="toggleUserMenu()">
+          <img [appAuthImage]="fotoUsuarioNombre" 
+              alt="Usuario" 
+              class="user-img-small" 
+              (click)="toggleUserMenu()">
 
           <!-- dropdown de roles -->
           <div class="user-dropdown" *ngIf="mostrarModalB3">
@@ -72,7 +91,10 @@
                 <div class="row align-items-center">
                   <!-- foto-->
                   <div class="col-4 text-center">
-                    <img [src]="fotoUsuario" alt="Foto Usuario" class="img-fluid rounded border mb-2" width="88" height="88">
+                    <img [appAuthImage]="fotoUsuarioNombre" 
+                        alt="Foto Usuario" 
+                        class="img-fluid rounded border mb-2" 
+                        width="88" height="88">
                     <br>
                     <label class="btn btn-outline-secondary btn-cambiar-foto"
                            *ngIf="usuarioConectado !== 'Invitado'">
@@ -98,14 +120,14 @@
       </div>
     </header>
 
-    <!-- Área de contenido -->
+    <!-- area de contenido -->
     <div class="content-area">
       <router-outlet></router-outlet>
     </div>
   </div>
 </div>
 
-<!-- Modal de Login (B-3.1)  -->
+<!-- Modal de Login -->
 <div class="modal fade show d-block" *ngIf="mostrarModalLogin" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
   <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
     <div class="modal-content">
@@ -139,12 +161,12 @@
   </div>
 </div>
 
-<!-- Modal de Mensajes (éxito/error/info) -->
+<!-- Modal de Mensajes exito/error-->
 <div class="modal fade show d-block" *ngIf="mostrarMensaje" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
   <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
     <div class="modal-content">
 
-      <div class="modal-header">
+      <div class="modal-header" class="d-flex justify-content-center">
         <h5 class="modal-title">{{ tituloMensaje }}</h5>
       </div>
 

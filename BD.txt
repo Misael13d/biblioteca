@@ -1,5 +1,3 @@
-
-
 --TABLA PERSONAS
 CREATE TABLE PERSONAS(
 	CODPER	INTEGER		NOT NULL,
@@ -85,26 +83,10 @@ CREATE TABLE MEPRO (
 	FOREIGN KEY (CODP) REFERENCES PROCESOS (CODP)	
 );
 
-
-
-
-
-
-
-
-
 --ROLES
 INSERT INTO ROLES (CODR, NOMBRE, ESTADO) VALUES (1, 'Administrador', 1);
 INSERT INTO ROLES (CODR, NOMBRE, ESTADO) VALUES (2, 'Bibliotecario', 1);
 INSERT INTO ROLES (CODR, NOMBRE, ESTADO) VALUES (3, 'Consulta', 1);
-
---ASIGNAR UN ROL A UN USUARIOD
-INSERT INTO ROLUSU (CODR, LOGIN) VALUES (1, 'jpablo');
-INSERT INTO ROLUSU (CODR, LOGIN) VALUES (2, 'jpablo');
-INSERT INTO ROLUSU (CODR, LOGIN) VALUES (3, 'jpablo');
-INSERT INTO ROLUSU (CODR, LOGIN) VALUES (2, 'mcarmen');
-INSERT INTO ROLUSU (CODR, LOGIN) VALUES (3, 'apedro');
-
 
 --MENUS
 INSERT INTO MENUS (CODM, NOMBRE, ESTADO) VALUES (1, 'Sistema', 1);
@@ -119,177 +101,17 @@ INSERT INTO PROCESOS (CODP, NOMBRE, ENLACE, ESTADO) VALUES (4, 'Clientes', '/cli
 INSERT INTO PROCESOS (CODP, NOMBRE, ENLACE, ESTADO) VALUES (5, 'Mis Prestamos', '/misPrestamos', 1);
 
 
---ASIGNACION DES MENUS AL ROL ADMINISTRADOR CODR 1
+--ASIGNACION DE MENUS AL ROL ADMINISTRADOR CODR 1
 INSERT INTO ROLME (CODR, CODM) VALUES (1, 1);
 INSERT INTO ROLME (CODR, CODM) VALUES (1, 2);
 INSERT INTO ROLME (CODR, CODM) VALUES (1, 3);
 
---ASIGNACION DES MENUS AL ROL BIBLIOTECARIO
+--ASIGNACION DE MENUS AL ROL BIBLIOTECARIO
 INSERT INTO ROLME (CODR, CODM) VALUES (2, 2);
 INSERT INTO ROLME (CODR, CODM) VALUES (2, 3);
 
---ASIGNACION DES MENUS AL ROL CCONSULTA
+--ASIGNACION DE MENUS AL ROL CCONSULTA
 INSERT INTO ROLME (CODR, CODM) VALUES (3, 3);
-
-
-
---ASIGNACION DE PROCESOS A MENUS
-INSERT INTO MEPRO (CODM, CODP) VALUES (1, 1);
-INSERT INTO MEPRO (CODM, CODP) VALUES (1, 2);
-INSERT INTO MEPRO (CODM, CODP) VALUES (1, 3);
-INSERT INTO MEPRO (CODM, CODP) VALUES (2, 4);
-INSERT INTO MEPRO (CODM, CODP) VALUES (3, 5);
-
-
-truncate table personas,usuarios,datos,rolusu
-
-select * from MENUS
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
---TABLA PERSONAS
-CREATE TABLE PERSONAS(
-	CODPER	INTEGER		NOT NULL,
-	NOMBRE	VARCHAR(60)	NOT NULL,
-	AP		VARCHAR(40),
-	AM		VARCHAR(40),
-	GENERO	VARCHAR(1)	NOT NULL,
-	ESTADO	INTEGER 	NOT NULL,
-	TIPOPER	VARCHAR(1)	NOT NULL,
-	FOTO	VARCHAR(40),
-	PRIMARY KEY (CODPER)
-);
-
---TABLA ROLES
-CREATE TABLE ROLES(
-	CODR	INTEGER		NOT NULL,
-	NOMBRE 	VARCHAR(40)	NOT NULL,
-	ESTADO 	INTEGER		NOT NULL,
-	PRIMARY KEY (CODR)
-);
-
---TABLA MENUS
-CREATE TABLE MENUS (
-	CODM 	INTEGER		NOT NULL,
-	NOMBRE	VARCHAR(40)	NOT NULL,
-	ESTADO	INTEGER		NOT NULL,
-	PRIMARY KEY (CODM)
-);
-
---TABLA PROCESOS
-CREATE TABLE PROCESOS (
-	CODP 	INTEGER		NOT NULL,
-	NOMBRE	VARCHAR(40)	NOT NULL,
-	ENLACE	VARCHAR(60)	NOT NULL,
-	ESTADO	INTEGER		NOT NULL,
-	PRIMARY KEY (CODP)
-);
-
-
---TABLA USUARIOS
-CREATE TABLE USUARIOS (
-	LOGIN	VARCHAR(15)	NOT NULL,
-	PASSWD	VARCHAR(200)NOT NULL,
-	ESTADO 	INTEGER		NOT NULL,
-	CODPER 	INTEGER 	NOT NULL,
-	PRIMARY KEY (LOGIN),
-	FOREIGN KEY (CODPER) REFERENCES PERSONAS (CODPER)
-);
-
-------------------PRES 2------------------------
-
---TABLA DATOS
-CREATE TABLE DATOS (
-	CI		INTEGER 	NOT NULL,
-	CODPER	INTEGER 	NOT NULL,
-	PRIMARY KEY (CI),
-	FOREIGN KEY (CODPER) REFERENCES PERSONAS (CODPER)
-);
-
-
-
---TABLA ROLUSU
-CREATE TABLE ROLUSU (
-	CODR	INTEGER		NOT NULL,
-	LOGIN	VARCHAR		NOT NULL,
-	PRIMARY KEY (CODR, LOGIN),
-	FOREIGN KEY (CODR) REFERENCES ROLES (CODR),
-	FOREIGN KEY (LOGIN) REFERENCES USUARIOS (LOGIN)
-);
-
-
---TABLA ROLME
-CREATE TABLE ROLME (
-	CODR	INTEGER		NOT NULL,
-	CODM	INTEGER		NOT NULL,
-	PRIMARY KEY (CODR, CODM),
-	FOREIGN KEY (CODR) REFERENCES ROLES (CODR),
-	FOREIGN KEY (CODM) REFERENCES MENUS (CODM)
-);
-
-
-
---TABLA MEPRO
-CREATE TABLE MEPRO (
-	CODM 	INTEGER		NOT NULL,
-	CODP 	INTEGER		NOT NULL,
-	PRIMARY KEY (CODM, CODP),
-	FOREIGN KEY (CODM) REFERENCES MENUS (CODM),
-	FOREIGN KEY (CODP) REFERENCES PROCESOS (CODP)	
-);
-
---ROLES
-INSERT INTO ROLES (CODR, NOMBRE, ESTADO) VALUES (1, 'Administrador', 1);
-INSERT INTO ROLES (CODR, NOMBRE, ESTADO) VALUES (2, 'Bibliotecario', 1);
-INSERT INTO ROLES (CODR, NOMBRE, ESTADO) VALUES (3, 'Consulta', 1);
-
---ASIGNAR UN ROL A UN USUARIOD
-INSERT INTO ROLUSU (CODR, LOGIN) VALUES (1, 'jpablo');
-
-
-
---MENUS
-INSERT INTO MENUS (CODM, NOMBRE, ESTADO) VALUES (1, 'Sistema', 1);
-INSERT INTO MENUS (CODM, NOMBRE, ESTADO) VALUES (2, 'Cliente', 1);
-INSERT INTO MENUS (CODM, NOMBRE, ESTADO) VALUES (3, 'Prestamos', 1);
-
---PROCESOS
-INSERT INTO PROCESOS (CODP, NOMBRE, ENLACE, ESTADO) VALUES (1, 'Personal', '/personal', 1);
-INSERT INTO PROCESOS (CODP, NOMBRE, ENLACE, ESTADO) VALUES (2, 'Roles', '/roles', 1);
-INSERT INTO PROCESOS (CODP, NOMBRE, ENLACE, ESTADO) VALUES (3, 'Menus', '/menus', 1);
-INSERT INTO PROCESOS (CODP, NOMBRE, ENLACE, ESTADO) VALUES (4, 'Clientes', '/clientes', 1);
-INSERT INTO PROCESOS (CODP, NOMBRE, ENLACE, ESTADO) VALUES (5, 'Mis Prestamos', '/misPrestamos', 1);
-
-
---ASIGNACION DES MENUS AL ROL ADMINISTRADOR CODR 1
-INSERT INTO ROLME (CODR, CODM) VALUES (1, 1);
-INSERT INTO ROLME (CODR, CODM) VALUES (1, 2);
-INSERT INTO ROLME (CODR, CODM) VALUES (1, 3);
-
---ASIGNACION DES MENUS AL ROL BIBLIOTECARIO
-INSERT INTO ROLME (CODR, CODM) VALUES (2, 2);
-INSERT INTO ROLME (CODR, CODM) VALUES (2, 3);
-
---ASIGNACION DES MENUS AL ROL CCONSULTA
-INSERT INTO ROLME (CODR, CODM) VALUES (3, 3);
-
-
 
 --ASIGNACION DE PROCESOS A MENUS
 INSERT INTO MEPRO (CODM, CODP) VALUES (1, 1);
@@ -306,41 +128,89 @@ CREATE TABLE TELEFONOS(
 	CODPER		INTEGER 	NOT NULL,
 	NUMERO		VARCHAR(20)	NOT NULL,
 	PRIMARY KEY (CODPER, NUMERO),
-	FOREIGN KEY (CODPER) REFERENCE
+	FOREIGN KEY (CODPER) REFERENCES PERSONAS (CODPER)
 );
 
 
 
-truncate table personas,usuarios,datos,rolusu
+----------------------------------------------------------------------------------
+--AGREGAR AL PRIMER USUARIO														--
+CREATE EXTENSION IF NOT EXISTS pgcrypto;										--
+INSERT INTO PERSONAS (CODPER, NOMBRE, AP, AM, GENERO, ESTADO, TIPOPER, FOTO)	--
+VALUES (1, 'Juan Pablo', 'Jimenez', '', 'M', 1, 'A', NULL);						--
+																				--
+																				--
+INSERT INTO DATOS (CI, CODPER)													--		
+VALUES (112233, 1);																--
 
-select * from MENUS
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+																				--
+--USUARIO: jpablo																--
+--PASWORD: 123																	--
+INSERT INTO USUARIOS (LOGIN, PASSWD, ESTADO, CODPER)							--
+VALUES ('jpablo', crypt('123', gen_salt('bf')), 1, 1);							--
 
 
+--ASIGNAR UN ROL A UN USUARIOD
+INSERT INTO ROLUSU (CODR, LOGIN) VALUES (1, 'jpablo');							--	
+INSERT INTO ROLUSU (CODR, LOGIN) VALUES (2, 'jpablo');							--
+INSERT INTO ROLUSU (CODR, LOGIN) VALUES (3, 'jpablo');							--
+----------------------------------------------------------------------------------
+
+--DATOS DE PRUEBAS
+INSERT INTO PERSONAS (CODPER, NOMBRE, AP, AM, GENERO, ESTADO, TIPOPER, FOTO) VALUES
+(2,  'María Fernanda','Gutiérrez',   'Rojas',       'F', 1, 'A', NULL),
+(3,  'Pedro',         'Vargas',      'Quispe',      'M', 1, 'A', NULL),
+(4,  'Ana Lucía',     'Castro',      'Flores',      'F', 1, 'P', NULL),
+(5,  'Luis Alberto',  'Huanca',      'Condori',     'M', 1, 'P', NULL),
+(6,  'Carla',         'Rodríguez',   'Sánchez',     'F', 1, 'A', NULL),
+(7,  'Roberto',       'Mendoza',     'López',       'M', 1, 'P', NULL),
+(8,  'Patricia',      'Choque',      'Ticona',      'F', 1, 'A', NULL),
+(9,  'Miguel Ángel',  'Ramos',       'Chávez',      'M', 1, 'A', NULL),
+(10, 'Silvia',        'Navarro',     'Ortiz',       'F', 1, 'P', NULL),
+(11, 'Jorge',         'Ríos',        'Salazar',     'M', 1, 'P', NULL),
+(12, 'Daniela',       'Fernández',   'Aguilar',     'F', 1, 'A', NULL),
+(13, 'Fernando',      'Reyes',       'Medina',      'M', 1, 'A', NULL),
+(14, 'Gabriela',      'Suárez',      'Cruz',        'F', 1, 'P', NULL),
+(15, 'Ricardo',       'Torres',      'Valdez',      'M', 1, 'A', NULL),
+(16, 'Verónica',      'Ibáñez',      'Paredes',     'F', 1, 'A', NULL),
+(17, 'Alejandro',     'Molina',      'Herrera',     'M', 1, 'P', NULL),
+(18, 'Claudia',       'Arias',       'Cortez',      'F', 1, 'P', NULL),
+(19, 'Diego',         'Peralta',     'Zamora',      'M', 1, 'A', NULL),
+(20, 'Camila',        'Soto',        'Bustos',      'F', 1, 'A', NULL),
+(21, 'Héctor',        'Núñez',       'Fuentes',     'M', 1, 'P', NULL),
+(22, 'Lorena',        'Villarroel',  'Peña',        'F', 1, 'P', NULL),
+(23, 'Gustavo',       'Cabrera',     'Acosta',      'M', 1, 'A', NULL),
+(24, 'Isabel',        'Domínguez',   'Barrientos',  'F', 1, 'A', NULL),
+(25, 'Mauricio',      'Escobar',     'Cárdenas',    'M', 1, 'P', NULL),
+(26, 'Tatiana',       'Andrade',     'Sejas',       'F', 1, 'A', NULL),
+(27, 'Cristian',      'Mejía',       'Alvarado',    'M', 1, 'A', NULL),
+(28, 'Natalia',       'Rocha',       'Siles',       'F', 1, 'P', NULL),
+(29, 'Álvaro',        'Guerrero',    'Luna',        'M', 1, 'P', NULL),
+(30, 'Mónica',        'Barrera',     'Soliz',       'F', 1, 'A', NULL),
+(31, 'Raúl',          'Céspedes',    'Ríos',        'M', 1, 'A', NULL),
+(32, 'Paola',         'Villalba',    'Antelo',      'F', 1, 'P', NULL),
+(33, 'Rodrigo',       'Salinas',     'Zeballos',    'M', 1, 'P', NULL),
+(34, 'Cecilia',       'Quiroga',     'Pinto',       'F', 1, 'A', NULL),
+(35, 'Omar',          'Villca',      'Yujra',       'M', 1, 'A', NULL),
+(36, 'Alejandra',     'Cossío',      'Palma',       'F', 1, 'P', NULL),
+(37, 'Marcelo',       'Chumacero',   'Brito',       'M', 1, 'P', NULL),
+(38, 'Rosario',       'Aparicio',    'Camacho',     'F', 1, 'A', NULL),
+(39, 'Iván',          'Carrasco',    'Aguirre',     'M', 1, 'A', NULL),
+(40, 'Andrea',        'Limpias',     'Justiniano',  'F', 1, 'P', NULL),
+(41, 'Wilson',        'Fernández',   'Chambi',      'M', 1, 'P', NULL),
+(42, 'Viviana',       'Colque',      'Apaza',       'F', 1, 'A', NULL),
+(43, 'Sergio',        'Arce',        'Catari',      'M', 1, 'A', NULL),
+(44, 'Karina',        'Montero',     'Céspedes',    'F', 1, 'P', NULL),
+(45, 'Eduardo',       'Bautista',    'Romero',      'M', 1, 'A', NULL),
+(46, 'Marisol',       'Álvarez',     'Ferrufino',   'F', 1, 'A', NULL),
+(47, 'Jaime',         'Mamani',      'Callisaya',   'M', 1, 'P', NULL),
+(48, 'Ximena',        'Vásquez',     'Rocha',       'F', 1, 'P', NULL),
+(49, 'Ramiro',        'Loayza',      'Pérez',       'M', 1, 'A', NULL),
+(50, 'Beatriz',       'Orellana',    'Soruco',      'F', 1, 'A', NULL);
 
 
 
 
+truncate table personas,usuarios,datos,rolusu, TELEFONOS
 
-
-
-
-
-
-
-
-
-
+select * from datos

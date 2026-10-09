@@ -22,25 +22,37 @@
 /* =========================================================
    ESTILOS DE IMPRESIÓN
    ========================================================= */
-@media print {
-  body * {
-    visibility: hidden;
+  @media print {
+    ::ng-deep body * {
+      visibility: hidden;
+    }
+
+    ::ng-deep #print-area,
+    ::ng-deep #print-area * {
+      visibility: visible;
+    }
+
+    ::ng-deep #print-area {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+          /* Quitar borde y sombra al imprimir */
+      box-shadow: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+    }
+
+    ::ng-deep .modal-footer,
+    ::ng-deep .btn-close {
+      display: none !important;
+    }
   }
 
-  #print-area,
-  #print-area * {
-    visibility: visible;
-  }
-
-  #print-area {
-    position: absolute;
-    left: 0;
-    top: 0;
-    width: 100%;
-  }
-
-  .modal-footer,
-  .btn-close {
-    display: none !important;
-  }
+/* Foto en formato cuadrado */
+.foto-cuadrada {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 6px;
 }

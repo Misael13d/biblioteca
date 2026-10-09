@@ -7,11 +7,12 @@ import { ConfirmModalComponent } from '../modals/confirm-modal.component';
 import { PersonalFormComponent } from '../modals/personal-form/personal-form.component';
 import { PersonalAccesoComponent } from '../modals/personal-acceso/personal-acceso.component';
 import { PersonalVerComponent } from '../modals/personal-ver/personal-ver.component';
+import { AuthImageDirective } from '../../../shared/directives/auth-image.directive';
 
 @Component({
   selector: 'app-personal-list',
   standalone: true,
-  imports: [CommonModule, FormsModule, ConfirmModalComponent, PersonalFormComponent, PersonalAccesoComponent, PersonalVerComponent],
+  imports: [CommonModule, FormsModule, ConfirmModalComponent, PersonalFormComponent, PersonalAccesoComponent, PersonalVerComponent, AuthImageDirective  ],
   templateUrl: './personal-list.component.html',
   styleUrls: ['./personal-list.component.css']
 })
@@ -20,17 +21,13 @@ export class PersonalListComponent implements OnInit {
   listaPersonal: PersonalDTO[] = [];
   loading: boolean = false;
   errorMessage: string = '';
-  
-
-  //filtros
+    //filtros
   filtro: string = '';
   tipoper: string = '';
   estado: number | null = null;
-
   //paginacion
   page: number = 0;
   size: number = 10;
-
   mostrarConfirmModal: boolean = false;
   tituloModal: string = '';
   mensajeModal: string = '';
@@ -38,7 +35,6 @@ export class PersonalListComponent implements OnInit {
   tipoModal: 'danger' | 'success' | 'warning' | 'info' = 'warning';
   soloAceptarModal: boolean = false;
   accionPendiente: (() => void) | null = null;
-
   //personal
   mostrarFormModal: boolean = false;
   modoForm: 'crear' | 'modificar' = 'crear';
@@ -52,8 +48,11 @@ export class PersonalListComponent implements OnInit {
 
   totalRegistros: number = 0;
 
+  codperResaltado: number | null = null;
+  
+
   constructor(
-    private personalService: PersonalService
+    private personalService: PersonalService,
   ) {}
 
   ngOnInit(): void {
@@ -92,7 +91,9 @@ export class PersonalListComponent implements OnInit {
         this.errorMessage = error?.error?.message || 'Error al cargar el listado.';
         this.loading = false;
       }
+      
     });
+    
   }
 
   //filtros
@@ -204,7 +205,10 @@ export class PersonalListComponent implements OnInit {
       //llama al servicio crear
       this.personalService.crear(datos).subscribe({
         next: (personaCreada) => {
-          // Si hay archivo, subirlo después de crear
+          // guardar el codper para resaltarlo despues y poder visualizarlo///////////////////
+            this.page = 0;
+            this.resaltarPersona(personaCreada.codper);///////////////////////RESSALTAR
+          //subir la foto si existe
           if (archivo) {
             this.personalService.subirFoto(personaCreada.codper, archivo).subscribe({
               next: () => {
@@ -213,7 +217,7 @@ export class PersonalListComponent implements OnInit {
                 this.mostrarMensajeExito('Persona registrada correctamente');
               },
               error: (err) => {
-                this.mostrarMensajeExito('Persona registrada, pero la foto no se pudo subir');
+                this.mostrarMensajeError('Persona registrada, pero la foto no se pudo subir');
               }
             });
           } else {
@@ -222,8 +226,9 @@ export class PersonalListComponent implements OnInit {
             this.mostrarMensajeExito('Persona registrada correctamente');
           }
         },
+        //error jalado desde el backend PERSONAL CONTROLLER
         error: (err) => {
-          alert(err?.error?.message || 'Error al crear');
+          this.mostrarMensajeError(err?.error?.message || 'Error al crear');
         }
       });
     } else {
@@ -231,29 +236,36 @@ export class PersonalListComponent implements OnInit {
       if (!this.personalSeleccionado) return;
 
       this.personalService.modificar(this.personalSeleccionado.codper, datos).subscribe({
-        next: () => {
+        next: (personaActualizada) => {
+          this.mostrarFormModal = false;
+
+          // Actualizar en memoria
+          const idx = this.encontrarIndice(personaActualizada.codper);
+          if (idx !== -1) {
+            this.listaPersonal[idx] = personaActualizada;
+          }
+          
+          this.resaltarPersona(personaActualizada.codper);////////////RESALTAR
           // Si hay archivo nuevo, subirlo
           if (archivo) {
-            this.personalService.subirFoto(this.personalSeleccionado!.codper, archivo).subscribe({
-              next: () => {
-                this.mostrarFormModal = false;
-                this.cargarListado();
+            this.personalService.subirFoto(personaActualizada.codper, archivo).subscribe({
+              next: (personaConFoto) => {
+                // Actualizar con la nueva foto
+                if (idx !== -1) {
+                  this.listaPersonal[idx] = personaConFoto;
+                }
                 this.mostrarMensajeExito('Persona modificada correctamente');
               },
               error: () => {
-                this.mostrarFormModal = false;
-                this.cargarListado();
-                this.mostrarMensajeExito('Persona modificada, pero la foto no se pudo actualizar');
+                this.mostrarMensajeError('Persona modificada, pero la foto no se pudo actualizar');
               }
             });
           } else {
-            this.mostrarFormModal = false;
-            this.cargarListado();
             this.mostrarMensajeExito('Persona modificada correctamente');
           }
         },
         error: (err) => {
-          alert(err?.error?.message || 'Error al modificar');
+          this.mostrarMensajeError(err?.error?.message || 'Error al modificar');
         }
       });
     }
@@ -266,8 +278,8 @@ export class PersonalListComponent implements OnInit {
       mensaje,
       'Aceptar',
       'success',
-      () => {},   // no hace nada al confirmar
-      true        // soloAceptar
+      () => {},   
+      true        
     );
   }
 
@@ -293,10 +305,19 @@ export class PersonalListComponent implements OnInit {
         password: datos.password,
         repetirPassword: datos.repetirPassword
       }).subscribe({
-        next: () => {
+        next: (personaActualizada) => {
           this.mostrarAccesoModal = false;
           this.personalAcceso = null;
-          this.cargarListado();
+
+          // Actualizar en memoria
+          const idx = this.encontrarIndice(personaActualizada.codper);
+          if (idx !== -1) {
+            this.listaPersonal[idx] = personaActualizada;
+          }
+
+          
+          this.resaltarPersona(personaActualizada.codper); /////////// Resaltar
+
           this.mostrarMensajeExito('Acceso asignado correctamente.');
         },
         error: (err) => {
@@ -304,21 +325,31 @@ export class PersonalListComponent implements OnInit {
         }
       });
     } else {
-      // PUT /personal/{codper}/password
-      this.personalService.modificarPassword(this.personalAcceso.codper, {
-        password: datos.password,
-        repetirPassword: datos.repetirPassword
-      }).subscribe({
-        next: () => {
-          this.mostrarAccesoModal = false;
-          this.personalAcceso = null;
-          this.mostrarMensajeExito('Contraseña modificada correctamente.');
-        },
-        error: (err) => {
-          this.mostrarMensajeError(err?.error?.message || 'Error al modificar la contraseña.');
-        }
-      });
-    }
+        // PUT /personal/{codper}/password
+        this.personalService.modificarPassword(this.personalAcceso.codper, {
+          password: datos.password,
+          repetirPassword: datos.repetirPassword
+        }).subscribe({
+          next: (personaActualizada) => {
+            this.mostrarAccesoModal = false;
+            this.personalAcceso = null;
+
+            // Actualizar en memoria
+            const idx = this.encontrarIndice(personaActualizada.codper);
+            if (idx !== -1) {
+              this.listaPersonal[idx] = personaActualizada;
+            }
+
+            
+            this.resaltarPersona(personaActualizada.codper); ////////////// Resaltar
+
+            this.mostrarMensajeExito('Contraseña modificada correctamente.');
+          },
+          error: (err) => {
+            this.mostrarMensajeError(err?.error?.message || 'Error al modificar la contraseña.');
+          }
+        });
+      }
   }
 
 
@@ -331,8 +362,14 @@ export class PersonalListComponent implements OnInit {
       'danger',
       () => {
         this.personalService.eliminar(persona.codper).subscribe({
-          next: () => {
-            this.cargarListado();
+          next: (personaActualizada) => {
+            const idx = this.encontrarIndice(personaActualizada.codper);
+            if (idx !== -1) {
+              this.listaPersonal[idx] = personaActualizada;
+            }
+            
+            this.resaltarPersona(personaActualizada.codper); ///////RESALTAR
+
             this.mostrarMensajeExito('Persona dada de baja correctamente.');
           },
           error: (err) => {
@@ -352,8 +389,12 @@ export class PersonalListComponent implements OnInit {
       'success',
       () => {
         this.personalService.habilitar(persona.codper).subscribe({
-          next: () => {
-            this.cargarListado();
+          next: (personaActualizada) => {
+            const idx = this.encontrarIndice(personaActualizada.codper);
+            if (idx !== -1) {
+              this.listaPersonal[idx] = personaActualizada;
+            }
+             this.resaltarPersona(personaActualizada.codper);  ////////RESALTAR
             this.mostrarMensajeExito('Persona habilitada correctamente.');
           },
           error: (err) => {
@@ -374,6 +415,26 @@ export class PersonalListComponent implements OnInit {
       () => {},
       true
     );
+  }
+
+  //encontrar el indice
+  private encontrarIndice(codper: number): number {
+    return this.listaPersonal.findIndex(p => p.codper === codper);
+  }
+  //RESALTAR PERSONA
+  private resaltarPersona(codper: number) {
+    this.codperResaltado = codper;
+    this.limpiarResaltadoDespuesDe(5000);
+  }
+
+  // Limpiar el resaltado después de  ms
+  private limpiarResaltadoDespuesDe(ms: number) {
+    const codperActual = this.codperResaltado;
+    setTimeout(() => {
+      if (this.codperResaltado === codperActual) {
+        this.codperResaltado = null;
+      }
+    }, ms);
   }
 
   onVer(persona: PersonalDTO) {

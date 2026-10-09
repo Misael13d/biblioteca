@@ -47,16 +47,43 @@ export class PersonalAccesoComponent implements OnInit {
       return;
     }
 
+    // Login sin espacios
+    if (this.esAsignar && this.login.includes(' ')) {
+      this.errorMessage = 'El nombre de usuario no puede contener espacios.';
+      return;
+    }
+
+    // Password obligatoria
     if (!this.password.trim()) {
       this.errorMessage = 'La contraseña es obligatoria.';
       return;
     }
 
+    // Password sin espacios
+    if (this.password.includes(' ')) {
+      this.errorMessage = 'No se admiten espacios en la contraseña.';
+      return;
+    }
+
+    // Password mínimo 6 caracteres
+    if (this.password.length < 6) {
+      this.errorMessage = 'La contraseña debe tener al menos 6 caracteres.';
+      return;
+    }
+
+    // Repetir password obligatorio
     if (!this.repetirPassword.trim()) {
       this.errorMessage = 'Debe repetir la contraseña.';
       return;
     }
 
+    // Repetir password sin espacios
+    if (this.repetirPassword.includes(' ')) {
+      this.errorMessage = 'No se admiten espacios en la contraseña.';
+      return;
+    }
+
+    // Contraseñas coinciden
     if (this.password !== this.repetirPassword) {
       this.errorMessage = 'Las contraseñas no coinciden.';
       return;
@@ -68,6 +95,12 @@ export class PersonalAccesoComponent implements OnInit {
       password: this.password,
       repetirPassword: this.repetirPassword
     });
+  }
+  // sin espacio al escribir
+  sinEspacios(event: KeyboardEvent) {
+    if (event.key === ' ') {
+      event.preventDefault();
+    }
   }
 
   onCancelar() {

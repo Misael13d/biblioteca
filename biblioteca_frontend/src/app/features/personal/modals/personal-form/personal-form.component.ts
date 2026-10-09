@@ -78,6 +78,16 @@ export class PersonalFormComponent implements OnInit {
     }
   }
 
+  soloDigitosInput(event: any) {
+    const valorOriginal = event.target.value;
+    const valorLimpio = valorOriginal.replace(/[^0-9]/g, '');
+
+    if (valorOriginal !== valorLimpio) {
+      event.target.value = valorLimpio;
+      this.cedula = valorLimpio;
+    }
+  }
+
   onFileSelected(event: any) {
     const archivo: File = event.target.files[0];
     if (archivo) {
@@ -120,14 +130,15 @@ export class PersonalFormComponent implements OnInit {
     }
 
     //cedula opcional
-    const cedulaLimpia = this.cedula && this.cedula.trim() !== '' ? this.cedula.trim() : null;
-
+    const cedulaLimpia = this.cedula ? this.cedula.replace(/[^0-9]/g, '') : '';
+    const cedulaFinal = cedulaLimpia !== '' ? cedulaLimpia : null;
+    
     //filtrar telefonos vacíos
     const telefonosLimpios = this.telefonos.filter(t => t && t.trim() !== '');
 
-    //armar datos
+    //datos
     const datos = {
-      cedula: cedulaLimpia,
+      cedula: cedulaFinal,
       nombre: this.nombre,
       ap: this.ap,
       am: this.am,

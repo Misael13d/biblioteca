@@ -85,13 +85,14 @@
           </td>
         </tr>
 
-        <tr *ngFor="let persona of listaPersonal">
+        <tr *ngFor="let persona of listaPersonal"
+           [class.resaltado]="persona.codper === codperResaltado">
           <!-- fot -->
           <td>
-            <img [src]="getFotoUrl(persona.foto)" 
-                 alt="Foto" 
-                 class="rounded-circle"
-                 width="40" height="40">
+          <img [appAuthImage]="persona.foto" 
+              alt="Foto" 
+              class="rounded-circle"
+              width="40" height="40">
           </td>
 
           <!-- nombre completo -->
@@ -195,7 +196,8 @@
   </div>
 
   <!-- paginacion -->
-  <div class="d-flex justify-content-center mt-3" *ngIf="totalPaginas > 1">
+  <div class="d-flex flex-column align-items-center mt-3" *ngIf="totalPaginas > 1">
+    
     <div class="d-flex gap-1">
       <button class="pagination-btn"
               (click)="irAPagina(page - 1)"
@@ -214,6 +216,12 @@
         >>
       </button>
     </div>
+
+    <!-- Texto de información -->
+    <small class="text-muted mt-2">
+      Mostrando página {{ page + 1 }} de {{ totalPaginas }}
+    </small>
+
   </div>
 
   <!-- error -->
@@ -234,7 +242,7 @@
     (cancelar)="onCancelarModal()">
   </app-confirm-modal>
 
-  <!-- Modal de Formulario (Crear/Modificar) -->
+  <!-- Modal de Formulario Crear/Modificar-->
   <app-personal-form
     *ngIf="mostrarFormModal"
     [modo]="modoForm"
@@ -243,7 +251,7 @@
     (cancelar)="onCancelarForm()">
   </app-personal-form>
 
-  <!-- Modal de Acceso (B-4.5 / B-4.6) -->
+  <!-- Modal de Acceso-->
   <app-personal-acceso
     *ngIf="mostrarAccesoModal && personalAcceso"
     [personal]="personalAcceso"

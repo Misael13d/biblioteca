@@ -1,11 +1,19 @@
 .personal-container {
   padding: 20px;
-  background: #fff;
+  background: #cbd3dd;
   border-radius: 8px;
+  margin: 20px;
+  border: 2px solid #1e2a38e7;
 }
 
 .table td, .table th {
   vertical-align: middle;
+  background: #cbd3dd;
+}
+
+.table th{
+  background: #1e2a38e7;
+  color: white;
 }
 
 .table img {
@@ -22,6 +30,7 @@ i[role="button"] {
 i[role="button"]:hover {
   opacity: 0.6;
 }
+
 
 /* =========================================================
    PAGINADOR
@@ -251,7 +260,7 @@ i[role="button"]:hover {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background-color: rgba(184, 182, 182, 0.568);
+  background-color: rgba(233, 231, 231, 0.568);
   border: 1px solid rgb(213, 213, 213);
   border-radius: 10px;
   cursor: pointer;
@@ -428,4 +437,31 @@ i[role="button"]:hover {
 
 .restoreBtn:hover::after {
   transform: translateX(-50%) scaleX(1);
+}
+
+/* =========================================================
+   RESALTADO TEMPORAL DE NUEVO REGISTRO
+   ========================================================= */
+
+@keyframes resaltadoFade {
+  0% {
+    background-color: #3c668098;
+  }
+  
+  50% {
+    background-color: #213e7498;
+  }
+  100% {
+    background-color: transparent;
+  }
+}
+
+tr.resaltado td {
+  animation: resaltadoFade 4s ease-out forwards !important;
+}
+
+/* Ajuste para que el fondo se aplique a las celdas también */
+tr.resaltado td {
+  background-color: transparent;
+  transition: background-color 0.3s;
 }

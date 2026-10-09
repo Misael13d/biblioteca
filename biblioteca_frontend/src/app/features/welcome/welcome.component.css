@@ -1,0 +1,209 @@
+/* =========================================================
+   CONTENEDOR PRINCIPAL
+   ========================================================= */
+
+.welcome-container {
+  padding: 40px 50px;
+  min-height: calc(100vh - 100px);
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   ENCABEZADO
+   ========================================================= */
+
+.welcome-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 40px;
+  margin-bottom: 30px;
+}
+
+.header-left {
+  flex-shrink: 0;
+}
+
+.welcome-title {
+  font-size: 5.5rem;
+  font-weight: 700;
+  color: #1e2a38;
+  margin: 0;
+  line-height: 1;
+  letter-spacing: 2px;
+}
+
+.welcome-subtitle {
+  font-size: 1.25rem;
+  font-weight: 400;
+  color: #4a5568;
+  margin: 8px 0 0 0;
+  letter-spacing: 4px;
+  width: 100%;
+}
+
+
+
+/* =========================================================
+   CONTENIDO: IMAGEN Y FRASE EN HORIZONTAL
+   ========================================================= */
+
+.welcome-content {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;   /* ← separa imagen a la izquierda y frase a la derecha */
+  gap: 60px;
+  width: 100%;
+}
+/* =========================================================
+   IMAGEN Y NOMBRE
+   ========================================================= */
+
+.welcome-image-wrapper {
+  flex: 1;                          /* ← ocupa el espacio disponible */
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.welcome-image-wrapper img {
+  display: block;
+  max-width: 100%;
+  max-height: 500px;                /* ← aumentado para que crezca más */
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+
+.autor-nombre {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #1e2a38;
+  margin: 15px 0 0 0;
+  letter-spacing: 1px;
+  text-align: center;
+}
+
+/* =========================================================
+   FRASE AL LADO DERECHO DE LA IMAGEN
+   ========================================================= */
+
+.welcome-footer {
+  flex: 1;                          /* ← ocupa el espacio restante */
+  min-width: 0;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;        /* ← pegado a la derecha */
+}
+
+.frase {      
+  text-align: center;                /* ← alineada a la derecha */
+}
+
+.frase p {
+  font-size: 2.5rem;                /* ← texto más grande */
+  font-style: italic;
+  color: #4a5568;
+  margin: 0;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   RESPONSIVE
+   ========================================================= */
+@media (max-width: 1230px) {
+  .welcome-container {
+    padding: 25px 20px;
+  }
+
+  .welcome-header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .welcome-title {
+    font-size: 4.2rem;
+    letter-spacing: 1px;
+  }
+
+  .welcome-subtitle {
+    font-size: 1.10rem;
+    letter-spacing: 2px;
+  }
+  
+.frase p {
+    font-size: 1.3rem;
+  }
+
+}
+
+
+@media (max-width: 768px) {
+
+  .welcome-container {
+    padding: 25px 20px;
+  }
+
+  .welcome-header {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .welcome-title {
+    font-size: 2.2rem;
+    letter-spacing: 1px;
+  }
+
+  .welcome-subtitle {
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+  }
+
+  /* REGLA frase */
+  .welcome-content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 20px;
+  }
+
+  .welcome-image-wrapper {
+    order: 2;
+    width: 100%;
+    padding: 10px 0;
+  }
+  .welcome-image-wrapper {
+  padding: 0;                   /* ← sin padding */
+}
+
+  .welcome-image-wrapper img {
+    max-width: 100%;
+    max-height: 300px;
+  }
+
+  .autor-nombre {
+    font-size: 1.1rem;
+  }
+
+  .welcome-footer {
+    order: 1;
+    flex: none;
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .frase {
+    max-width: 100%;
+    text-align: left;
+  }
+
+  .frase p {
+    font-size: 1.1rem;
+  }
+}
