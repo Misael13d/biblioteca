@@ -27,7 +27,9 @@ public class SecurityConfig {
                 .csrf(csrf -> csrf.disable())
                 .cors(cors -> cors.configurationSource(request -> {
                     var corsConfig = new org.springframework.web.cors.CorsConfiguration();
-                    corsConfig.addAllowedOrigin("http://localhost:4200");
+                    //permitir conexiones de la red////////////////////////////
+                    corsConfig.addAllowedOriginPattern("*");
+                    //corsConfig.addAllowedOrigin("http://localhost:4200"); //permitir solo local
                     corsConfig.addAllowedMethod("*");
                     corsConfig.addAllowedHeader("*");
                     corsConfig.setAllowCredentials(true);
