@@ -9,7 +9,7 @@
           </button>
         </div>
        <ul class="menu-list">
-          <!-- Inicio (fijo, sin desplegable) -->
+          <!-- Inicio -->
           <li class="menu-item">
             <a routerLink="/" 
               routerLinkActive="active"
@@ -46,7 +46,7 @@
   <div class="main-content">
   
     <header class="topbar">
-      <!-- Botón hamburguesa (solo móvil) -->
+      <!-- Botón hamburguesa  -->
       <button class="btn-toggle-mobile" 
               [class.d-none]="sidebarAbierto"
               (click)="toggleSidebar()">
@@ -102,7 +102,7 @@
                       <input type="file" hidden accept=".jpg,.jpeg,.png" (change)="onCambiarFoto($event)">
                     </label>
                   </div>
-                  <!-- Columna derecha: Nombre del usuario -->
+                  <!-- Columna derechaNombre del usuario -->
                   <div class="col-8 d-flex align-items-center justify-content-center">
                     <p class="fw-bold mb-0">{{ usuarioConectado }}</p>
                   </div>
@@ -161,7 +161,7 @@
   </div>
 </div>
 
-<!-- Modal de Mensajes exito/error-->
+<!-- Modal de Mensajes exitoerror-->
 <div class="modal fade show d-block" *ngIf="mostrarMensaje" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
   <div class="modal-dialog modal-dialog-centered" style="max-width: 400px;">
     <div class="modal-content">

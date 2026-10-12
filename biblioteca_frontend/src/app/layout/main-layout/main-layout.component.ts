@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { LoginComponent } from '../../features/auth/login/login.component';
 import { AuthService } from '../../features/auth/auth.service';
 import { RolDTO, MenuDTO } from '../../core/models/api-response.model';
-import { AuthImageDirective } from '../../shared/directives/auth-image.directive';   // ← NUEVO
+import { AuthImageDirective } from '../../shared/directives/auth-image.directive'; //para las imagenes
 
 @Component({
   selector: 'app-main-layout',
@@ -17,7 +17,7 @@ import { AuthImageDirective } from '../../shared/directives/auth-image.directive
     LoginComponent, 
     RouterLink, 
     RouterLinkActive,
-    AuthImageDirective               // ← NUEVO
+    AuthImageDirective             
   ],
   templateUrl: './main-layout.component.html',
   styleUrls: ['./main-layout.component.css']
@@ -34,7 +34,7 @@ export class MainLayoutComponent implements OnInit {
   menus: MenuDTO[] = [];
   rolesAbierto: boolean = false;
 
-  // ← CAMBIO: ahora guarda solo el NOMBRE del archivo, no la URL
+  //guarda solo el NOMBRE del archivo no la URL
   fotoUsuarioNombre: string = '';
 
   mostrarMensaje: boolean = false;
@@ -106,7 +106,7 @@ export class MainLayoutComponent implements OnInit {
     localStorage.removeItem('codper');
 
     this.usuarioConectado = 'Invitado';
-    this.fotoUsuarioNombre = '';        // ← CAMBIO (antes: fotoUsuario = 'usuario.png')
+    this.fotoUsuarioNombre = ''; 
     this.roles = [];
     this.menus = [];
     this.rolSeleccionado = null;
@@ -252,7 +252,7 @@ export class MainLayoutComponent implements OnInit {
       next: (respuesta: any) => {
         localStorage.setItem('foto', respuesta.foto);
 
-        // ← CAMBIO: guardar solo el nombre del archivo
+        // guardar solo el nombre del archivo
         this.fotoUsuarioNombre = respuesta.foto;
 
         this.mostrarMensajeModal('Exito', 'Foto actualizada correctamente.', 'success');

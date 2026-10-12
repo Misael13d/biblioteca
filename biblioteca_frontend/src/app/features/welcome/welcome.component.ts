@@ -13,7 +13,6 @@ export class WelcomeComponent implements OnInit {
   usuarioConectado: string = 'Invitado';
   fraseAleatoria: string = '';
 
-  // Lista de frases de Einstein
     frases: string[] = [
         '"Plantear nuevas preguntas, nuevas posibilidades, considerar los viejos problemas desde un nuevo ángulo, requiere imaginación creativa y marca un avance real en la ciencia."',
         '"Hablo a todos de la misma forma, ya sea el basurero o el presidente de la universidad"',
@@ -80,22 +79,17 @@ export class WelcomeComponent implements OnInit {
     this.fraseAleatoria = this.obtenerFraseAleatoria();
   }
 
-  // Devuelve una frase aleatoria distinta a la actual (si hay más de 1)
+  // frase aleatoria
   obtenerFraseAleatoria(): string {
     if (this.frases.length === 0) return '';
     if (this.frases.length === 1) return this.frases[0];
 
     let nuevaFrase = this.fraseAleatoria;
-    // Repetir hasta que sea distinta a la actual
+    // Repetir hasta que sea distinta a la que se muestra
     while (nuevaFrase === this.fraseAleatoria) {
       const indice = Math.floor(Math.random() * this.frases.length);
       nuevaFrase = this.frases[indice];
     }
     return nuevaFrase;
-  }
-
-  // Cambiar la frase al hacer clic (opcional)
-  cambiarFrase(): void {
-    this.fraseAleatoria = this.obtenerFraseAleatoria();
   }
 }

@@ -143,7 +143,7 @@
 
 
 /* =========================================================
-   SUBMENÚ (DESPLEGABLE)
+   SUBMENu
    ========================================================= */
 
 .submenu {
@@ -451,7 +451,6 @@
   font-weight: 600;
 }
 
-/* Botón hamburguesa móvil: oculto por defecto (desktop) */
 .btn-toggle-mobile {
   display: none;
   background: none;
@@ -464,7 +463,7 @@
 }
 
 /* =========================================================
-   OCULTAR SIDEBAR EN PANTALLAS MUY PEQUEÑAS
+   OCULTAR SIDEBAR EN PANTALLAS  PEQUEÑAS
    ========================================================= */
 @media (max-width: 810px) {
 
@@ -473,7 +472,6 @@
     align-items: center;
   }
 
-  /* Aquí está la clave: override de la transición */
   .sidebar,
   .sidebar.active {
     transition: transform 0.0s ease !important;

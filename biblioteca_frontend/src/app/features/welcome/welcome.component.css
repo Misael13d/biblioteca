@@ -1,7 +1,6 @@
-/* =========================================================
+/* =================================================
    CONTENEDOR PRINCIPAL
    ========================================================= */
-
 .welcome-container {
   padding: 40px 50px;
   min-height: calc(100vh - 100px);
@@ -13,7 +12,7 @@
 
 /* =========================================================
    ENCABEZADO
-   ========================================================= */
+   ==================================================== */
 
 .welcome-header {
   display: flex;
@@ -55,7 +54,7 @@
   flex: 1;
   display: flex;
   align-items: center;
-  justify-content: space-between;   /* ← separa imagen a la izquierda y frase a la derecha */
+  justify-content: space-between;   
   gap: 60px;
   width: 100%;
 }
@@ -64,7 +63,7 @@
    ========================================================= */
 
 .welcome-image-wrapper {
-  flex: 1;                          /* ← ocupa el espacio disponible */
+  flex: 1;                        
   min-width: 0;
   display: flex;
   flex-direction: column;
@@ -76,7 +75,7 @@
 .welcome-image-wrapper img {
   display: block;
   max-width: 100%;
-  max-height: 500px;                /* ← aumentado para que crezca más */
+  max-height: 500px;        
   width: auto;
   height: auto;
   object-fit: contain;
@@ -93,22 +92,22 @@
 
 /* =========================================================
    FRASE AL LADO DERECHO DE LA IMAGEN
-   ========================================================= */
+   ======================================================= */
 
 .welcome-footer {
-  flex: 1;                          /* ← ocupa el espacio restante */
+  flex: 1;                         
   min-width: 0;
   display: flex;
   align-items: center;
-  justify-content: flex-end;        /* ← pegado a la derecha */
+  justify-content: flex-end;     
 }
 
 .frase {      
-  text-align: center;                /* ← alineada a la derecha */
+  text-align: center;               
 }
 
 .frase p {
-  font-size: 2.5rem;                /* ← texto más grande */
+  font-size: 2.5rem;             
   font-style: italic;
   color: #4a5568;
   margin: 0;
@@ -179,7 +178,7 @@
     padding: 10px 0;
   }
   .welcome-image-wrapper {
-  padding: 0;                   /* ← sin padding */
+  padding: 0;                 
 }
 
   .welcome-image-wrapper img {

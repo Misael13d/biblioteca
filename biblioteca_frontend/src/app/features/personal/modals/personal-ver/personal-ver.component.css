@@ -37,7 +37,6 @@
       left: 0;
       top: 0;
       width: 100%;
-          /* Quitar borde y sombra al imprimir */
       box-shadow: none !important;
       border: none !important;
       border-radius: 0 !important;
@@ -49,7 +48,7 @@
     }
   }
 
-/* Foto en formato cuadrado */
+/* Foto en cuadrado */
 .foto-cuadrada {
   width: 130px;
   height: 130px;

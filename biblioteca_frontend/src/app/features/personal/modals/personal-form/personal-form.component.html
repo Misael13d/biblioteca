@@ -2,14 +2,13 @@
   <div class="modal-dialog modal-dialog-centered" style="max-width: 550px;">
     <div class="modal-content">
 
-      <!-- Encabezado -->
+
       <div class="modal-header">
         <h5 class="modal-title">
           {{ modo === 'crear' ? 'Adicionar Nueva Persona' : 'Modificar Datos del Personal' }}
         </h5>
       </div>
 
-      <!-- Cuerpo -->
       <div class="modal-body">
 
         <!-- Cedula -->
@@ -116,14 +115,13 @@
           </div>
         </div>
 
-        <!-- Errores del frontend -->
+        <!-- Errores -->
         <div *ngIf="errorMessage" class="alert alert-danger py-2 mt-2 mb-0">
           {{ errorMessage }}
         </div>
 
       </div>
 
-      <!-- Botones -->
       <div class="modal-footer justify-content-center">
         <button class="btn btn-secondary" (click)="onCancelar()">Cancelar</button>
         <button class="btn btn-primary" (click)="onGuardar()">
