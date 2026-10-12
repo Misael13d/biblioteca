@@ -1,20 +1,16 @@
 import { Injectable } from '@angular/core';
 import { HttpClient, HttpHeaders, HttpParams } from '@angular/common/http';
 import { Observable } from 'rxjs';
-import {
-  PersonalDTO,
-  PersonalCreateDTO,
-  AccesoDTO,
-  PasswordUpdateDTO
-} from '../../core/models/api-response.model';
+import { PersonalDTO, PersonalCreateDTO, AccesoDTO, PasswordUpdateDTO } from '../../core/models/api-response.model';
+import { environment } from '../../../environments/environment';
 
 @Injectable({
   providedIn: 'root'
 })
 export class PersonalService {
 
-  private apiUrl = 'http://localhost:8080/personal';
-  private uploadUrl = 'http://localhost:8080/uploads';
+  private apiUrl = '${envirnment.apiUrl}/personal';
+  private uploadUrl = '${envirnment.apiUrl}/uploads';
 
   constructor(private http: HttpClient) { }
 

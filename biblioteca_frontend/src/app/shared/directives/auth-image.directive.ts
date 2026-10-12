@@ -1,5 +1,6 @@
 import { Directive, ElementRef, Input, OnChanges, OnDestroy, SimpleChanges } from '@angular/core';
 import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { environment } from '../../../environments/environment';
 
 @Directive({
   selector: 'img[appAuthImage]',
@@ -40,7 +41,7 @@ export class AuthImageDirective implements OnChanges, OnDestroy {
     const token = localStorage.getItem('token') || '';
     const headers = new HttpHeaders({ 'Authorization': `Bearer ${token}` });
 
-    this.http.get(`http://localhost:8080/uploads/${this.appAuthImage}`, {
+    this.http.get(`${environment.apiUrl}/uploads/${this.appAuthImage}`, {
       headers,
       responseType: 'blob'
     }).subscribe({
