@@ -9,8 +9,8 @@ import { environment } from '../../../environments/environment';
 })
 export class PersonalService {
 
-  private apiUrl = '${envirnment.apiUrl}/personal';
-  private uploadUrl = '${envirnment.apiUrl}/uploads';
+  private apiUrl =`${environment.apiUrl}/personal`;
+  private uploadUrl = `${environment.apiUrl}/uploads`;
 
   constructor(private http: HttpClient) { }
 
