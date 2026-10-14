@@ -211,6 +211,6 @@ INSERT INTO PERSONAS (CODPER, NOMBRE, AP, AM, GENERO, ESTADO, TIPOPER, FOTO) VAL
 
 
 
-truncate table personas,usuarios,datos,rolusu, TELEFONOS
+--truncate table personas,usuarios,datos,rolusu, TELEFONOS
 
-select * from datos
+--select * from datos
