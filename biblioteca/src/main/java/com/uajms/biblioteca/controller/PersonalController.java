@@ -230,12 +230,12 @@ public class PersonalController {
             if (datosActuales.isPresent()) {
                 // Ya existía → verificar si cambió
                 if (!datosActuales.get().getCi().equals(nuevaCedula)) {
-                    // Va a cambiar → validar duplicado en OTRA persona
+                    // Va a cambiar  validar duplicado en OTRA persona
                     if (datosRepo.existsById(nuevaCedula)) {
                         throw new RuntimeException("La cédula ya está registrada en otra persona.");
                     }
 
-                    // Eliminar la fila antigua (NO modificar la PK)
+                    // Eliminar la fila antigua
                     datosRepo.delete(datosActuales.get());
                     datosRepo.flush();   // Forzar DELETE antes del INSERT
 
@@ -248,7 +248,7 @@ public class PersonalController {
                 }
                 // Si la cédula es la misma, no hacemos nada
             } else {
-                // No existía → validar duplicado ANTES de crear
+                // No existía validar duplicado ANTES de crear
                 if (datosRepo.existsById(nuevaCedula)) {
                     throw new RuntimeException("La cédula ya está registrada en otra persona.");
                 }
@@ -260,7 +260,7 @@ public class PersonalController {
                 datosRepo.save(nuevoDatos);
             }
         } else {
-            // No viene cédula → si existía antes, eliminar el registro DATOS
+            // No viene cédula si existía antes, eliminar el registro DATOS
             datosActuales.ifPresent(datosRepo::delete);
         }
 
