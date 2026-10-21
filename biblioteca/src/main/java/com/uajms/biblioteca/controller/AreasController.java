@@ -123,7 +123,7 @@ public class AreasController {
         return ResponseEntity.ok(construirDTO(area));
     }
 
-    // DELETE /areas/{coda} — baja lógica
+    // DELETE /areas/{coda}
     @DeleteMapping("/{coda}")
     public ResponseEntity<AreasResponseDTO> eliminar(@PathVariable Integer coda) {
 

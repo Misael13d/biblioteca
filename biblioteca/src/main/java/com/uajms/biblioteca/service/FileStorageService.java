@@ -16,38 +16,36 @@ public class FileStorageService {
     @Value("${app.upload.dir}")
     private String uploadDir;
 
-    //guarda el archivo
+    @Value("${app.upload.documentos.dir}")
+    private String documentosDir;
+
+    // guardar foto
     public String guardarFoto(MultipartFile archivo, Integer codper) throws IOException {
 
-        //verificar que no estee vacio
         if (archivo.isEmpty()) {
-            throw new RuntimeException("El archivo está vacío.");
+            throw new RuntimeException("El archivo esta vacio.");
         }
 
-        //verificar la extension
         String nombreOriginal = archivo.getOriginalFilename();
         String extension = obtenerExtension(nombreOriginal);
         if (!extension.matches("(?i)\\.(jpg|jpeg|png)")) {
-            throw new RuntimeException("Solo se permiten archivos .jpg, .jpeg o .png");
+            throw new RuntimeException("Solo se permiten archivos .jpg .jpeg o .png");
         }
 
-        //renombrar la foto
         String nombreFinal = codper + extension;
 
-        //crear la carpeta
         Path carpeta = Paths.get(uploadDir).toAbsolutePath();
         if (!Files.exists(carpeta)) {
             Files.createDirectories(carpeta);
         }
 
-        // Guardar el archivo
         Path destino = carpeta.resolve(nombreFinal);
         Files.copy(archivo.getInputStream(), destino, StandardCopyOption.REPLACE_EXISTING);
 
         return nombreFinal;
     }
 
-    //eliminar un foto
+    // eliminar foto
     public void eliminarFoto(String nombreArchivo) throws IOException {
         if (nombreArchivo == null || nombreArchivo.isEmpty()) return;
 
@@ -55,7 +53,42 @@ public class FileStorageService {
         Files.deleteIfExists(archivo);
     }
 
-    //sacar la extension de un archivo
+    // guardar documento pdf
+    public String guardarDocumento(MultipartFile archivo, Integer codt, Integer codtipo) throws IOException {
+
+        if (archivo.isEmpty()) {
+            throw new RuntimeException("El archivo esta vacio.");
+        }
+
+        String nombreOriginal = archivo.getOriginalFilename();
+        String extension = obtenerExtension(nombreOriginal);
+        if (!extension.equalsIgnoreCase(".pdf")) {
+            throw new RuntimeException("Solo se permiten archivos .pdf");
+        }
+
+        // nombre final codt codtipo para evitar colisiones
+        String nombreFinal = codt + "_" + codtipo + ".pdf";
+
+        Path carpeta = Paths.get(documentosDir).toAbsolutePath();
+        if (!Files.exists(carpeta)) {
+            Files.createDirectories(carpeta);
+        }
+
+        Path destino = carpeta.resolve(nombreFinal);
+        Files.copy(archivo.getInputStream(), destino, StandardCopyOption.REPLACE_EXISTING);
+
+        return nombreFinal;
+    }
+
+    // eliminar documento pdf
+    public void eliminarDocumento(String nombreArchivo) throws IOException {
+        if (nombreArchivo == null || nombreArchivo.isEmpty()) return;
+
+        Path archivo = Paths.get(documentosDir).toAbsolutePath().resolve(nombreArchivo);
+        Files.deleteIfExists(archivo);
+    }
+
+    // sacar extension
     private String obtenerExtension(String nombre) {
         if (nombre == null || !nombre.contains(".")) return "";
         return nombre.substring(nombre.lastIndexOf("."));

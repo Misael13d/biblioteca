@@ -1,0 +1,51 @@
+<div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 550px;">
+    <div class="modal-content" id="print-area-autor">
+
+      <div class="modal-body">
+        <h5 class="fw-bold">DATOS DEL AUTOR</h5>
+        <br>
+
+        <div class="row mb-2">
+          <div class="col-12">
+            <small class="text-muted d-block">Apellidos y Nombres:</small>
+            <span class="fw-bold">{{ nombreCompleto }}</span>
+          </div>
+        </div>
+
+        <div class="row mb-2">
+          <div class="col-6">
+            <small class="text-muted d-block">Codigo de Autor:</small>
+            <span class="fw-bold">{{ autor.coda }}</span>
+          </div>
+          <div class="col-6">
+            <small class="text-muted d-block">Genero:</small>
+            <span class="fw-bold">
+              {{ autor.genero === 'M' ? 'Masculino' : (autor.genero === 'F' ? 'Femenino' : '-') }}
+            </span>
+          </div>
+        </div>
+
+        <div class="row mb-2">
+          <div class="col-12">
+            <small class="text-muted d-block">Estado:</small>
+            <span class="fw-bold">
+              {{ autor.estado === 1 ? 'Activo' : 'Inactivo' }}
+            </span>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="modal-footer justify-content-center">
+        <button class="btn btn-secondary" (click)="onCerrar()">
+          <i class="fas fa-times"></i> Cerrar
+        </button>
+        <button class="btn btn-primary" (click)="onImprimir()">
+          <i class="fas fa-print"></i> Imprimir
+        </button>
+      </div>
+
+    </div>
+  </div>
+</div>

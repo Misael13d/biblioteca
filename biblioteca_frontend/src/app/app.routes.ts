@@ -6,6 +6,10 @@ import { PersonalListComponent } from './features/personal/personal-list/persona
 import { authGuard } from './core/guards/auth.guards';
 import { NotFoundComponent } from './features/not-found/not-found.component';
 import { WelcomeComponent } from './features/welcome/welcome.component';
+import { AreasListComponent } from './features/areas/areas-list/areas-list.component';
+import { EditorialesListComponent } from './features/editoriales/editoriales-list/editoriales-list.component';
+import { TiposListComponent } from './features/tipos/tipos-list/tipos-list.component';
+import { AutoresListComponent } from './features/autores/autores-list/autores-list.component';
 
 export const routes: Routes = [
   {
@@ -13,7 +17,11 @@ export const routes: Routes = [
     component: MainLayoutComponent,
     children: [
       { path: '', component: WelcomeComponent },
-      { path: 'personal', component: PersonalListComponent, canActivate: [authGuard] }
+      { path: 'personal', component: PersonalListComponent, canActivate: [authGuard] },
+      { path: 'areas', component: AreasListComponent, canActivate: [authGuard] },
+      { path: 'editoriales', component: EditorialesListComponent, canActivate: [authGuard] },
+      { path: 'tipos', component: TiposListComponent, canActivate: [authGuard]},
+      { path: 'autores', component: AutoresListComponent, canActivate: [authGuard]}
       
       //roles menus clientes
     ]

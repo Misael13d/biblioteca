@@ -9,6 +9,7 @@ import java.util.List;
 @Getter
 @AllArgsConstructor
 @Builder
+//usado para usuarioscontroller
 public class MenuResponseDTO {
     private Integer codm;
     private String nombre;

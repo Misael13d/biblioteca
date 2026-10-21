@@ -14,5 +14,5 @@ public class TiposResponseDTO {
     private String nombre;
     private Integer estado;
     private Integer sw;
-    private long totalRegistros;
+    private Long totalRegistros;
 }

@@ -1,0 +1,40 @@
+.modal-content {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  border: none;
+}
+
+.modal-header {
+  border-bottom: 1px solid #ddd;
+}
+
+.modal-footer {
+  border-top: none;
+}
+
+@media print {
+  ::ng-deep body * {
+    visibility: hidden;
+  }
+
+  ::ng-deep #print-area-autor,
+  ::ng-deep #print-area-autor * {
+    visibility: visible;
+  }
+
+  ::ng-deep #print-area-autor {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    box-shadow: none !important;
+    border: none !important;
+    border-radius: 0 !important;
+  }
+
+  ::ng-deep .modal-footer,
+  ::ng-deep .btn-close {
+    display: none !important;
+  }
+}

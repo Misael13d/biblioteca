@@ -1,0 +1,9 @@
+files,language,blank,comment,code,"github.com/AlDanial/cloc v 2.10  T=0.30 s (319.7 files/s 14017.0 lines/s)"
+84,Java,726,170,2484
+1,Bourne Shell,32,52,211
+6,XML,0,0,198
+1,DOS Batch,24,0,165
+1,Maven,10,3,90
+1,Markdown,7,0,17
+2,Properties,4,2,14
+96,SUM,803,227,3179

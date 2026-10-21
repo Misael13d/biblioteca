@@ -7,7 +7,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class TiposUpdateDTO {
-    @NotBlank(message = "El nombre del área es obligatorio.")
+    @NotBlank(message = "El nombre del tipo es obligatorio.")
     private String nombre;
 
     private Integer sw;

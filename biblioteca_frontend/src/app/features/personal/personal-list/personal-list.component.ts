@@ -3,7 +3,7 @@ import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { PersonalService } from '../personal.service';
 import { PersonalDTO } from '../../../core/models/api-response.model';
-import { ConfirmModalComponent } from '../modals/confirm-modal.component';
+import { ConfirmModalComponent } from '../../../shared/components/confirm-modal/confirm-modal.component';
 import { PersonalFormComponent } from '../modals/personal-form/personal-form.component';
 import { PersonalAccesoComponent } from '../modals/personal-acceso/personal-acceso.component';
 import { PersonalVerComponent } from '../modals/personal-ver/personal-ver.component';

@@ -62,3 +62,78 @@ export interface PasswordUpdateDTO {
   password: string;
   repetirPassword: string;
 }
+
+// ==================== areas ====================
+export interface AreasDTO {
+  coda: number;
+  nombre: string;
+  estado: number;
+  totalRegistros?: number;
+}
+
+export interface AreasCreateDTO {
+  nombre: string;
+}
+
+export interface AreasUpdateDTO {
+  nombre: string;
+}
+
+// ==================== editoriales ====================
+export interface EditorialesDTO {
+  code: number;
+  nombre: string;
+  estado: number;
+  totalRegistros?: number;
+}
+
+export interface EditorialesCreateDTO {
+  nombre: string;
+}
+
+export interface EditorialesUpdateDTO {
+  nombre: string;
+}
+// ==================== tipos ====================
+export interface TiposDTO {
+  codtipo: number;
+  nombre: string;
+  estado: number;
+  sw: number;
+  totalRegistros?: number;
+}
+
+export interface TiposCreateDTO {
+  nombre: string;
+  sw: number;
+}
+
+export interface TiposUpdateDTO {
+  nombre: string;
+  sw: number;
+}
+
+// ==================== autores ====================
+export interface AutoresDTO {
+  coda: number;
+  nombre: string;
+  ap: string | null;
+  am: string | null;
+  genero: string | null;
+  estado: number;
+  totalRegistros?: number;
+}
+
+export interface AutoresCreateDTO {
+  nombre: string;
+  ap: string | null;
+  am: string | null;
+  genero: string | null;
+}
+
+export interface AutoresUpdateDTO {
+  nombre: string;
+  ap: string | null;
+  am: string | null;
+  genero: string | null;
+}

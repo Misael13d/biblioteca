@@ -1,13 +1,9 @@
 package com.uajms.biblioteca.controller;
 
-import com.uajms.biblioteca.dto.request.AreasUpdateDTO;
 import com.uajms.biblioteca.dto.request.TiposCreateDTO;
 import com.uajms.biblioteca.dto.request.TiposUpdateDTO;
-import com.uajms.biblioteca.dto.response.AreasResponseDTO;
 import com.uajms.biblioteca.dto.response.TiposResponseDTO;
-import com.uajms.biblioteca.model.AreasE;
 import com.uajms.biblioteca.model.TiposE;
-import com.uajms.biblioteca.repository.AreasRepo;
 import com.uajms.biblioteca.repository.TiposRepo;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -92,7 +88,7 @@ public class TiposController {
 
         TiposE tipos = TiposE.builder()
                 .codtipo(nuevaCodtipo)
-                .nombre(dto.getNombre().trim())
+                .nombre(nombre)
                 .estado(1)
                 .sw(nuevoSw)
                 .build();
@@ -102,7 +98,7 @@ public class TiposController {
         return ResponseEntity.status(HttpStatus.CREATED).body(construirDTO(tipos));
     }
 
-    // GET /areas/{codtipo}
+    // GET /tipos/{codtipo}
     @GetMapping("/{codtipo}")
     public ResponseEntity<TiposResponseDTO> obtener(@PathVariable Integer codtipo) {
 
@@ -112,7 +108,7 @@ public class TiposController {
         return ResponseEntity.ok(construirDTO(tipos));
     }
 
-    // PUT /areas/{codtipo} — modificar
+    // PUT /tipos/{codtipo} — modificar
     @PutMapping("/{codtipo}")
     public ResponseEntity<TiposResponseDTO> modificar(
             @PathVariable Integer codtipo,
@@ -129,10 +125,52 @@ public class TiposController {
             throw new RuntimeException("Ya existe otro tipo con el nombre '" + nombreNuevo + "'.");
         }
 
+        Integer nuevoSw = dto.getSw();
+
+        if (nuevoSw==null || nuevoSw==0) {
+            nuevoSw = 0;
+        } else{
+            nuevoSw = 1;
+        }
+
 
 
         tipos.setNombre(nombreNuevo);
-        tipos.setSw(dto.getSw());
+        tipos.setSw(nuevoSw);
+        tiposRepo.save(tipos);
+
+        return ResponseEntity.ok(construirDTO(tipos));
+    }
+
+    // DELETE /tipos/{codtipo}
+    @DeleteMapping("/{codtipo}")
+    public ResponseEntity<TiposResponseDTO> eliminar(@PathVariable Integer codtipo) {
+
+        TiposE tipos = tiposRepo.findById(codtipo)
+                .orElseThrow(() -> new RuntimeException("Tipo no encontrado con código: " + codtipo));
+
+        if (tipos.getEstado() == 0) {
+            throw new RuntimeException("El tipo ya está dado de baja.");
+        }
+
+        tipos.setEstado(0);
+        tiposRepo.save(tipos);
+
+        return ResponseEntity.ok(construirDTO(tipos));
+    }
+
+    // PATCH /tipos/{coda}/habilitar
+    @PatchMapping("/{codtipo}/habilitar")
+    public ResponseEntity<TiposResponseDTO> habilitar(@PathVariable Integer codtipo) {
+
+        TiposE tipos = tiposRepo.findById(codtipo)
+                .orElseThrow(() -> new RuntimeException("Tipo no encontrada con código: " + codtipo));
+
+        if (tipos.getEstado() == 1) {
+            throw new RuntimeException("El tipo ya está habilitado.");
+        }
+
+        tipos.setEstado(1);
         tiposRepo.save(tipos);
 
         return ResponseEntity.ok(construirDTO(tipos));
