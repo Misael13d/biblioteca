@@ -6,6 +6,7 @@ export interface AuthResponseDTO {
   username: string;
   foto: string | null; 
   codper: number;
+//  var: string;
 }
 
 export interface RolDTO {
@@ -68,6 +69,7 @@ export interface AreasDTO {
   coda: number;
   nombre: string;
   estado: number;
+ // fecha: string;
   totalRegistros?: number;
 }
 

@@ -84,6 +84,7 @@ public class AuthController {
                 .username(usuario.getLogin())
                 .foto(persona.getFoto())
                 .codper(persona.getCodper())
+                //.var("tu papi123")
                 .build();
 
         return ResponseEntity.ok(response);

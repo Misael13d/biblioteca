@@ -15,6 +15,7 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -163,6 +164,7 @@ public class AreasController {
                 .coda(area.getCoda())
                 .nombre(area.getNombre())
                 .estado(area.getEstado())
+                //.fecha(LocalDate.now().toString()) //para la fecha
                 .build();
     }
 }

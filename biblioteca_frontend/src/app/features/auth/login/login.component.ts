@@ -49,6 +49,7 @@ export class LoginComponent {
         localStorage.setItem('fecha', response.fecha);
         localStorage.setItem('foto', response.foto || '');
         localStorage.setItem('codper', response.codper.toString());
+      //  localStorage.setItem('var', response.var); // Guardar el valor de "var" en localStorage
 
         this.loginSuccess.emit();
       },

@@ -13,5 +13,6 @@ public class AreasResponseDTO {
     private Integer coda;
     private String nombre;
     private Integer estado;
+    //private String fecha;
     private Long totalRegistros;
 }

@@ -33,6 +33,7 @@ export class MainLayoutComponent implements OnInit {
   rolSeleccionado: number | null = null;
   menus: MenuDTO[] = [];
   rolesAbierto: boolean = false;
+  //varUsuario: string = ''; // ← NUEVO: propiedad para almacenar el valor de "var" del usuario
 
   // ← CAMBIO: ahora guarda solo el NOMBRE del archivo, no la URL
   fotoUsuarioNombre: string = '';
@@ -106,7 +107,7 @@ export class MainLayoutComponent implements OnInit {
     localStorage.removeItem('codper');
 
     this.usuarioConectado = 'Invitado';
-    this.fotoUsuarioNombre = '';        // ← CAMBIO (antes: fotoUsuario = 'usuario.png')
+    this.fotoUsuarioNombre = '';    
     this.roles = [];
     this.menus = [];
     this.rolSeleccionado = null;
@@ -127,6 +128,7 @@ export class MainLayoutComponent implements OnInit {
   obtenerUsuarioConectado() {
     const user = localStorage.getItem('user');
     const foto = localStorage.getItem('foto');
+    //const varStorage = localStorage.getItem('var'); // ← NUEVO: obtener el valor de "var" desde localStorage
 
     if (user) {
       this.usuarioConectado = user;
@@ -140,6 +142,8 @@ export class MainLayoutComponent implements OnInit {
     } else {
       this.fotoUsuarioNombre = '';
     }
+
+    //this.varUsuario = varStorage || ''; // ← NUEVO: asignar el valor de "var" a la propiedad
   }
 
   cargarRoles() {
@@ -185,7 +189,9 @@ export class MainLayoutComponent implements OnInit {
     const dias = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
     const fecha = new Date();
     this.fechaLiteral = `${dias[fecha.getDay()]}, ${fecha.getDate()} de ${meses[fecha.getMonth()]} de ${fecha.getFullYear()}`;
+
   }
+
 
   @HostListener('window:resize')
   onResize() {
