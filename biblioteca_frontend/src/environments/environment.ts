@@ -1,5 +1,5 @@
 export const environment = {
   production: false,
 
-  apiUrl: 'http://10.154.20.20:8080'
+  apiUrl: 'http://10.131.80.20:8080'
 };
