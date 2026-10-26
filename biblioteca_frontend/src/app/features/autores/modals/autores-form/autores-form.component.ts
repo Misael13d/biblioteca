@@ -40,6 +40,21 @@ export class AutoresFormComponent implements OnInit {
       return;
     }
 
+    //genero obligatorio
+    if (!this.genero) {
+      this.errorMessage = 'Debe seleccionar el género.';
+      return;
+    }
+
+    //al menos uno de los dos apellidos
+    const tieneAp = this.ap && this.ap.trim() !== '';
+    const tieneAm = this.am && this.am.trim() !== '';
+    if (!tieneAp && !tieneAm) {
+      this.errorMessage = 'Debe ingresar al menos un apellido';
+      return;
+    }
+
+
     this.guardar.emit({
       nombre: this.nombre.trim(),
       ap: this.ap && this.ap.trim() !== '' ? this.ap.trim() : null,

@@ -68,6 +68,19 @@ public class AutoresController {
     @PostMapping
     public ResponseEntity<AutoresResponseDTO> crear(@Valid @RequestBody AutoresCreateDTO dto) {
 
+        String ap = dto.getAp() != null ? dto.getAp().trim() : "";
+        String am = dto.getAm() != null ? dto.getAm().trim() : "";
+
+        // validar genero
+        if (dto.getGenero() == null || dto.getGenero().trim().isEmpty()) {
+            throw new RuntimeException("Debe seleccionar el genero.");
+        }
+
+        // validar al menos un apellido
+        if (ap.isEmpty() && am.isEmpty()) {
+            throw new RuntimeException("Debe ingresar al menos un apellido.");
+        }
+
         // no se valida duplicado porque autores pueden tener nombres repetidos
         Integer nuevaCoda = autoresRepo.findMaxCoda() + 1;
 
@@ -103,6 +116,19 @@ public class AutoresController {
     ) {
         AutoresE autor = autoresRepo.findById(coda)
                 .orElseThrow(() -> new RuntimeException("Autor no encontrado con código: " + coda));
+
+        String apNuevo = dto.getAp() != null ? dto.getAp().trim() : "";
+        String amNuevo = dto.getAm() != null ? dto.getAm().trim() : "";
+
+        // validar genero
+        if (dto.getGenero() == null || dto.getGenero().trim().isEmpty()) {
+            throw new RuntimeException("Debe seleccionar el genero.");
+        }
+
+        // validar al menos un apellido
+        if (apNuevo.isEmpty() && amNuevo.isEmpty()) {
+            throw new RuntimeException("Debe ingresar al menos un apellido.");
+        }
 
         autor.setNombre(dto.getNombre().trim());
         autor.setAp(dto.getAp() != null ? dto.getAp().trim() : null);
