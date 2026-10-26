@@ -26,7 +26,7 @@ export class AutoresListComponent implements OnInit {
 
   // paginacion
   page: number = 0;
-  size: number = 15;
+  size: number = 10;
   paginas: number[] = [];
   totalPaginas: number = 0;
   totalRegistros: number = 0;
