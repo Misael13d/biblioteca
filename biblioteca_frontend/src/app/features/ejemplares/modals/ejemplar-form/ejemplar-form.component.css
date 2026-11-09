@@ -1,0 +1,23 @@
+.modal-content {
+  background-color: #cbd3dd;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  border: none;
+}
+
+.modal-header {
+  border-bottom: 1px solid #ddd;
+  justify-content: center;
+}
+
+.modal-title {
+  font-weight: 600;
+}
+
+.modal-footer {
+  border-top: none;
+}
+
+.col-form-label {
+  font-size: 0.9rem;
+}

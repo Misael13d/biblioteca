@@ -1,0 +1,197 @@
+<div class="textos-container">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 mb-0">Gestion Textos :</h2>
+    <button class="new-button" (click)="abrirCrear()">
+      <span class="plus">+</span>
+      <span class="text">Nuevo Texto</span>
+    </button>
+  </div>
+
+  <!-- FILTROS -->
+  <div class="row mb-3 g-2 align-items-end">
+    <div class="col-md-2">
+      <label class="form-label">Filtro:</label>
+      <input type="text" class="form-control form-control-sm" [(ngModel)]="filtro" (keyup.enter)="aplicarFiltros()" placeholder="Título...">
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Editorial:</label>
+      <select class="form-select form-select-sm" [(ngModel)]="code" (change)="aplicarFiltros()">
+        <option [ngValue]="null">Todas</option>
+        @for (e of listaEditoriales; track e.code) {
+          <option [ngValue]="e.code">{{ e.nombre }}</option>
+        }
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Área:</label>
+      <select class="form-select form-select-sm" [(ngModel)]="coda" (change)="aplicarFiltros()">
+        <option [ngValue]="null">Todas</option>
+        @for (a of listaAreas; track a.coda) {
+          <option [ngValue]="a.coda">{{ a.nombre }}</option>
+        }
+      </select>
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Tipos:</label>
+      <select class="form-select form-select-sm" [(ngModel)]="codtipo" (change)="aplicarFiltros()">
+        <option [ngValue]="null">Todos</option>
+        @for (t of listaTipos; track t.codtipo) {
+          <option [ngValue]="t.codtipo">{{ t.nombre }}</option>
+        }
+      </select>
+    </div>
+    <div class="col-md-4 d-flex gap-3 align-items-center mt-3">
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="estado" [value]="1" [(ngModel)]="estado" (change)="aplicarFiltros()" id="txt-activos">
+        <label class="form-check-label" for="txt-activos">Activos</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="estado" [value]="0" [(ngModel)]="estado" (change)="aplicarFiltros()" id="txt-bajas">
+        <label class="form-check-label" for="txt-bajas">Bajas</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="estado" [value]="null" [(ngModel)]="estado" (change)="aplicarFiltros()" id="txt-todos">
+        <label class="form-check-label" for="txt-todos">Todos</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLA -->
+  <div class="table-responsive">
+    <table class="table table-hover table-sm align-middle">
+      <thead class="table-light">
+        <tr>
+          <th>Título</th>
+          <th>Área</th>
+          <th>Editorial</th>
+          <th>Tipos</th>
+          <th class="text-center">Estado</th>
+          <th class="text-center">Modifica</th>
+          <th class="text-center">Eliminar</th>
+          <th class="text-center">Habilitar</th>
+          <th class="text-center">Ver</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (loading) {
+          <tr>
+            <td colspan="9" class="text-center py-3">
+              <i class="fas fa-spinner fa-spin"></i> Cargando...
+            </td>
+          </tr>
+        }
+        @if (!loading && listaTextos.length === 0) {
+          <tr>
+            <td colspan="9" class="text-center py-3 text-muted">
+              No hay registros.
+            </td>
+          </tr>
+        }
+        
+        @for (texto of listaTextos; track texto.codt) {
+          <tr [class.resaltado]="texto.codt === codtResaltada">
+            <td>{{ texto.titulo }}</td>
+            <td>{{ texto.areaNombre }}</td>
+            <td>{{ texto.editorialNombre }}</td>
+            <td>{{ texto.tipos }}</td>
+            
+            <!-- INDICADOR DE ESTADO -->
+            <td class="text-center">
+              <span class="sf-indicator">
+                <span class="status-dot" [ngClass]="texto.estado === 1 ? 'status-green' : 'status-red'"></span>
+                <span class="status-text" [ngClass]="texto.estado === 1 ? 'text-green' : 'text-red'">
+                  {{ texto.estado === 1 ? 'Activo' : 'Inactivo' }}
+                </span>
+              </span>
+            </td>
+
+            <!-- BOTÓN MODIFICAR -->
+            <td class="text-center">
+              <button class="editBtn" (click)="abrirModificar(texto)" title="Modificar">
+                <svg height="1em" viewBox="0 0 512 512"><path d="M410.3 231l11.3-11.3-33.9-33.9-62.1-62.1L291.7 89.8l-11.3 11.3-22.6 22.6L58.6 322.9c-10.4 10.4-18 23.3-22.2 37.4L1 480.7c-2.5 8.4-.2 17.5 6.1 23.7s15.3 8.5 23.7 6.1l120.3-35.4c14.1-4.2 27-11.8 37.4-22.2L387.7 253.7 410.3 231zM160 399.4l-9.1 22.7c-4 3.1-8.5 5.4-13.3 6.9L59.4 452l23-78.1c1.4-4.9 3.8-9.4 6.9-13.3l22.7-9.1v32c0 8.8 7.2 16 16 16h32zM362.7 18.7L348.3 33.2 325.7 55.8 314.3 67.1l33.9 33.9 62.1 62.1 33.9 33.9 11.3-11.3 22.6-22.6 14.5-14.5c25-25 25-65.5 0-90.5L453.3 18.7c-25-25-65.5-25-90.5 0zm-47.4 168l-144 144c-6.2 6.2-16.4 6.2-22.6 0s-6.2-16.4 0-22.6l144-144c6.2-6.2 16.4-6.2 22.6 0s6.2 16.4 0 22.6z"></path></svg>
+              </button>
+            </td>
+
+            <!-- BOTÓN ELIMINAR -->
+            <td class="text-center">
+              <button class="bin-button" (click)="onEliminar(texto)" title="Dar de baja">
+                <svg class="bin-top" viewBox="0 0 39 7" fill="none"><line y1="5" x2="39" y2="5" stroke="white" stroke-width="4"></line><line x1="12" y1="1.5" x2="26.0357" y2="1.5" stroke="white" stroke-width="3"></line></svg>
+                <svg class="bin-bottom" viewBox="0 0 33 39" fill="none"><mask id="path-txt-inside" fill="white"><path d="M0 0H33V35C33 37.2091 31.2091 39 29 39H4C1.79086 39 0 37.2091 0 35V0Z"></path></mask><path d="M0 0H33H0ZM37 35C37 39.4183 33.4183 43 29 43H4C-0.418278 43 -4 39.4183 -4 35H4H29H37ZM4 43C-0.418278 43 -4 39.4183 -4 35V0H4V35V43ZM37 0V35C37 39.4183 33.4183 43 29 43V35V0H37Z" fill="white" mask="url(#path-txt-inside)"></path><path d="M12 6L12 29" stroke="white" stroke-width="4"></path><path d="M21 6V29" stroke="white" stroke-width="4"></path></svg>
+              </button>
+            </td>
+
+            <!-- BOTÓN HABILITAR -->
+            <td class="text-center">
+              <button class="restoreBtn" (click)="onHabilitar(texto)" title="Habilitar">
+                <svg viewBox="0 0 512 512" height="1em"><path d="M48.5 224H40c-13.3 0-24-10.7-24-24V72c0-9.7 5.8-18.5 14.8-22.2s19.3-1.7 26.2 5.2L98.6 96.6c87.6-86.5 228.7-86.2 315.8 1c87.5 87.5 87.5 229.3 0 316.8s-229.3 87.5-316.8 0c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0c62.5 62.5 163.8 62.5 226.3 0s62.5-163.8 0-226.3c-62.2-62.2-162.7-62.5-225.3-1L185 183c6.9 6.9 8.9 17.2 5.2 26.2s-12.5 14.8-22.2 14.8H48.5z"></path></svg>
+              </button>
+            </td>
+
+            <!-- BOTÓN VER -->
+            <td class="text-center">
+              <button class="print-btn" (click)="onVer(texto)" title="Ver/Imprimir">
+                <span class="printer-wrapper">
+                  <span class="printer-container">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 92 75"><path stroke-width="5" stroke="black" d="M12 37.5H80C85.2467 37.5 89.5 41.7533 89.5 47V69C89.5 70.933 87.933 72.5 86 72.5H6C4.067 72.5 2.5 70.933 2.5 69V47C2.5 41.7533 6.75329 37.5 12 37.5Z"></path><mask fill="white" id="path-txt-inside-1"><path d="M12 12C12 5.37258 17.3726 0 24 0H57C70.2548 0 81 10.7452 81 24V29H12V12Z"></path></mask><path mask="url(#path-txt-inside-1)" fill="black" d="M7 12C7 2.61116 14.6112 -5 24 -5H57C73.0163 -5 86 7.98374 86 24H76C76 13.5066 67.4934 5 57 5H24C20.134 5 17 8.13401 17 12H7ZM81 29H12H81ZM7 29V12C7 2.61116 14.6112 -5 24 -5V5C20.134 5 17 8.13401 17 12V29H7ZM57 -5C73.0163 -5 86 7.98374 86 24V29H76V24C76 13.5066 67.4934 5 57 5V-5Z"></path><circle fill="black" r="3" cy="49" cx="78"></circle></svg>
+                  </span>
+                  <span class="printer-page-wrapper"><span class="printer-page"></span></span>
+                </span>
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Paginador -->
+  @if (totalPaginas > 1) {
+    <div class="d-flex flex-column align-items-center mt-3">
+      <div class="d-flex gap-1">
+        <button class="pagination-btn" (click)="irAPagina(page - 1)" [disabled]="page === 0"><<</button>
+        @for (p of paginas; track p) {
+          <button class="pagination-btn" [class.active]="p === page" (click)="irAPagina(p)">{{ p + 1 }}</button>
+        }
+        <button class="pagination-btn" (click)="irAPagina(page + 1)" [disabled]="page >= totalPaginas - 1">>></button>
+      </div>
+      <small class="text-muted mt-2">Mostrando pagina {{ page + 1 }} de {{ totalPaginas }}</small>
+    </div>
+  }
+
+  @if (errorMessage) { <div class="alert alert-danger mt-3">{{ errorMessage }}</div> }
+
+  <!-- Modal Confirmacion -->
+  @if (mostrarConfirmModal) {
+    <app-confirm-modal [titulo]="tituloModal" [mensaje]="mensajeModal" [textoConfirmar]="textoConfirmarModal" [textoCancelar]="'Cancelar'" [tipo]="tipoModal" [soloAceptar]="soloAceptarModal" (confirmar)="onConfirmarModal()" (cancelar)="onCancelarModal()"></app-confirm-modal>
+  }
+
+  <!-- Modal Form -->
+  @if (mostrarFormModal) {
+    <app-textos-form [modo]="modoForm" [texto]="textoSeleccionado" (guardar)="onGuardarForm($event)" (cancelar)="onCancelarForm()"></app-textos-form>
+  }
+
+  <!-- Modal Ver -->
+  @if (mostrarVerModal && textoVer) {
+    <div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+      <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+          <div class="modal-header">
+            <h5 class="modal-title">Detalle del Texto</h5>
+          </div>
+          <div class="modal-body">
+            <p><strong>Título:</strong> {{ textoVer.titulo }}</p>
+            <p><strong>Área:</strong> {{ textoVer.areaNombre }}</p>
+            <p><strong>Editorial:</strong> {{ textoVer.editorialNombre }}</p>
+            <p><strong>Tipos:</strong> {{ textoVer.tipos }}</p>
+            <p><strong>ISBN:</strong> {{ textoVer.isbn || 'N/A' }}</p>
+            <p><strong>Fecha Pub:</strong> {{ textoVer.fechapub || 'N/A' }}</p>
+          </div>
+          <div class="modal-footer">
+            <button class="btn btn-secondary" (click)="onCerrarVer()">Cerrar</button>
+            <button class="btn btn-primary" (click)="onImprimir()">Imprimir</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+</div>

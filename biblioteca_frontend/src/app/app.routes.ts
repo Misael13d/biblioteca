@@ -10,6 +10,10 @@ import { AreasListComponent } from './features/areas/areas-list/areas-list.compo
 import { EditorialesListComponent } from './features/editoriales/editoriales-list/editoriales-list.component';
 import { TiposListComponent } from './features/tipos/tipos-list/tipos-list.component';
 import { AutoresListComponent } from './features/autores/autores-list/autores-list.component';
+import { RolesListComponent } from './features/roles/roles-list/roles-list.component';
+import { MenusListComponent } from './features/menus/menus-list/menus-list.component';
+import { TextosListComponent } from './features/textos/textos-list/textos-list.component';
+import { EjemplaresListComponent } from './features/ejemplares/ejemplares-list/ejemplares-list.component';
 
 export const routes: Routes = [
   {
@@ -21,7 +25,11 @@ export const routes: Routes = [
       { path: 'areas', component: AreasListComponent, canActivate: [authGuard] },
       { path: 'editoriales', component: EditorialesListComponent, canActivate: [authGuard] },
       { path: 'tipos', component: TiposListComponent, canActivate: [authGuard]},
-      { path: 'autores', component: AutoresListComponent, canActivate: [authGuard]}
+      { path: 'autores', component: AutoresListComponent, canActivate: [authGuard]},
+      { path: 'roles', component: RolesListComponent, canActivate: [authGuard] },
+      { path: 'menus', component: MenusListComponent, canActivate: [authGuard] },
+      { path: 'textos', component: TextosListComponent, canActivate: [authGuard]},
+      { path: 'ejemplares', component: EjemplaresListComponent, canActivate: [authGuard] }
       
       //roles menus clientes
     ]

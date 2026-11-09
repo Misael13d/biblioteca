@@ -1,0 +1,311 @@
+.ejemplares-container {
+  padding: 20px;
+  background: #cbd3dd;
+  border-radius: 8px;
+  margin: 20px;
+  border: 2px solid #1e2a38e7;
+}
+
+.table td, .table th {
+  vertical-align: middle;
+  background: #f5f6f7;
+}
+
+.table th {
+  background: #1e2a38;
+  color: white;
+}
+
+/* paginador */
+.pagination-btn {
+  min-width: 36px;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #475569;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background: #1e293b;
+  color: #fff;
+  border-color: #1e293b;
+}
+
+.pagination-btn.active {
+  background: #1e293b;
+  color: #fff;
+  border-color: transparent;
+}
+
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: pointer;
+}
+
+/* boton editar */
+.editBtn {
+  width: 60px;
+  height: 32px;
+  border-radius: 10px;
+  border: none;
+  background-color: rgba(6, 159, 247, 0.568);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.055);
+  cursor: pointer;
+  transition: all 0.3s;
+  padding: 0;
+  vertical-align: middle;
+}
+
+.editBtn:hover {
+  background-color: rgb(13, 163, 250);
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.editBtn svg {
+  height: 13px;
+  fill: white;
+  transition: all 0.2s;
+  transform-origin: bottom;
+}
+
+.editBtn:hover svg {
+  transform: rotate(-15deg) translateX(3px);
+}
+
+.editBtn:active {
+  transform: scale(0.95);
+}
+
+/* boton baja */
+.bin-button {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 60px;
+  height: 32px;
+  border-radius: 10px;
+  background-color: rgb(255, 95, 95);
+  cursor: pointer;
+  border: 2px solid rgba(255, 201, 201, 0.15);
+  transition-duration: 0.3s;
+  padding: 0;
+  vertical-align: middle;
+}
+
+.bin-bottom { width: 10px; }
+.bin-top { width: 12px; transform-origin: right; transition-duration: 0.3s; }
+
+.bin-button:hover .bin-top { transform: rotate(45deg); }
+
+.bin-button:hover {
+  background-color: rgb(255, 0, 0);
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.bin-button:active { transform: scale(0.9); }
+
+/* boton nuevo */
+.new-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 50px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  background-color: rgba(37, 211, 101, 0.76);
+  color: black;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s;
+}
+
+.new-button:hover {
+  background-color: rgb(37, 211, 102);
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.new-button:active { transform: scale(0.95); }
+
+/* boton habilitar */
+.restoreBtn {
+  width: 60px;
+  height: 32px;
+  border-radius: 10px;
+  border: none;
+  background-color: rgba(11, 191, 11, 0.568);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+  transition: all 0.3s;
+  padding: 0;
+  vertical-align: middle;
+}
+
+.restoreBtn svg {
+  height: 13px;
+  fill: white;
+  transition: all 0.2s;
+  transform-origin: center;
+}
+
+.restoreBtn:hover {
+  background-color: rgb(11, 191, 11);
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.restoreBtn:active { transform: scale(0.9); }
+.restoreBtn:hover svg { transform: rotate(-180deg); }
+
+/* indicador de estado */
+.sf-indicator {
+  --sf-indicator-size: 8px;
+  --sf-indicator-green: #0bbf0b;
+  --sf-indicator-red: #c51b1b;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sf-indicator .status-dot {
+  width: var(--sf-indicator-size);
+  height: var(--sf-indicator-size);
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.sf-indicator .status-dot::before,
+.sf-indicator .status-dot::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: sf-indicator-pulse 2s infinite linear;
+  opacity: 0.3;
+}
+
+.sf-indicator .status-dot::after { animation-delay: 1s; }
+
+@keyframes sf-indicator-pulse {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 0.6; }
+  100% { transform: translate(-50%, -50%) scale(2.5); opacity: 0; }
+}
+
+.status-green { background-color: var(--sf-indicator-green); }
+.status-red { background-color: var(--sf-indicator-red); }
+
+.status-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.text-green { color: var(--sf-indicator-green); }
+.text-red { color: var(--sf-indicator-red); }
+
+/* resaltado temporal */
+@keyframes resaltadoFade {
+  0% { background-color: #3c668098; }
+  50% { background-color: #213e7498; }
+  100% { background-color: transparent; }
+}
+
+tr.resaltado td {
+  animation: resaltadoFade 4s ease-out forwards !important;
+  background-color: transparent;
+}
+
+/* boton ver/imprimir */
+.print-btn {
+  width: 60px;
+  height: 32px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(233, 231, 231, 0.568);
+  border: 1px solid rgb(213, 213, 213);
+  border-radius: 10px;
+  cursor: pointer;
+  overflow: hidden;
+  box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.048);
+  transition: all 0.3s;
+  padding: 0;
+  vertical-align: middle;
+}
+
+.printer-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 18px;
+  height: 100%;
+}
+
+.printer-container {
+  height: 50%;
+  width: 100%;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+}
+
+.printer-container svg {
+  width: 100%;
+  height: auto;
+  transform: translateY(2px);
+}
+
+.printer-page-wrapper {
+  width: 100%;
+  height: 50%;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.printer-page {
+  width: 70%;
+  height: 4px;
+  border: 1px solid black;
+  background-color: white;
+  transform-origin: top;
+  transition: all 0.3s;
+}
+
+.print-btn:hover .printer-page {
+  height: 8px;
+  background-color: rgb(239, 239, 239);
+}
+
+.print-btn:hover {
+  background-color: rgb(239, 239, 239);
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.print-btn:active {
+  transform: scale(0.9);
+}
+
+.custom-header {
+  background-color: #f8f9fae7;
+  border-bottom: 2px solid #cbd3dd; 
+  color: #1e2a38e7;
+}

@@ -7,6 +7,7 @@ import com.uajms.biblioteca.model.TextosE;
 import com.uajms.biblioteca.repository.AreasRepo;
 import com.uajms.biblioteca.repository.EditorialesRepo;
 import com.uajms.biblioteca.repository.TextosRepo;
+import com.uajms.biblioteca.repository.TipotexRepo;
 import jakarta.validation.Valid;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.Page;
@@ -33,12 +34,16 @@ public class TextosController {
     @Autowired
     private EditorialesRepo editorialesRepo;
 
+    @Autowired
+    private TipotexRepo tipotexRepo;
+
     // get /textos listado con filtros y paginacion
     @GetMapping
     public ResponseEntity<List<TextosResponseDTO>> listar(
             @RequestParam(required = false) String filtro,
-            @RequestParam(required = false) Integer coda,
-            @RequestParam(required = false) Integer code,
+            @RequestParam(required = false) Integer code,   // Editorial
+            @RequestParam(required = false) Integer coda,   // Area
+            @RequestParam(required = false) Integer codtipo,// Tipo (NUEVO)
             @RequestParam(required = false) Integer estado,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size
@@ -50,7 +55,8 @@ public class TextosController {
             patron = "%" + filtro.toLowerCase().trim() + "%";
         }
 
-        Page<TextosE> pagina = textosRepo.buscarConFiltros(patron, coda, code, estado, pageable);
+        // Pasamos el codtipo al repo
+        Page<TextosE> pagina = textosRepo.buscarConFiltros(patron, coda, code, codtipo, estado, pageable);
 
         long total = pagina.getTotalElements();
 
@@ -175,6 +181,12 @@ public class TextosController {
 
     // construir respuesta
     private TextosResponseDTO construirDTO(TextosE texto) {
+
+        List<String> tiposList = tipotexRepo.findByTexto_Codt(texto.getCodt()).stream()
+                .map(tt -> tt.getTipo().getNombre())
+                .collect(Collectors.toList());
+        String tiposString = String.join(", ", tiposList);
+
         return TextosResponseDTO.builder()
                 .codt(texto.getCodt())
                 .titulo(texto.getTitulo())
@@ -187,6 +199,7 @@ public class TextosController {
                 .code(texto.getEditorial().getCode())
                 .editorialNombre(texto.getEditorial().getNombre())
                 .estado(texto.getEstado())
+                .tipos(tiposString.isEmpty() ? "Sin tipo" : tiposString)
                 .build();
     }
 }

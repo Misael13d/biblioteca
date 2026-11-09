@@ -1,0 +1,150 @@
+<div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+  <div class="modal-dialog modal-dialog-centered modal-lg" style="max-width: 850px;">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">
+          {{ modo === 'crear' ? 'Adicionar Nuevo Texto..' : 'Modificar Datos del Texto..' }}
+        </h5>
+      </div>
+      
+      <div class="modal-body">
+        
+        <!-- Título -->
+        <div class="row mb-2">
+          <div class="col-12">
+            <label class="form-label">Título: <span class="text-danger">*</span></label>
+            <input type="text" class="form-control form-control-sm" [(ngModel)]="titulo" maxlength="150">
+          </div>
+        </div>
+
+        <!-- ISBN y Edición -->
+        <div class="row mb-2">
+          <div class="col-md-6">
+            <label class="form-label">ISBN:</label>
+            <input type="text" class="form-control form-control-sm" [(ngModel)]="isbn" maxlength="20">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Edición:</label>
+            <input type="number" class="form-control form-control-sm" [(ngModel)]="edicion">
+          </div>
+        </div>
+
+        <!-- Fecha y Área -->
+        <div class="row mb-2">
+          <div class="col-md-6">
+            <label class="form-label">Fecha de Publicacion:</label>
+            <input type="date" class="form-control form-control-sm" [(ngModel)]="fechapub">
+          </div>
+          <div class="col-md-6">
+            <label class="form-label">Área: <span class="text-danger">*</span></label>
+            <select class="form-select form-select-sm" [(ngModel)]="coda">
+              <option [ngValue]="null" disabled>Área ...</option>
+              @for (area of listaAreas; track area.coda) {
+                <option [ngValue]="area.coda">{{ area.nombre }}</option>
+              }
+            </select>
+          </div>
+        </div>
+
+        <!-- Editorial y Tipo (Radio Buttons) -->
+        <div class="row mb-2">
+          <div class="col-md-6">
+            <label class="form-label">Editorial: <span class="text-danger">*</span></label>
+            <select class="form-select form-select-sm" [(ngModel)]="code">
+              <option [ngValue]="null" disabled>Editoriales ...</option>
+              @for (ed of listaEditoriales; track ed.code) {
+                <option [ngValue]="ed.code">{{ ed.nombre }}</option>
+              }
+            </select>
+          </div>
+          <div class="col-md-6">
+            <label class="form-label d-block">Tipo: <span class="text-danger">*</span></label>
+            @for (tipo of listaTiposDisponibles; track tipo.codtipo) {
+              <div class="form-check">
+                <input class="form-check-input" type="radio" name="tipoRadio" 
+                       [id]="'tipo-' + tipo.codtipo" 
+                       [value]="tipo" 
+                       [(ngModel)]="tipoSeleccionado">
+                <label class="form-check-label" [for]="'tipo-' + tipo.codtipo">
+                  {{ tipo.nombre }}
+                </label>
+              </div>
+            }
+          </div>
+        </div>
+
+        <!-- Documento Digital (solo si el tipo tiene SW = 1) -->
+        @if (tipoSeleccionado && tipoSeleccionado.sw === 1) {
+          <div class="row mb-2">
+            <div class="col-12">
+              <label class="form-label">Documento Digital:</label>
+              <div class="input-group input-group-sm">
+                <input type="text" class="form-control" [value]="nombreDocumento || ''" readonly placeholder="Sin archivo">
+                <label class="btn btn-outline-secondary mb-0">
+                  Browse
+                  <input type="file" hidden accept=".pdf" (change)="onFileSelected($event)">
+                </label>
+              </div>
+            </div>
+          </div>
+        }
+
+        <!-- Resumen -->
+        <div class="row mb-3">
+          <div class="col-12">
+            <label class="form-label">Resumen:</label>
+            <textarea class="form-control form-control-sm" [(ngModel)]="resumen" rows="3" maxlength="1000"></textarea>
+          </div>
+        </div>
+
+        <!-- Autores -->
+        <div class="row mb-2">
+          <div class="col-12">
+            <label class="form-label fw-bold">Autores</label>
+            <div class="border rounded p-2 bg-light">
+              <!-- Lista de autores -->
+              <ul class="list-group list-group-flush mb-2" style="max-height: 100px; overflow-y: auto;">
+                @if (autoresAsignados.length === 0) {
+                  <li class="list-group-item text-muted text-center py-2 bg-light">No hay autores asignados.</li>
+                }
+                @for (autor of autoresAsignados; track autor.coda) {
+                  <li class="list-group-item d-flex justify-content-between align-items-center py-1 bg-light">
+                    <span>{{ autor.ap }} {{ autor.am }} {{ autor.nombre }}</span>
+                    <button class="btn btn-sm text-danger" (click)="quitarAutor(autor.coda)">
+                      <i class="fas fa-times-circle"></i>
+                    </button>
+                  </li>
+                }
+              </ul>
+              
+              <!-- Controles de agregar -->
+              <div class="d-flex gap-2">
+                <select class="form-select form-select-sm" [(ngModel)]="autorSeleccionadoId">
+                  <option [ngValue]="null" disabled>Seleccione autor</option>
+                  @for (autor of listaAutoresDisponibles; track autor.coda) {
+                    <option [ngValue]="autor.coda">{{ autor.nombre }} {{ autor.ap }}</option>
+                  }
+                </select>
+                <!-- Como debe quedar -->
+                <button class="btn btn-sm btn-success" (click)="agregarAutor()">
+                    <i class="fas fa-plus"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        @if (errorMessage) {
+          <div class="alert alert-danger py-2 mt-2 mb-0">{{ errorMessage }}</div>
+        }
+      </div>
+      
+      <div class="modal-footer justify-content-center">
+        <button class="btn btn-secondary" (click)="onCancelar()">Cancelar</button>
+        <button class="btn btn-primary" (click)="onGuardar()">
+          {{ modo === 'crear' ? 'Guardar' : 'Modificar' }}
+        </button>
+      </div>
+    </div>
+  </div>
+</div>

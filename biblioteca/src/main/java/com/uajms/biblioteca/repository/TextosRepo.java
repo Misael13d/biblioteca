@@ -14,14 +14,16 @@ public interface TextosRepo extends JpaRepository<TextosE, Integer> {
 
     // filtros combinables titulo area editorial estado
     @Query("SELECT t FROM TextosE t WHERE " +
-            "(:patron IS NULL OR LOWER(t.titulo) LIKE :patron) AND " +
-            "(:coda IS NULL OR t.area.coda = :coda) AND " +
-            "(:code IS NULL OR t.editorial.code = :code) AND " +
-            "(:estado IS NULL OR t.estado = :estado)")
+            "(CAST(:patron AS string) IS NULL OR LOWER(t.titulo) LIKE :patron) AND " +
+            "(CAST(:coda AS integer) IS NULL OR t.area.coda = :coda) AND " +
+            "(CAST(:code AS integer) IS NULL OR t.editorial.code = :code) AND " +
+            "(CAST(:codtipo AS integer) IS NULL OR t.codt IN (SELECT tt.texto.codt FROM TipotexE tt WHERE tt.tipo.codtipo = :codtipo)) AND " +
+            "(CAST(:estado AS integer) IS NULL OR t.estado = :estado)")
     Page<TextosE> buscarConFiltros(
             @Param("patron") String patron,
             @Param("coda") Integer coda,
             @Param("code") Integer code,
+            @Param("codtipo") Integer codtipo,
             @Param("estado") Integer estado,
             Pageable pageable);
 }

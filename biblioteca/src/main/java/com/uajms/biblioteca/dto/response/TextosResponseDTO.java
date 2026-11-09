@@ -27,5 +27,6 @@ public class TextosResponseDTO {
     private Integer code;
     private String editorialNombre;
     private Integer estado;
+    private String tipos;
     private Long totalRegistros;
 }

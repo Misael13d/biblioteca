@@ -139,3 +139,84 @@ export interface AutoresUpdateDTO {
   am: string | null;
   genero: string | null;
 }
+
+//================roldes=========
+export interface RolesDTO {
+  codr: number;
+  nombre: string;
+  estado: number;
+  totalRegistros?: number;
+}
+
+export interface RolesCreateDTO {
+  nombre: string;
+}
+
+export interface RolesUpdateDTO {
+  nombre: string;
+}
+
+// ==================== menus ====================
+export interface MenusDTO {
+  codm: number;
+  nombre: string;
+  estado: number;
+  totalRegistros?: number;
+}
+
+export interface MenusCreateDTO {
+  nombre: string;
+}
+
+export interface MenusUpdateDTO {
+  nombre: string;
+}
+
+// ==================== textos ====================
+export interface TextosDTO {
+  codt: number;
+  titulo: string;
+  resumen: string | null;
+  isbn: string | null;
+  edicion: number | null;
+  fechapub: string | null;
+  coda: number;
+  areaNombre: string;
+  code: number;
+  editorialNombre: string;
+  estado: number;
+  tipos: string;
+  totalRegistros?: number;
+}
+
+export interface TextosCreateDTO {
+  titulo: string;
+  resumen: string | null;
+  isbn: string | null;
+  edicion: number | null;
+  fechapub: string | null;
+  coda: number;
+  code: number;
+}
+
+export interface TextosUpdateDTO extends TextosCreateDTO {}
+
+// ==================== ejemplares ====================
+export interface EjemplaresDTO {
+  codinv: number;
+  disponible: number;
+  estado: number;
+  codt: number;
+  tituloTexto: string;
+  perResp: string;
+  perAnula: string | null;
+  totalRegistros?: number;
+}
+
+export interface EjemplaresCreateDTO {
+  codinv: number;
+}
+
+export interface EjemplaresUpdateDTO {
+  codinvNuevo: number;
+}
