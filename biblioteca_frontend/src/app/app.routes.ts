@@ -14,6 +14,7 @@ import { RolesListComponent } from './features/roles/roles-list/roles-list.compo
 import { MenusListComponent } from './features/menus/menus-list/menus-list.component';
 import { TextosListComponent } from './features/textos/textos-list/textos-list.component';
 import { EjemplaresListComponent } from './features/ejemplares/ejemplares-list/ejemplares-list.component';
+import { PrestamosListComponent } from './features/prestamos/prestamos-list/prestamos-list.component';
 
 export const routes: Routes = [
   {
@@ -29,7 +30,8 @@ export const routes: Routes = [
       { path: 'roles', component: RolesListComponent, canActivate: [authGuard] },
       { path: 'menus', component: MenusListComponent, canActivate: [authGuard] },
       { path: 'textos', component: TextosListComponent, canActivate: [authGuard]},
-      { path: 'ejemplares', component: EjemplaresListComponent, canActivate: [authGuard] }
+      { path: 'ejemplares', component: EjemplaresListComponent, canActivate: [authGuard] },
+      { path: 'prestamos', component: PrestamosListComponent, canActivate: [authGuard] }
       
       //roles menus clientes
     ]

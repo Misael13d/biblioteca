@@ -1,0 +1,145 @@
+<div class="modal fade show d-block" tabindex="-1" style="background-color: rgba(0,0,0,0.5);">
+  <div class="modal-dialog modal-dialog-centered" style="max-width: 600px;">
+    <div class="modal-content">
+      
+      <div class="modal-header justify-content-center">
+        <h5 class="modal-title">Nuevo Préstamo ..</h5>
+      </div>
+      
+      <div class="modal-body p-4">
+        
+        <!-- Fecha -->
+        <div class="row mb-2">
+          <label class="col-sm-4 col-form-label">Fecha:</label>
+          <div class="col-sm-8">
+            <input type="date" class="form-control form-control-sm" [(ngModel)]="fecha">
+          </div>
+        </div>
+
+        <!-- Fecha Inicio -->
+        <div class="row mb-2">
+          <label class="col-sm-4 col-form-label">Fecha Inicio:</label>
+          <div class="col-sm-8">
+            <input type="date" class="form-control form-control-sm" [(ngModel)]="fini" (change)="validarFechaInicio()">
+          </div>
+        </div>
+
+        <!-- Fecha Fin -->
+        <div class="row mb-2">
+          <label class="col-sm-4 col-form-label">Fecha Fin:</label>
+          <div class="col-sm-8">
+            <!-- El [min]="fini" bloquea las fechas anteriores en el calendario -->
+            <input type="date" class="form-control form-control-sm" [(ngModel)]="ffin" [min]="fini">
+          </div>
+        </div>
+
+        <!-- Tipo Préstamo -->
+        <div class="row mb-2 align-items-center">
+          <label class="col-sm-4 col-form-label">Tipo Préstamo:</label>
+          <div class="col-sm-8 d-flex gap-3">
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="tipopres" [value]="1" [(ngModel)]="tipopres" id="tp-sala">
+              <label class="form-check-label" for="tp-sala">En Sala</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="tipopres" [value]="2" [(ngModel)]="tipopres" id="tp-domicilio">
+              <label class="form-check-label" for="tp-domicilio">Domicilio</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- Estudiante -->
+        <div class="row mb-4">
+          <label class="col-sm-4 col-form-label">Estudiante:</label>
+          <div class="col-sm-8">
+            <select class="form-select form-select-sm" [(ngModel)]="ciSeleccionada">
+            <option [ngValue]="null" disabled>Seleccionar Estudiante</option>
+            @for (est of listaEstudiantes; track est.codper) {
+                <!-- Si no tiene cedula, la opción se deshabilita y se avisa -->
+                <option [ngValue]="est.cedula" [disabled]="!est.cedula">
+                {{ est.nombre }} {{ est.ap }} {{ !est.cedula ? '(Sin cédula)' : '' }}
+                </option>
+            }
+            </select>
+          </div>
+        </div>
+
+        <!-- DETALLE DE EJEMPLARES -->
+        <div class="mt-3">
+          <label class="fw-bold mb-1">DETALLE EJEMPLARES:</label>
+          
+          <div class="table-responsive border rounded">
+            <table class="table table-sm mb-0 align-middle text-center">
+              <thead class="table-light">
+                <tr>
+                  <th style="width: 40px;"></th>
+                  <th style="width: 40px;">#</th>
+                  <th style="width: 100px;">Cod.Inv.</th>
+                  <th>Título Ejemplar</th>
+                  <th style="width: 40px;">B</th>
+                </tr>
+              </thead>
+                <tbody>
+                @if (detalles.length === 0) {
+                  <tr>
+                    <td>
+                      <button class="btn btn-sm btn-primary rounded-0 p-1" (click)="agregarDetalle()" title="Agregar fila" style="width: 28px; height: 28px;">
+                        <i class="fas fa-plus"></i>
+                      </button>
+                    </td>
+                    <td colspan="4" class="text-muted text-start ps-3 py-2">Haga clic en el + para agregar un ejemplar.</td>
+                  </tr>
+                }
+                
+                @for (det of detalles; track $index; let i = $index) {
+                  <tr>
+                    <!-- Botón + solo en la primera fila -->
+                    <td>
+                      @if (i === 0) {
+                        <button class="btn btn-sm btn-primary rounded-0 p-1" (click)="agregarDetalle()" title="Agregar fila" style="width: 28px; height: 28px;">
+                          <i class="fas fa-plus"></i>
+                        </button>
+                      }
+                    </td>
+                    <td>{{ i + 1 }}</td>
+                    
+                    <!-- Columna Cod.Inv -->
+                    <td>
+                      <input type="text" class="form-control form-control-sm text-center bg-light" [value]="det.codinv || ''" readonly placeholder="-">
+                    </td>
+                    
+                    <!-- Columna Título Ejemplar -->
+                    <td>
+                      <select class="form-select form-select-sm" [(ngModel)]="det.codinv">
+                        <option [ngValue]="null" disabled>Seleccione un ejemplar</option>
+                        @for (ej of listaEjemplaresDisponibles; track ej.codinv) {
+                          <option [ngValue]="ej.codinv">{{ ej.tituloTexto }}</option>
+                        }
+                      </select>
+                    </td>
+                    
+                    <td>
+                      <button class="btn btn-sm btn-danger rounded-0 p-1" (click)="quitarDetalle(i)" title="Quitar fila" style="width: 28px; height: 28px;">
+                        <i class="fas fa-times"></i>
+                      </button>
+                    </td>
+                  </tr>
+                }
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        @if (errorMessage) {
+          <div class="alert alert-danger py-2 mt-3 mb-0 text-center">{{ errorMessage }}</div>
+        }
+      </div>
+
+      <div class="modal-footer justify-content-center border-top-0 pt-0">
+        <button class="btn btn-secondary px-4" (click)="onCancelar()">Cancelar</button>
+        <button class="btn btn-primary px-4" (click)="onGuardar()">Guardar</button>
+      </div>
+      
+    </div>
+  </div>
+</div>

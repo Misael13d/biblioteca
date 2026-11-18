@@ -220,3 +220,33 @@ export interface EjemplaresCreateDTO {
 export interface EjemplaresUpdateDTO {
   codinvNuevo: number;
 }
+
+// ==================== prestamos ====================
+export interface PrestamoDetalleDTO {
+  codinv: number;
+  tituloEjemplar: string;
+  estado: number;
+}
+
+export interface PrestamoDTO {
+  codp: number;
+  fecha: string;
+  fini: string;
+  ffin: string;
+  tipopres: number;
+  estado: number;
+  ci: number;
+  estudianteNombre: string;
+  login: string;
+  detalles: PrestamoDetalleDTO[];
+  totalRegistros?: number;
+}
+
+export interface PrestamoCreateDTO {
+  fecha: string;
+  fini: string;
+  ffin: string;
+  tipopres: number;
+  ci: number;
+  listaCodinv: number[];
+}

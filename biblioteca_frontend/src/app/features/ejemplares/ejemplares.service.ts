@@ -32,6 +32,12 @@ export class EjemplaresService {
   habilitar(codt: number, codinv: number): Observable<EjemplaresDTO> {
     return this.http.patch<EjemplaresDTO>(`${this.apiUrl}/${codt}/ejemplares/${codinv}/habilitar`, {}, { headers: this.getAuthHeaders() });
   }
+    // Obtener todos los ejemplares que estén disponibles 1
+  listarDisponibles(): Observable<EjemplaresDTO[]> {
+    return this.http.get<EjemplaresDTO[]>(`${environment.apiUrl}/ejemplares/disponibles`, {
+      headers: this.getAuthHeaders()
+    });
+  }
 
   private getAuthHeaders(): HttpHeaders {
     const token = localStorage.getItem('token') || '';

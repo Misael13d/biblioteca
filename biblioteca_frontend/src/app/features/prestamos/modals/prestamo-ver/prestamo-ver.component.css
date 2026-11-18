@@ -1,0 +1,58 @@
+.modal-content {
+  background-color: #fff;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+  border: none;
+}
+
+.modal-header {
+  border-bottom: 1px solid #ddd;
+}
+
+.modal-footer {
+  border-top: none;
+}
+
+.table td {
+  font-size: 0.9rem;
+  vertical-align: top;
+  padding: 6px 8px;
+}
+
+/* =========================================================
+   ESTILOS DE IMPRESIÓN
+   ========================================================= */
+  @media print {
+    ::ng-deep body * {
+      visibility: hidden;
+    }
+
+    ::ng-deep #print-area,
+    ::ng-deep #print-area * {
+      visibility: visible;
+    }
+
+    ::ng-deep #print-area {
+      position: absolute;
+      left: 0;
+      top: 0;
+      width: 100%;
+          /* Quitar borde y sombra al imprimir */
+      box-shadow: none !important;
+      border: none !important;
+      border-radius: 0 !important;
+    }
+
+    ::ng-deep .modal-footer,
+    ::ng-deep .btn-close {
+      display: none !important;
+    }
+  }
+
+/* Foto en formato cuadrado */
+.foto-cuadrada {
+  width: 130px;
+  height: 130px;
+  object-fit: cover;
+  border-radius: 6px;
+}

@@ -14,6 +14,13 @@ export class PersonalService {
 
   constructor(private http: HttpClient) { }
 
+  // PRÉSTAMOS ---
+  listarEstudiantes(): Observable<PersonalDTO[]> {
+    return this.http.get<PersonalDTO[]>(`${this.apiUrl}/estudiantes`, {
+      headers: this.getAuthHeaders()
+    });
+  }
+
   //listar con filtros
   listar(
     filtro?: string,

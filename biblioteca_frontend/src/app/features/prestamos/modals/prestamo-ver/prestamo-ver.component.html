@@ -1,0 +1,32 @@
+<div class="modal fade show d-block" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    
+    <!-- AQUÍ ESTÁ LA MAGIA PARA IMPRIMIR -->
+    <div class="modal-content" id="print-area">
+      
+      <div class="modal-header">
+        <h5 class="modal-title">Comprobante de Préstamo #{{ prestamo.codp }}</h5>
+      </div>
+      
+      <div class="modal-body">
+        <p><strong>Fecha:</strong> {{ prestamo.fecha }}</p>
+        <p><strong>Estudiante:</strong> {{ prestamo.estudianteNombre }}</p>
+        <p><strong>Tipo:</strong> {{ prestamo.tipopres === 1 ? 'Sala' : 'Domicilio' }}</p>
+        <p><strong>Fechas:</strong> {{ prestamo.fini }} hasta {{ prestamo.ffin }}</p>
+        <hr>
+        <h6>Ejemplares:</h6>
+        <ul>
+          @for (det of prestamo.detalles; track det.codinv) {
+            <li>{{ det.codinv }} - {{ det.tituloEjemplar }}</li>
+          }
+        </ul>
+      </div>
+      
+      <div class="modal-footer justify-content-center">
+        <button class="btn btn-secondary" (click)="onCerrar()">Cerrar</button>
+        <button class="btn btn-primary" (click)="onImprimir()">Imprimir</button>
+      </div>
+
+    </div>
+  </div>
+</div>
