@@ -26,6 +26,7 @@ public class PrestamosController {
     @GetMapping
     public ResponseEntity<List<MprestamoResponseDTO>> listar(
             @RequestParam(required = false) String filtro,
+            @RequestParam(required = false) Integer codp,
             @RequestParam(required = false) @DateTimeFormat(pattern = "dd/MM/yyyy") LocalDate fini,
             @RequestParam(required = false) @DateTimeFormat(pattern = "dd/MM/yyyy") LocalDate ffin,
             @RequestParam(required = false) Integer estado,
@@ -33,7 +34,17 @@ public class PrestamosController {
             @RequestParam(defaultValue = "10") int size
     ) {
         var pageable = PageRequest.of(page, size, Sort.by("codp").descending());
-        return ResponseEntity.ok(prestamoService.listar(filtro, fini, ffin, estado, pageable));
+        // pasamos el codp al servicio
+        return ResponseEntity.ok(prestamoService.listar(filtro, codp, fini, ffin, estado, pageable));
+    }
+
+    //Préstamos del usuario autenticado módulo móvil
+    @GetMapping("/mis-prestamos")
+    public ResponseEntity<List<MprestamoResponseDTO>> misPrestamos(
+            @RequestParam(defaultValue = "false") boolean soloActivos,
+            Authentication authentication
+    ) {
+        return ResponseEntity.ok(prestamoService.listarPorLogin(authentication.getName(), soloActivos));
     }
 
     @PostMapping

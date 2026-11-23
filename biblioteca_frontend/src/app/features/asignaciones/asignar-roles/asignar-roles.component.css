@@ -1,0 +1,57 @@
+.asignacion-container {
+  padding: 20px;
+  background: #cbd3dd;
+  border-radius: 8px;
+  margin: 20px;
+  border: 2px solid #1e2a38e7;
+}
+
+.table td, .table th {
+  vertical-align: middle;
+  background: #cbd3dd;
+}
+
+.table th {
+  background: #1e2a38e7;
+  color: white;
+}
+
+input[type="radio"], input[type="checkbox"] {
+  width: 16px;
+  height: 16px;
+  cursor: pointer;
+}
+
+/* =========================================================
+   PAGINADOR (mismo estilo que personal)
+   ========================================================= */
+.pagination-btn {
+  min-width: 36px;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #475569;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background: #1e293b;
+  color: #fff;
+  border-color: #1e293b;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.pagination-btn.active {
+  background: #1e293b;
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: pointer;
+}

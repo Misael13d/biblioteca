@@ -1,0 +1,140 @@
+<ion-header class="ion-no-border">
+  <ion-toolbar class="barra">
+    <div class="barra-contenido">
+
+      <div class="fila-titulo">
+        <div class="titulo-bloque">
+          <h1>Mis préstamos</h1>
+          <p>Sistema de Gestión de Préstamos</p>
+        </div>
+
+        <button
+          type="button"
+          class="boton-salir"
+          (click)="salir()"
+          aria-label="Cerrar sesión"
+        >
+          Salir
+        </button>
+      </div>
+
+    </div>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <div class="contenedor">
+
+    @if (usuario) {
+      <section class="tarjeta-usuario" aria-label="Datos del usuario">
+        <div class="avatar" aria-hidden="true">{{ inicialUsuario }}</div>
+
+        <div class="datos-usuario">
+          <span class="nombre">{{ usuario }}</span>
+          <span class="cedula">CI: {{ cedula || 'sin cédula registrada' }}</span>
+        </div>
+
+        @if (!cargando && !mensajeError) {
+          <div class="contador">
+            <strong>{{ listaPrestamos.length }}</strong>
+            <span>{{ listaPrestamos.length === 1 ? 'préstamo' : 'préstamos' }}</span>
+          </div>
+        }
+      </section>
+    }
+
+    <h2 class="titulo-lista">Lista de Préstamos</h2>
+
+    @if (cargando) {
+      <div class="estado" role="status">
+        <ion-spinner name="crescent" aria-hidden="true"></ion-spinner>
+        <p>Cargando préstamos…</p>
+      </div>
+    } @else if (mensajeError) {
+      <div class="estado estado-error" role="alert">
+        <ion-icon name="alert-circle-outline" aria-hidden="true"></ion-icon>
+        <h2>No se pudieron cargar los préstamos</h2>
+        <p>{{ mensajeError }}</p>
+        <button type="button" class="boton-reintentar" (click)="cargarInformacion()">
+          Reintentar
+        </button>
+      </div>
+    } @else if (listaPrestamos.length === 0) {
+      <div class="estado">
+        <ion-icon name="library-outline" aria-hidden="true"></ion-icon>
+        <h2>Sin préstamos registrados</h2>
+        <p>Cuando solicites un préstamo, aparecerá aquí.</p>
+      </div>
+    } @else {
+      <div class="lista">
+        @for (p of listaPrestamos; track p.codp) {
+          <details class="prestamo" [class.anulado]="p.estado !== 1">
+
+            <summary class="prestamo-cabecera">
+              <div class="prestamo-titulo">
+                <span class="codigo">Préstamo #{{ p.codp }}</span>
+                <span class="fecha">{{ p.fecha }}</span>
+              </div>
+
+              <div class="prestamo-meta">
+                <span class="chip">
+                  <ion-icon name="book-outline" aria-hidden="true"></ion-icon>
+                  {{ cantidadLibros(p) }} {{ cantidadLibros(p) === 1 ? 'libro' : 'libros' }}
+                </span>
+                <span class="chip">{{ etiquetaTipo(p.tipopres) }}</span>
+                <span class="pastilla" [class.activa]="p.estado === 1">
+                  {{ p.estado === 1 ? 'Activo' : 'Anulado' }}
+                </span>
+                <ion-icon
+                  class="chevron"
+                  name="chevron-down-outline"
+                  aria-hidden="true"
+                ></ion-icon>
+              </div>
+            </summary>
+
+            <div class="prestamo-cuerpo">
+              <div class="fechas">
+                <div class="dato">
+                  <span class="dato-etiqueta">Entrega</span>
+                  <span class="dato-valor">{{ p.fini }}</span>
+                </div>
+                <div class="dato">
+                  <span class="dato-etiqueta">Devolución</span>
+                  <span class="dato-valor">{{ p.ffin }}</span>
+                </div>
+              </div>
+
+              <p class="registrado">
+                Registrado por <strong>{{ p.login }}</strong>
+              </p>
+
+              <div class="libros">
+                <h3>Ejemplares</h3>
+
+                @for (d of (p.detalles || []); track d.codinv) {
+                  <div class="libro">
+                    <ion-icon name="bookmark-outline" aria-hidden="true"></ion-icon>
+
+                    <div class="libro-datos">
+                      <span class="libro-titulo">{{ d.tituloEjemplar }}</span>
+                      <span class="libro-codigo">Código {{ d.codinv }}</span>
+                    </div>
+
+                    <span class="libro-estado" [class.devuelto]="d.estado !== 1">
+                      {{ estadoDetalle(d.estado) }}
+                    </span>
+                  </div>
+                } @empty {
+                  <p class="libro-vacio">Este préstamo no tiene libros registrados.</p>
+                }
+              </div>
+            </div>
+
+          </details>
+        }
+      </div>
+    }
+
+  </div>
+</ion-content>

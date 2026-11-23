@@ -9,4 +9,5 @@ import java.util.List;
 public interface RolmeRepo extends JpaRepository<RolmeE, RolmeId> {
 
     List<RolmeE> findByRol_Codr(Integer codr);
+    boolean existsByRol_CodrAndMenu_Codm(Integer codr, Integer codm);
 }

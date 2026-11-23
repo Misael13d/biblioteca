@@ -9,4 +9,5 @@ import java.util.List;
 public interface MeproRepo extends JpaRepository<MeproE, MeproId> {
 
     List<MeproE> findByMenu_Codm(Integer codm);
+    boolean existsByMenu_CodmAndProceso_Codp(Integer codm, Integer codp);
 }

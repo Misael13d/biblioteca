@@ -1,0 +1,108 @@
+<!-- ============================================================
+     8.1 Pantalla de inicio del sistema (login)
+     Estilo login-tariquia · Logo: assets/logotipo10.svg
+     ============================================================ -->
+<ion-content>
+  <div class="content">
+
+    <header class="marca">
+      <img
+        src="assets/logotipo10.svg"
+        alt="Sistema Bibliotecario UAJMS"
+        class="logo-biblioteca"
+      />
+    </header>
+
+    <main class="acceso">
+      <form class="formulario" [formGroup]="credentials" (ngSubmit)="login()">
+
+        <div class="campo">
+          <label for="usuario" class="etiqueta" (click)="enfocarUsuario()">Usuario</label>
+
+          <ion-input
+            id="usuario"
+            type="text"
+            placeholder="Nombre de usuario"
+            formControlName="apodo"
+            autocomplete="username"
+            autocapitalize="none"
+            autocorrect="off"
+            spellcheck="false"
+            enterkeyhint="next"
+            class="linea"
+            (keyup.enter)="enfocarClave()"
+            #inputUsuario
+          >
+            <ion-icon slot="start" name="person-outline" aria-hidden="true"></ion-icon>
+          </ion-input>
+
+          @if ((apodo.dirty || apodo.touched) && apodo.hasError('required')) {
+            <div class="errores">
+              <span class="error-message">Por favor ingrese su nombre de usuario.</span>
+            </div>
+          }
+        </div>
+
+        <div class="campo">
+          <label for="clave" class="etiqueta" (click)="enfocarClave()">Contraseña</label>
+
+          <div class="linea-envoltura">
+            <ion-input
+              id="clave"
+              placeholder="Su contraseña"
+              formControlName="clave"
+              autocomplete="current-password"
+              enterkeyhint="go"
+              class="linea"
+              [type]="verClave ? 'text' : 'password'"
+              (keyup.enter)="login()"
+              #inputClave
+            >
+              <ion-icon slot="start" name="lock-closed-outline" aria-hidden="true"></ion-icon>
+            </ion-input>
+
+            <button
+              type="button"
+              class="ver-clave"
+              (click)="verClave = !verClave"
+              [attr.aria-label]="verClave ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+            >
+              <ion-icon
+                aria-hidden="true"
+                [name]="verClave ? 'eye-off-outline' : 'eye-outline'"
+              ></ion-icon>
+            </button>
+          </div>
+
+          @if ((clave.dirty || clave.touched) && clave.hasError('required')) {
+            <div class="errores">
+              <span class="error-message">Por favor ingrese su contraseña.</span>
+            </div>
+          }
+        </div>
+
+        @if (errorLogin) {
+          <div class="error-servidor" role="alert">
+            <ion-icon name="alert-circle-outline" aria-hidden="true"></ion-icon>
+            <span [innerHTML]="errorLogin"></span>
+          </div>
+        }
+
+        <ion-button
+          type="submit"
+          expand="block"
+          class="boton"
+          [disabled]="!credentials.valid || cargando"
+        >
+          {{ cargando ? 'Iniciando sesión…' : 'Iniciar Sesión' }}
+        </ion-button>
+
+      </form>
+    </main>
+
+    <footer class="pie">
+      <p>Sistema de Gestión de Préstamos</p>
+    </footer>
+
+  </div>
+</ion-content>

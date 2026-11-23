@@ -1,0 +1,100 @@
+.busqueda-container {
+  padding: 20px;
+  background: #cbd3dd;
+  border-radius: 8px;
+  margin: 20px;
+  border: 2px solid #1e2a38e7;
+}
+
+/* B-20: tarjeta de filtros mas angosta y centrada */
+.card-filtros {
+  max-width: 620px;
+  width: 100%;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.table td, .table th {
+  vertical-align: middle;
+  background: #cbd3dd;
+}
+
+.table th {
+  background: #1e2a38e7;
+  color: white;
+}
+
+/* Estilo para la tarjeta de búsqueda */
+.card-header.bg-dark {
+  background-color: #1e2a38e7 !important; /* El azul oscuro de tu sistema */
+}
+
+/* Hover de las filas de resultados */
+.table-hover tbody tr:hover td {
+  background-color: #b3c0d1;
+}
+
+/* enlace del ejemplar digital (B-20) */
+.ejemplar-enlace {
+  color: #0d3b66;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.ejemplar-enlace:hover {
+  color: #1e2a38e7;
+}
+
+/* =========================================================
+   B-20.1 VISOR DEL EJEMPLAR
+   ========================================================= */
+.visor-pdf {
+  width: 100%;
+  height: 70vh;
+  min-height: 450px;
+  background: #fff;
+  border: 1px solid #1e2a38e7;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.iframe-pdf {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+/* =========================================================
+   PAGINADOR (mismo estilo que personal y asignaciones)
+   ========================================================= */
+.pagination-btn {
+  min-width: 36px;
+  padding: 8px 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  background: #fff;
+  color: #475569;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.pagination-btn:hover:not(:disabled) {
+  background: #1e293b;
+  color: #fff;
+  border-color: #1e293b;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.pagination-btn.active {
+  background: #1e293b;
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.15);
+}
+
+.pagination-btn:disabled {
+  opacity: 0.5;
+  cursor: pointer;
+}

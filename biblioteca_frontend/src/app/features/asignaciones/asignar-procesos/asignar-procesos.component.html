@@ -1,0 +1,193 @@
+<div class="asignacion-container">
+  <h2 class="h4 mb-4 text-center">Asignación Procesos a Menú</h2>
+
+  <div class="row">
+    <!-- panel izquierdo menus -->
+    <div class="col-md-6">
+      <h5 class="fw-bold text-center mb-3">Lista de Menús</h5>
+
+      <!-- filtro de menus -->
+      <div class="row g-2 align-items-end mb-2">
+        <div class="col-12">
+          <label class="form-label mb-1">Filtro:</label>
+          <input type="text"
+                 class="form-control form-control-sm"
+                 [ngModel]="filtroMenu"
+                 (ngModelChange)="cambiarFiltroMenu($event)"
+                 (keyup.enter)="aplicarFiltro()"
+                 placeholder="Nombre del menú">
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+          <table class="table table-hover table-sm mb-0 align-middle text-center">
+            <thead class="table-light">
+              <tr>
+                <th style="width: 40px;">#</th>
+                <th class="text-start">LISTA DE MENUS</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (menu of menusPagina; track menu.codm) {
+                <tr [class.table-active]="menuSeleccionado === menu.codm"
+                    (click)="seleccionarMenu(menu.codm)"
+                    style="cursor: pointer;">
+                  <td>
+                    <input type="radio" name="menuRadio" [checked]="menuSeleccionado === menu.codm">
+                  </td>
+                  <td class="text-start">{{ menu.nombre }}</td>
+                </tr>
+              }
+              @if (menusFiltrados.length === 0) {
+                <tr><td colspan="2" class="text-muted py-3">No hay menús.</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- paginacion de menus (independiente: pageMenus) -->
+      @if (menusFiltrados.length > 0) {
+        <div class="d-flex flex-column align-items-center mt-3">
+          <div class="d-flex gap-1">
+            <button class="pagination-btn"
+                    (click)="paginaAnteriorMenus()"
+                    [disabled]="pageMenus === 0">
+              &lt;&lt;
+            </button>
+            @for (p of paginasMenus; track p) {
+              <button class="pagination-btn"
+                      [class.active]="p === pageMenus"
+                      (click)="irAPaginaMenus(p)">
+                {{ p + 1 }}
+              </button>
+            }
+            <button class="pagination-btn"
+                    (click)="paginaSiguienteMenus()"
+                    [disabled]="pageMenus >= totalPaginasMenus - 1">
+              &gt;&gt;
+            </button>
+          </div>
+          <small class="text-muted mt-2">
+            Mostrando página {{ pageMenus + 1 }} de {{ totalPaginasMenus }}
+          </small>
+        </div>
+      }
+    </div>
+
+    <!-- panel derecho procesos -->
+    <div class="col-md-6">
+      <h5 class="fw-bold text-center mb-3">Lista de Procesos</h5>
+
+      <!-- filtro de procesos + estado de asignacion -->
+      <div class="row g-2 align-items-end mb-2">
+        <div class="col-md-5">
+          <label class="form-label mb-1">Filtro:</label>
+          <input type="text"
+                 class="form-control form-control-sm"
+                 [ngModel]="filtroProceso"
+                 (ngModelChange)="cambiarFiltroProceso($event)"
+                 (keyup.enter)="aplicarFiltro()"
+                 placeholder="Nombre del proceso">
+        </div>
+
+        <div class="col-md-7">
+          <div class="d-flex flex-wrap gap-3 justify-content-md-end mt-1">
+            <div class="form-check">
+              <input class="form-check-input" type="radio"
+                     [ngModel]="filtroAsignacion" [value]="'todos'"
+                     (ngModelChange)="cambiarFiltroAsignacion($event)" id="asigTodos">
+              <label class="form-check-label" for="asigTodos">Todos</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio"
+                     [ngModel]="filtroAsignacion" [value]="'si'"
+                     (ngModelChange)="cambiarFiltroAsignacion($event)" id="asigSi">
+              <label class="form-check-label" for="asigSi">SI asignados</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio"
+                     [ngModel]="filtroAsignacion" [value]="'no'"
+                     (ngModelChange)="cambiarFiltroAsignacion($event)" id="asigNo">
+              <label class="form-check-label" for="asigNo">NO Asignados</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+          <table class="table table-hover table-sm mb-0 align-middle text-center">
+            <thead class="table-light">
+              <tr>
+                <th style="width: 40px;">#</th>
+                <th class="text-start">LISTA DE PROCESOS</th>
+              </tr>
+            </thead>
+            <tbody>
+              @if (loading) {
+                <tr><td colspan="2" class="text-center py-3"><i class="fas fa-spinner fa-spin"></i> Cargando...</td></tr>
+              }
+
+              @for (proceso of procesosPagina; track proceso.codp) {
+                <tr>
+                  <td>
+                    <!-- checkbox para marcar el proceso -->
+                    <input type="checkbox" [checked]="proceso.asignado" (change)="cambiarEstado(proceso)">
+                  </td>
+                  <td class="text-start">{{ proceso.nombre }}</td>
+                </tr>
+              }
+
+              @if (!loading && procesosFiltrados.length === 0) {
+                <tr>
+                  <td colspan="2" class="text-muted py-3">
+                    @if (filtroProceso || filtroAsignacion !== 'todos') {
+                      No hay procesos que coincidan con el filtro.
+                    } @else {
+                      No hay procesos.
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- paginacion de procesos (independiente: pageProcesos) -->
+      @if (!loading && procesosFiltrados.length > 0) {
+        <div class="d-flex flex-column align-items-center mt-3">
+          <div class="d-flex gap-1">
+            <button class="pagination-btn"
+                    (click)="paginaAnteriorProcesos()"
+                    [disabled]="pageProcesos === 0">
+              &lt;&lt;
+            </button>
+            @for (p of paginasProcesos; track p) {
+              <button class="pagination-btn"
+                      [class.active]="p === pageProcesos"
+                      (click)="irAPaginaProcesos(p)">
+                {{ p + 1 }}
+              </button>
+            }
+            <button class="pagination-btn"
+                    (click)="paginaSiguienteProcesos()"
+                    [disabled]="pageProcesos >= totalPaginasProcesos - 1">
+              &gt;&gt;
+            </button>
+          </div>
+          <small class="text-muted mt-2">
+            Mostrando página {{ pageProcesos + 1 }} de {{ totalPaginasProcesos }}
+          </small>
+        </div>
+      }
+
+      <!-- referencia del total, sin importar la pagina -->
+      <div class="text-end mt-2 small text-muted">
+        {{ totalAsignados }} de {{ listaProcesos.length }} procesos asignados
+      </div>
+    </div>
+  </div>
+</div>

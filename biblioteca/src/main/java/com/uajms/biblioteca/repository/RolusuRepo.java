@@ -9,4 +9,5 @@ import java.util.List;
 public interface RolusuRepo extends JpaRepository<RolusuE, RolusuId> {
 
     List<RolusuE> findByUsuario_Login(String login);
+    boolean existsByUsuario_LoginAndRol_Codr(String login, Integer codr);
 }

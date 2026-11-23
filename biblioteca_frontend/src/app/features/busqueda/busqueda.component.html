@@ -1,0 +1,192 @@
+<div class="busqueda-container">
+
+  @if (ejemplarSeleccionado) {
+    <!-- B-20.1: visualizar un ejemplar (misma pantalla, area de contenidos) -->
+    <div class="card shadow-sm border-0">
+      <div class="card-header bg-dark text-white py-2 d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 fw-bold">Vista Ejemplar:</h5>
+        <button class="btn btn-sm btn-light" (click)="cerrarVista()">
+          <i class="fas fa-arrow-left"></i> Volver a la búsqueda
+        </button>
+      </div>
+      <div class="card-body bg-light">
+
+        <div class="visor-pdf">
+          @if (cargandoPdf) {
+            <div class="d-flex align-items-center justify-content-center h-100">
+              <span class="text-muted"><i class="fas fa-spinner fa-spin"></i> Cargando ejemplar...</span>
+            </div>
+          } @else if (pdfSeguro) {
+            <iframe class="iframe-pdf" [src]="pdfSeguro" title="Vista del ejemplar seleccionado"></iframe>
+          } @else {
+            <div class="d-flex align-items-center justify-content-center h-100">
+              <span class="text-danger">{{ mensajeError || 'No se pudo cargar el ejemplar digital.' }}</span>
+            </div>
+          }
+        </div>
+
+        <div class="mt-3">
+          <div class="fw-bold">{{ ejemplarSeleccionado.titulo }}</div>
+          <div class="text-muted small">
+            {{ ejemplarSeleccionado.autores }} . {{ ejemplarSeleccionado.editorial }} .
+            {{ formatearFecha(ejemplarSeleccionado.fecha) }} . {{ ejemplarSeleccionado.area }} .
+            {{ ejemplarSeleccionado.tipo }}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  } @else {
+    <!-- B-20: parametros de busqueda (todos opcionales) -->
+    <div class="card shadow-sm border-0 mb-4 card-filtros">
+      <div class="card-header bg-dark text-white text-center py-2">
+        <h5 class="mb-0 fw-bold">Buscar Ejemplares por :</h5>
+      </div>
+      <div class="card-body bg-light">
+
+        <div class="mb-2">
+          <label class="form-label mb-1 fw-semibold">Título:</label>
+          <input type="text"
+                 class="form-control form-control-sm"
+                 name="titulo"
+                 [(ngModel)]="titulo"
+                 (ngModelChange)="programarBusqueda()"
+                 (keyup.enter)="buscar()">
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label mb-1 fw-semibold">Autor:</label>
+          <input type="text"
+                 class="form-control form-control-sm"
+                 name="autor"
+                 [(ngModel)]="autor"
+                 (ngModelChange)="programarBusqueda()"
+                 (keyup.enter)="buscar()">
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label mb-1 fw-semibold">Áreas:</label>
+          <select class="form-select form-select-sm"
+                  name="coda"
+                  [(ngModel)]="coda"
+                  (ngModelChange)="buscar()">
+            <option [ngValue]="null">Seleccionar una Área ...</option>
+            @for (a of listaAreas; track a.coda) {
+              <option [ngValue]="a.coda">{{ a.nombre }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-2">
+          <label class="form-label mb-1 fw-semibold">Editoriales:</label>
+          <select class="form-select form-select-sm"
+                  name="code"
+                  [(ngModel)]="code"
+                  (ngModelChange)="buscar()">
+            <option [ngValue]="null">Seleccionar una Editorial ...</option>
+            @for (e of listaEditoriales; track e.code) {
+              <option [ngValue]="e.code">{{ e.nombre }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="mb-1">
+          <label class="form-label mb-1 fw-semibold">Tipos:</label>
+          <select class="form-select form-select-sm"
+                  name="codtipo"
+                  [(ngModel)]="codtipo"
+                  (ngModelChange)="buscar()">
+            <option [ngValue]="null">Seleccionar un Tipo ...</option>
+            @for (t of listaTipos; track t.codtipo) {
+              <option [ngValue]="t.codtipo">{{ t.nombre }}</option>
+            }
+          </select>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- resultados de la busqueda -->
+    @if (buscado) {
+      <div class="card shadow-sm border-0">
+        <div class="card-header bg-secondary text-white py-2">
+          <h6 class="mb-0">Resultados de Búsqueda: {{ totalRegistros }} encontrados</h6>
+        </div>
+        <div class="card-body p-0">
+          <table class="table table-hover table-sm mb-0 align-middle text-center">
+            <thead class="table-light">
+              <tr>
+                <th style="width: 50px;">#</th>
+                <th>EJEMPLARES ENCONTRADOS</th>
+              </tr>
+            </thead>
+            <tbody>
+
+              @if (loading) {
+                <tr>
+                  <td colspan="2" class="text-center py-3">
+                    <i class="fas fa-spinner fa-spin"></i> Buscando...
+                  </td>
+                </tr>
+              }
+
+              @if (!loading && mensajeError) {
+                <tr>
+                  <td colspan="2" class="text-danger py-4">{{ mensajeError }}</td>
+                </tr>
+              }
+
+              @if (!loading && !mensajeError) {
+                @for (res of resultadosPagina; track res.codt; let i = $index) {
+                  <tr>
+                    <td>{{ page * pageSize + i + 1 }}</td>
+                    <td class="text-start">
+                      @if (res.docum) {
+                        <a class="ejemplar-enlace fw-bold" (click)="abrirEjemplar(res)">{{ res.titulo }}</a>
+                      } @else {
+                        <div class="fw-bold">{{ res.titulo }}</div>
+                      }
+                      <div class="text-muted small">
+                        {{ res.autores }} . {{ res.editorial }} . {{ formatearFecha(res.fecha) }} . {{ res.area }} . {{ res.tipo }}
+                      </div>
+                    </td>
+                  </tr>
+                }
+
+                @if (resultados.length === 0) {
+                  <tr>
+                    <td colspan="2" class="text-muted py-4">No se encontraron ejemplares con esos parámetros.</td>
+                  </tr>
+                }
+              }
+
+            </tbody>
+          </table>
+        </div>
+
+        <!-- paginador -->
+        @if (!loading && resultados.length > 0) {
+          <div class="d-flex flex-column align-items-center mt-3 mb-3">
+            <div class="d-flex gap-1">
+              <button class="pagination-btn" (click)="paginaAnterior()" [disabled]="page === 0">
+                &lt;&lt;
+              </button>
+              @for (p of paginas; track p) {
+                <button class="pagination-btn" [class.active]="p === page" (click)="irAPagina(p)">
+                  {{ p + 1 }}
+                </button>
+              }
+              <button class="pagination-btn" (click)="paginaSiguiente()" [disabled]="page >= totalPaginas - 1">
+                &gt;&gt;
+              </button>
+            </div>
+            <small class="text-muted mt-2">
+              Mostrando página {{ page + 1 }} de {{ totalPaginas }}
+            </small>
+          </div>
+        }
+      </div>
+    }
+  }
+
+</div>

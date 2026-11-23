@@ -1,0 +1,255 @@
+
+:host {
+  --fondo-acceso: #f7f8f9;
+  --subtitulo-acceso: #55656a;
+  --etiqueta-acceso: #2c3e43;
+  --texto-acceso: #16262b;
+  --placeholder-acceso: #56666b;
+  --linea-acceso: #808d93;
+  --error-acceso: #a01e17;
+  --fondo-error-acceso: #fdecea;
+  --borde-error-acceso: #c2655a;
+  --icono-acceso: #5c6d72;
+
+  // Color de la aplicación (el mismo del sistema web)
+  --color-app: #068693;
+  --color-app-fuerte: #06717c;
+}
+
+@media (prefers-color-scheme: dark) {
+  :host {
+    --fondo-acceso: #121212;
+    --subtitulo-acceso: #a8b8bd;
+    --etiqueta-acceso: #cfd8dc;
+    --texto-acceso: #ffffff;
+    --placeholder-acceso: #8a9ba1;
+    --linea-acceso: #6b7c82;
+    --error-acceso: #ff8a80;
+    --fondo-error-acceso: #3a1a17;
+    --borde-error-acceso: #b05246;
+    --icono-acceso: #90a4ae;
+  }
+}
+
+ion-content {
+  --background: var(--fondo-acceso);
+}
+
+.content {
+  min-height: 100%;
+  display: flex;
+  flex-direction: column;
+  background: var(--fondo-acceso);
+}
+
+// ---------- logo superior (sin fondo adicional) ----------
+.marca {
+  flex-shrink: 0;
+  display: flex;
+  justify-content: center;
+  padding: calc(16px + var(--ion-safe-area-top, 0px)) 24px 16px;
+}
+
+.logo-biblioteca {
+  display: block;
+  height: 140px; // el SVG es vertical (viewBox 2600x4000): se fija el alto
+  width: auto;
+}
+
+// ---------- pie ----------
+.pie {
+  flex-shrink: 0;
+  padding: 20px 24px calc(20px + var(--ion-safe-area-bottom, 0px));
+  text-align: center;
+
+  p {
+    margin: 0;
+    font-size: 0.75rem;
+    line-height: 1.4;
+    color: var(--subtitulo-acceso);
+    transition: color 0.2s ease;
+  }
+}
+
+// ---------- formulario ----------
+.acceso {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: 100%;
+  max-width: 380px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.formulario {
+  display: flex;
+  flex-direction: column;
+  gap: 22px;
+}
+
+.campo {
+  position: relative;
+}
+
+.etiqueta {
+  display: block;
+  margin-bottom: 2px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--etiqueta-acceso);
+  transition: color 0.2s ease;
+}
+
+.linea {
+  --background: transparent;
+  --color: var(--texto-acceso);
+  --placeholder-color: var(--placeholder-acceso);
+  --placeholder-opacity: 1;
+  --highlight-color-focused: transparent;
+  --highlight-color-valid: transparent;
+  --highlight-color-invalid: transparent;
+  font-size: 1rem;
+  min-height: 52px;
+  padding: 12px 2px;
+  border-bottom: 2px solid var(--linea-acceso);
+  transition: border-color 0.2s ease, color 0.2s ease;
+
+  &:focus-within {
+    border-bottom-color: var(--color-app, #068693);
+  }
+
+  ion-icon {
+    color: var(--icono-acceso);
+    font-size: 1.25rem;
+    margin-inline-end: 10px;
+    flex-shrink: 0;
+    transition: color 0.2s ease;
+  }
+}
+
+.linea-envoltura {
+  position: relative;
+
+  .linea {
+    padding-right: 48px;
+  }
+}
+
+.ver-clave {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--icono-acceso);
+  cursor: pointer;
+  transition: color 0.2s ease;
+
+  ion-icon {
+    margin: 0;
+    font-size: 1.25rem;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-app, #068693);
+    outline-offset: -4px;
+    border-radius: 6px;
+  }
+}
+
+.errores {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: 8px;
+}
+
+.error-message {
+  color: var(--error-acceso);
+  font-size: 0.8125rem;
+  transition: color 0.2s ease;
+}
+
+.error-servidor {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 1px solid var(--borde-error-acceso);
+  background: var(--fondo-error-acceso);
+  color: var(--error-acceso);
+  font-size: 0.875rem;
+  line-height: 1.4;
+
+  ion-icon {
+    flex-shrink: 0;
+    font-size: 1.15rem;
+    margin-top: 1px;
+  }
+
+  ::ng-deep p {
+    margin: 0;
+  }
+
+  ::ng-deep p + p {
+    margin-top: 6px;
+  }
+}
+
+.boton {
+  --background: var(--color-app-fuerte, #06717c);
+  --background-hover: #055f69;
+  --color: #ffffff;
+  min-height: 52px;
+  margin-top: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  --border-radius: 12px;
+
+  &::part(native) {
+    border-radius: 12px;
+  }
+}
+
+// pantallas bajas: el logo y los espacios se reducen
+@media (max-height: 640px) {
+  .marca {
+    padding-top: calc(10px + var(--ion-safe-area-top, 0px));
+    padding-bottom: 10px;
+  }
+
+  .logo-biblioteca {
+    height: 104px;
+  }
+
+  .acceso {
+    padding-top: 16px;
+  }
+
+  .pie {
+    padding-top: 14px;
+    padding-bottom: calc(14px + var(--ion-safe-area-bottom, 0px));
+  }
+}
+
+.logo-biblioteca {
+  display: block;
+  height: 160px;
+  width: auto;
+  transform: translateY(80px);   // ← aquí juegas: 10px, 24px, 40px…
+}

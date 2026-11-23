@@ -23,9 +23,11 @@ public class PrestamoService {
     @Autowired private DatosRepo datosRepo;
     @Autowired private UsuariosRepo usuariosRepo;
 
-    public List<MprestamoResponseDTO> listar(String filtro, LocalDate fini, LocalDate ffin, Integer estado, Pageable pageable) {
+    public List<MprestamoResponseDTO> listar(String filtro, Integer codp, LocalDate fini, LocalDate ffin, Integer estado, Pageable pageable) {
         String patron = (filtro != null && !filtro.trim().isEmpty()) ? "%" + filtro.toLowerCase() + "%" : null;
-        Page<MprestamoE> pagina = prestamoRepo.buscarConFiltros(patron, fini, ffin, estado, pageable);
+
+        // pasamos el codp al repositorio
+        Page<MprestamoE> pagina = prestamoRepo.buscarConFiltros(patron, codp, fini, ffin, estado, pageable);
 
         long total = pagina.getTotalElements();
         return pagina.getContent().stream().map(m -> {
@@ -33,6 +35,31 @@ public class PrestamoService {
             dto.setTotalRegistros(total);
             return dto;
         }).collect(Collectors.toList());
+    }
+
+    // NUEVO (sección 8.2): préstamos del usuario autenticado, para el módulo móvil
+    public List<MprestamoResponseDTO> listarPorLogin(String loginUsuario, boolean soloActivos) {
+        UsuariosE usuario = usuariosRepo.findByLogin(loginUsuario)
+                .orElseThrow(() -> new RuntimeException("Usuario logueado no encontrado."));
+
+        // login -> usuarios.codper -> datos.ci (MPRESTAMO guarda la CI, no el login)
+        DatosE datos = datosRepo.findByPersona_Codper(usuario.getPersona().getCodper()).orElse(null);
+
+        // Un usuario sin ficha de estudiante (por ejemplo, un bibliotecario sin DATOS) no tiene préstamos.
+        if (datos == null) return List.of();
+
+        List<MprestamoResponseDTO> prestamos = prestamoRepo.findByDatos_CiOrderByCodpDesc(datos.getCi())
+                .stream().map(this::construirDTO).collect(Collectors.toList());
+
+        if (!soloActivos) return prestamos;
+
+        // "Activo" = préstamo no anulado (estado 1) y con al menos un ejemplar no devuelto (detalle estado 1).
+        // OJO: la devolución no cambia MPRESTAMO.ESTADO, solo DPRESTAMO.ESTADO (ver DevolucionService).
+        return prestamos.stream()
+                .filter(p -> p.getEstado() != null && p.getEstado() == 1)
+                .filter(p -> p.getDetalles() != null && p.getDetalles().stream()
+                        .anyMatch(d -> d.getEstado() != null && d.getEstado() == 1))
+                .collect(Collectors.toList());
     }
 
     @Transactional

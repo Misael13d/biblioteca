@@ -1,0 +1,140 @@
+<div class="devoluciones-container">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 mb-0">Gestión Devoluciones :</h2>
+  </div>
+
+  <!-- FILTROS EXACTOS DEL PDF -->
+  <div class="row mb-3 g-2 align-items-end">
+    <div class="col-md-2">
+      <label class="form-label">Fecha Inicio:</label>
+      <input type="date" class="form-control form-control-sm" [(ngModel)]="fini" (change)="cargarPrestamos()">
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Fecha Fin:</label>
+      <input type="date" class="form-control form-control-sm" [(ngModel)]="ffin" (change)="cargarPrestamos()">
+    </div>
+    <div class="col-md-3">
+      <label class="form-label">Estudiante:</label>
+      <input type="text" class="form-control form-control-sm" [(ngModel)]="filtro" (keyup.enter)="cargarPrestamos()">
+    </div>
+    <div class="col-md-2">
+      <label class="form-label">Nro Préstamo:</label>
+      <input type="number" class="form-control form-control-sm" [(ngModel)]="nroPrestamo" (keyup.enter)="cargarPrestamos()">
+    </div>
+    <div class="col-md-3 d-flex gap-3 align-items-center mt-4">
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="estadoDev" [value]="1" [(ngModel)]="estadoFiltro" (change)="cargarPrestamos()" id="p-prestados">
+        <label class="form-check-label" for="p-prestados">Prestados</label>
+      </div>
+      <div class="form-check">
+        <input class="form-check-input" type="radio" name="estadoDev" [value]="0" [(ngModel)]="estadoFiltro" (change)="cargarPrestamos()" id="p-devueltos">
+        <label class="form-check-label" for="p-devueltos">Devueltos</label>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLA PRINCIPAL DE PRESTAMOS -->
+  <div class="table-responsive" style="max-height: 250px; overflow-y: auto;">
+    <table class="table table-hover table-sm align-middle text-center">
+      <thead class="table-light sticky-top">
+        <tr>
+          <th style="width: 40px;">#</th>
+          <th>CodPres.</th>
+          <th>Fecha</th>
+          <th>Estudiante</th>
+          <th>F. Inicio</th>
+          <th>F. Fin</th>
+          <th>Tipo Pres.</th>
+          <th>Estado</th>
+        </tr>
+      </thead>
+      <tbody>
+        @if (loading) {
+          <tr><td colspan="8" class="py-3"><i class="fas fa-spinner fa-spin"></i> Cargando...</td></tr>
+        }
+        @for (p of listaPrestamos; track p.codp) {
+          <tr [class.table-active]="prestamoSeleccionado?.codp === p.codp" (click)="seleccionarPrestamo(p)" style="cursor: pointer;">
+            <td><input type="radio" name="prestamoRadio" [checked]="prestamoSeleccionado?.codp === p.codp"></td>
+            <td>{{ p.codp }}</td>
+            <td>{{ p.fecha }}</td>
+            <td>{{ p.estudianteNombre }}</td>
+            <td>{{ p.fini }}</td>
+            <td>{{ p.ffin }}</td>
+            <td>{{ p.tipopres === 1 ? 'Sala' : 'Domicilio' }}</td>
+            <td class="text-center">
+              <span class="sf-indicator">
+                <span class="status-dot" [ngClass]="p.estado === 1 ? 'status-green' : 'status-red'"></span>
+                <span class="status-text" [ngClass]="p.estado === 1 ? 'text-green' : 'text-red'">
+                  {{ p.estado === 1 ? 'Activo' : 'Devuelto' }}
+                </span>
+              </span>
+            </td>
+          </tr>
+        }
+        @if (!loading && listaPrestamos.length === 0) {
+          <tr><td colspan="8" class="text-muted py-3">No hay préstamos para mostrar.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- PANEL DE DETALLE EXACTO DEL PDF -->
+  <div class="card mt-3 shadow-sm border-0">
+    <div class="card-header bg-transparent text-center py-2 border-bottom">
+      <h6 class="mb-0 fw-bold">DETALLE DE PRESTAMO:</h6>
+    </div>
+    <div class="card-body p-0">
+      <table class="table table-sm mb-0 text-center">
+        <thead class="table-light">
+          <tr>
+            <th>Cod.Inv.</th>
+            <th>Título Ejemplar</th>
+            <th style="width: 80px;">Estado</th>
+          </tr>
+        </thead>
+        <tbody>
+          @if (prestamoSeleccionado) {
+            @for (det of librosParaDevolver; track det.codinv) {
+              <tr>
+                <td>{{ det.codinv }}</td>
+                <td>{{ det.tituloEjemplar }}</td>
+                <td>
+                  <!-- checkbox con el diseño del PDF, deshabilitado si ya fue devuelto -->
+                  @if (det.estado === 1) {
+                    <input type="checkbox" class="form-check-input fs-5" [(ngModel)]="librosSeleccionados[det.codinv]">
+                  } @else {
+                    <span class="sf-indicator">
+                      <span class="status-dot status-red"></span>
+                      <span class="status-text text-red">Devuelto</span>
+                    </span>
+                  }
+                </td>
+              </tr>
+            }
+          } @else {
+            <tr><td colspan="3" class="text-muted py-3">Seleccione un préstamo de la lista superior.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- BOTÓN GUARDAR -->
+  <div class="text-center mt-3">
+    <button class="btn btn-primary px-5" (click)="onGuardarDevolucion()" [disabled]="!prestamoSeleccionado || estadoFiltro === 0">
+      Guardar Devolución
+    </button>
+  </div>
+
+  <!-- MODAL -->
+  @if (mostrarConfirmModal) {
+    <app-confirm-modal 
+      [titulo]="tituloModal" 
+      [mensaje]="mensajeModal" 
+      [tipo]="tipoModal" 
+      [soloAceptar]="soloAceptarModal"
+      (confirmar)="onConfirmarModal()" 
+      (cancelar)="onCancelarModal()">
+    </app-confirm-modal>
+  }
+</div>

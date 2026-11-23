@@ -1,0 +1,82 @@
+.devoluciones-container {
+  padding: 20px;
+  background: #cbd3dd;
+  border-radius: 8px;
+  margin: 20px;
+  border: 2px solid #1e2a38e7;
+}
+
+.table td, .table th {
+  vertical-align: middle;
+  background: #cbd3dd;
+}
+
+.table th {
+  background: #1e2a38e7;
+  color: white;
+}
+
+/* =========================================================
+   INDICADOR DE ESTADO
+   ========================================================= */
+
+.sf-indicator {
+  --sf-indicator-size: 8px;
+  --sf-indicator-green: #0bbf0b;
+  --sf-indicator-red: #c51b1b;
+
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sf-indicator .status-dot {
+  width: var(--sf-indicator-size);
+  height: var(--sf-indicator-size);
+  border-radius: 50%;
+  position: relative;
+  flex-shrink: 0;
+}
+
+.sf-indicator .status-dot::before,
+.sf-indicator .status-dot::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 100%;
+  height: 100%;
+  background: inherit;
+  border-radius: 50%;
+  transform: translate(-50%, -50%);
+  animation: sf-indicator-pulse 2s infinite linear;
+  opacity: 0.3;
+}
+
+.sf-indicator .status-dot::after {
+  animation-delay: 1s;
+}
+
+@keyframes sf-indicator-pulse {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(2.5);
+    opacity: 0;
+  }
+}
+
+/* Colores del punto */
+.status-green { background-color: var(--sf-indicator-green); }
+.status-red   { background-color: var(--sf-indicator-red); }
+
+/* Colores del texto (igual que el punto) */
+.status-text {
+  font-size: 0.8rem;
+  font-weight: 600;
+}
+
+.text-green { color: var(--sf-indicator-green); }
+.text-red   { color: var(--sf-indicator-red); }

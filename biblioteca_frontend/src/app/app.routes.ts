@@ -5,7 +5,6 @@ import { LoginComponent } from './features/auth/login/login.component';
 import { PersonalListComponent } from './features/personal/personal-list/personal-list.component';
 import { authGuard } from './core/guards/auth.guards';
 import { NotFoundComponent } from './features/not-found/not-found.component';
-import { WelcomeComponent } from './features/welcome/welcome.component';
 import { AreasListComponent } from './features/areas/areas-list/areas-list.component';
 import { EditorialesListComponent } from './features/editoriales/editoriales-list/editoriales-list.component';
 import { TiposListComponent } from './features/tipos/tipos-list/tipos-list.component';
@@ -15,13 +14,20 @@ import { MenusListComponent } from './features/menus/menus-list/menus-list.compo
 import { TextosListComponent } from './features/textos/textos-list/textos-list.component';
 import { EjemplaresListComponent } from './features/ejemplares/ejemplares-list/ejemplares-list.component';
 import { PrestamosListComponent } from './features/prestamos/prestamos-list/prestamos-list.component';
+import { AsignarProcesosComponent } from './features/asignaciones/asignar-procesos/asignar-procesos.component';
+import { AsignarMenusComponent } from './features/asignaciones/asignar-menus/asignar-menus.component';
+import { AsignarRolesComponent } from './features/asignaciones/asignar-roles/asignar-roles.component';
+import { BusquedaComponent } from './features/busqueda/busqueda.component';
+import { DevolucionListComponent } from './features/devoluciones/devolucion-list/devolucion-list.component';
+import { AnulacionDevolucionComponent } from './features/devoluciones/anulacion-devolucion/anulacion-devolucion.component';
 
 export const routes: Routes = [
   {
     path: '',
     component: MainLayoutComponent,
     children: [
-      { path: '', component: WelcomeComponent },
+      { path: '', component: BusquedaComponent },
+      { path: 'busqueda', component: BusquedaComponent },
       { path: 'personal', component: PersonalListComponent, canActivate: [authGuard] },
       { path: 'areas', component: AreasListComponent, canActivate: [authGuard] },
       { path: 'editoriales', component: EditorialesListComponent, canActivate: [authGuard] },
@@ -31,9 +37,14 @@ export const routes: Routes = [
       { path: 'menus', component: MenusListComponent, canActivate: [authGuard] },
       { path: 'textos', component: TextosListComponent, canActivate: [authGuard]},
       { path: 'ejemplares', component: EjemplaresListComponent, canActivate: [authGuard] },
-      { path: 'prestamos', component: PrestamosListComponent, canActivate: [authGuard] }
-      
-      //roles menus clientes
+      { path: 'prestamos', component: PrestamosListComponent, canActivate: [authGuard] },
+      { path: 'asignar-procesos', component: AsignarProcesosComponent, canActivate: [authGuard] },
+      { path: 'asignar-menus', component: AsignarMenusComponent, canActivate: [authGuard] },
+      { path: 'asignar-roles', component: AsignarRolesComponent, canActivate: [authGuard] },
+      { path: 'devoluciones', component: DevolucionListComponent, canActivate: [authGuard] },
+      { path: 'anular-devoluciones', component: AnulacionDevolucionComponent, canActivate: [authGuard] }
+
+      // falta: /misPrestamos (PROCESOS 8) y /clientes (PROCESOS 7)
     ]
   },
   {

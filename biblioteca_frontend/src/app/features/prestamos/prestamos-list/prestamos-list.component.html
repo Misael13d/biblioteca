@@ -70,8 +70,11 @@
             <td>{{ p.ffin }}</td>
             <td>{{ p.tipopres === 1 ? 'Sala' : 'Domicilio' }}</td>
             <td class="text-center">
-              <span class="badge" [ngClass]="p.estado === 1 ? 'bg-success' : 'bg-danger'">
-                {{ p.estado === 1 ? 'Activo' : 'Inactivo' }}
+              <span class="sf-indicator">
+                <span class="status-dot" [ngClass]="p.estado === 1 ? 'status-green' : 'status-red'"></span>
+                <span class="status-text" [ngClass]="p.estado === 1 ? 'text-green' : 'text-red'">
+                  {{ p.estado === 1 ? 'Activo' : 'Inactivo' }}
+                </span>
               </span>
             </td>
             <td class="text-center">
@@ -132,11 +135,12 @@
                 <td>{{ det.codinv }}</td>
                 <td>{{ det.tituloEjemplar }}</td>
                 <td>
-                  @if (det.estado === 1) {
-                    <span class="badge bg-warning text-dark">Prestado</span>
-                  } @else {
-                    <span class="badge bg-success">Devuelto</span>
-                  }
+                  <span class="sf-indicator">
+                    <span class="status-dot" [ngClass]="det.estado === 1 ? 'status-green' : 'status-red'"></span>
+                    <span class="status-text" [ngClass]="det.estado === 1 ? 'text-green' : 'text-red'">
+                      {{ det.estado === 1 ? 'Prestado' : 'Devuelto' }}
+                    </span>
+                  </span>
                 </td>
               </tr>
             }

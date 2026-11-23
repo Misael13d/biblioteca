@@ -1,0 +1,193 @@
+<div class="asignacion-container">
+  <h2 class="h4 mb-4 text-center">Asignación Roles a Usuario</h2>
+
+  <div class="row">
+    <!-- panel izquierdo usuarios -->
+    <div class="col-md-6">
+      <h5 class="fw-bold text-center mb-3">Lista de Usuarios</h5>
+
+      <!-- filtro de usuarios -->
+      <div class="row g-2 align-items-end mb-2">
+        <div class="col-12">
+          <label class="form-label mb-1">Filtro:</label>
+          <input type="text"
+                 class="form-control form-control-sm"
+                 [ngModel]="filtroUsuario"
+                 (ngModelChange)="cambiarFiltroUsuario($event)"
+                 (keyup.enter)="aplicarFiltro()"
+                 placeholder="Nombre, apellido o login">
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+          <table class="table table-hover table-sm mb-0 align-middle text-center">
+            <thead class="table-light">
+              <tr>
+                <th style="width: 40px;">#</th>
+                <th class="text-start">LISTA DE USUARIOS</th>
+              </tr>
+            </thead>
+            <tbody>
+              @for (user of usuariosPagina; track user.login) {
+                <tr [class.table-active]="usuarioSeleccionado === user.login"
+                    (click)="seleccionarUsuario(user.login)"
+                    style="cursor: pointer;">
+                  <td>
+                    <input type="radio" name="userRadio" [checked]="usuarioSeleccionado === user.login">
+                  </td>
+                  <td class="text-start">{{ user.nombre }} {{ user.ap }} ({{ user.login }})</td>
+                </tr>
+              }
+              @if (usuariosFiltrados.length === 0) {
+                <tr><td colspan="2" class="text-muted py-3">No hay usuarios con acceso.</td></tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- paginacion de usuarios (independiente: pageUsuarios) -->
+      @if (usuariosFiltrados.length > 0) {
+        <div class="d-flex flex-column align-items-center mt-3">
+          <div class="d-flex gap-1">
+            <button class="pagination-btn"
+                    (click)="paginaAnteriorUsuarios()"
+                    [disabled]="pageUsuarios === 0">
+              &lt;&lt;
+            </button>
+            @for (p of paginasUsuarios; track p) {
+              <button class="pagination-btn"
+                      [class.active]="p === pageUsuarios"
+                      (click)="irAPaginaUsuarios(p)">
+                {{ p + 1 }}
+              </button>
+            }
+            <button class="pagination-btn"
+                    (click)="paginaSiguienteUsuarios()"
+                    [disabled]="pageUsuarios >= totalPaginasUsuarios - 1">
+              &gt;&gt;
+            </button>
+          </div>
+          <small class="text-muted mt-2">
+            Mostrando página {{ pageUsuarios + 1 }} de {{ totalPaginasUsuarios }}
+          </small>
+        </div>
+      }
+    </div>
+
+    <!-- panel derecho roles -->
+    <div class="col-md-6">
+      <h5 class="fw-bold text-center mb-3">Lista de Roles</h5>
+
+      <!-- filtro de roles + estado de asignacion -->
+      <div class="row g-2 align-items-end mb-2">
+        <div class="col-md-5">
+          <label class="form-label mb-1">Filtro:</label>
+          <input type="text"
+                 class="form-control form-control-sm"
+                 [ngModel]="filtroRol"
+                 (ngModelChange)="cambiarFiltroRol($event)"
+                 (keyup.enter)="aplicarFiltro()"
+                 placeholder="Nombre del rol">
+        </div>
+
+        <div class="col-md-7">
+          <div class="d-flex flex-wrap gap-3 justify-content-md-end mt-1">
+            <div class="form-check">
+              <input class="form-check-input" type="radio"
+                     [ngModel]="filtroAsignacion" [value]="'todos'"
+                     (ngModelChange)="cambiarFiltroAsignacion($event)" id="asigTodosRol">
+              <label class="form-check-label" for="asigTodosRol">Todos</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio"
+                     [ngModel]="filtroAsignacion" [value]="'si'"
+                     (ngModelChange)="cambiarFiltroAsignacion($event)" id="asigSiRol">
+              <label class="form-check-label" for="asigSiRol">SI asignados</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio"
+                     [ngModel]="filtroAsignacion" [value]="'no'"
+                     (ngModelChange)="cambiarFiltroAsignacion($event)" id="asigNoRol">
+              <label class="form-check-label" for="asigNoRol">NO Asignados</label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card shadow-sm border-0">
+        <div class="card-body p-0">
+          <table class="table table-hover table-sm mb-0 align-middle text-center">
+            <thead class="table-light">
+              <tr>
+                <th style="width: 40px;">#</th>
+                <th class="text-start">LISTA DE ROLES</th>
+              </tr>
+            </thead>
+            <tbody>
+              @if (loading) {
+                <tr><td colspan="2" class="text-center py-3"><i class="fas fa-spinner fa-spin"></i> Cargando...</td></tr>
+              }
+
+              @for (rol of rolesPagina; track rol.codr) {
+                <tr>
+                  <td>
+                    <!-- checkbox para marcar el rol -->
+                    <input type="checkbox" [checked]="rol.asignado" (change)="cambiarEstado(rol)">
+                  </td>
+                  <td class="text-start">{{ rol.nombre }}</td>
+                </tr>
+              }
+
+              @if (!loading && rolesFiltrados.length === 0) {
+                <tr>
+                  <td colspan="2" class="text-muted py-3">
+                    @if (filtroRol || filtroAsignacion !== 'todos') {
+                      No hay roles que coincidan con el filtro.
+                    } @else {
+                      No hay roles.
+                    }
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- paginacion de roles (independiente: pageRoles) -->
+      @if (!loading && rolesFiltrados.length > 0) {
+        <div class="d-flex flex-column align-items-center mt-3">
+          <div class="d-flex gap-1">
+            <button class="pagination-btn"
+                    (click)="paginaAnteriorRoles()"
+                    [disabled]="pageRoles === 0">
+              &lt;&lt;
+            </button>
+            @for (p of paginasRoles; track p) {
+              <button class="pagination-btn"
+                      [class.active]="p === pageRoles"
+                      (click)="irAPaginaRoles(p)">
+                {{ p + 1 }}
+              </button>
+            }
+            <button class="pagination-btn"
+                    (click)="paginaSiguienteRoles()"
+                    [disabled]="pageRoles >= totalPaginasRoles - 1">
+              &gt;&gt;
+            </button>
+          </div>
+          <small class="text-muted mt-2">
+            Mostrando página {{ pageRoles + 1 }} de {{ totalPaginasRoles }}
+          </small>
+        </div>
+      }
+
+      <!-- contador de referencia -->
+      <div class="text-end mt-2 small text-muted">
+        {{ totalAsignados }} de {{ listaRoles.length }} roles asignados
+      </div>
+    </div>
+  </div>
+</div>

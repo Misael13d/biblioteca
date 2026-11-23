@@ -250,3 +250,58 @@ export interface PrestamoCreateDTO {
   ci: number;
   listaCodinv: number[];
 }
+
+// ============== asignaciones ================
+export interface ProcesoAsignacionDTO {
+  codp: number;
+  nombre: string;
+  asignado: boolean;
+}
+
+export interface MenuAsignacionDTO {
+  codm: number;
+  nombre: string;
+  asignado: boolean;
+}
+
+export interface RolAsignacionDTO {
+  codr: number;
+  nombre: string;
+  asignado: boolean;
+}
+
+// ================== busqueda =================
+export interface BusquedaDTO {
+  codt: number;
+  titulo: string;
+  autores: string;
+  area: string;
+  editorial: string;
+  fecha: string;
+  tipo: string;
+  docum: string | null;
+}
+
+
+// ================ devoluciones ==============
+export interface DevolucionDetalleDTO {
+  codinv: number;
+  tituloEjemplar: string;
+}
+
+export interface DevolucionDTO {
+  codd: number;
+  fecha: string;
+  estado: number;
+  login: string;
+  codp: number;
+  estudianteNombre: string;
+  detalles: DevolucionDetalleDTO[];
+  totalRegistros?: number;
+}
+
+export interface DevolucionCreateDTO {
+  fecha: string;
+  codp: number;
+  listaCodinv: number[];
+}

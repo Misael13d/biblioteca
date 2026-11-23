@@ -1,0 +1,551 @@
+:host {
+  --fondo-pagina: #f7f8f9;
+  --superficie: #ffffff;
+  --borde: #e2e7e8;
+  --borde-suave: #edf1f2;
+  --borde-activo: rgba(6, 134, 147, 0.45);
+  --texto: #16262b;
+  --texto-suave: #55656a;
+  --chip-fondo: #eef2f3;
+  --fondo-sutil: #f3f6f6;
+
+  // Color de la aplicación (el mismo del login y del sistema web)
+  --color-app: #068693;
+  --color-app-fuerte: #06717c;
+  --color-app-hover: #055f69;
+  --color-app-suave: rgba(6, 134, 147, 0.1);
+
+  --error: #a01e17;
+  --fondo-error: #fdecea;
+  --borde-error: #c2655a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :host {
+    --fondo-pagina: #121212;
+    --superficie: #1c1f20;
+    --borde: #2f3638;
+    --borde-suave: #262c2e;
+    --borde-activo: rgba(95, 208, 224, 0.4);
+    --texto: #ffffff;
+    --texto-suave: #a8b8bd;
+    --chip-fondo: #262c2e;
+    --fondo-sutil: #222728;
+
+    --color-app: #5fd0e0;
+    --color-app-fuerte: #068693;
+    --color-app-hover: #0b96a4;
+    --color-app-suave: rgba(95, 208, 224, 0.14);
+
+    --error: #ff8a80;
+    --fondo-error: #3a1a17;
+    --borde-error: #b05246;
+  }
+}
+
+// ---------- cabecera ----------
+ion-header {
+  background: var(--fondo-pagina);
+}
+
+.barra {
+  --background: var(--fondo-pagina);
+  --border-width: 0;
+  --min-height: 0;
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+}
+
+.barra-contenido {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 16px 24px 14px;
+}
+
+.fila-titulo {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.titulo-bloque {
+  min-width: 0;
+
+  h1 {
+    margin: 0;
+    font-size: 1.375rem;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    color: var(--texto);
+  }
+
+  p {
+    margin: 4px 0 0;
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+  }
+}
+
+.boton-salir {
+  flex-shrink: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 88px;
+  min-height: 40px;
+  padding: 0 16px;
+  border: 1px solid var(--borde);
+  border-radius: 10px;
+  background: var(--superficie);
+  color: var(--texto-suave);
+  font-family: inherit;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  text-align: center;
+  cursor: pointer;
+  transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+
+  &:hover {
+    color: var(--color-app);
+    border-color: var(--color-app);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-app);
+    outline-offset: 2px;
+  }
+}
+
+// ---------- contenido ----------
+ion-content {
+  --background: var(--fondo-pagina);
+}
+
+.contenedor {
+  width: 100%;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 8px 24px calc(28px + var(--ion-safe-area-bottom, 0px));
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+// ---------- tarjeta del usuario ----------
+.tarjeta-usuario {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 16px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+}
+
+.avatar {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--color-app-suave);
+  color: var(--color-app);
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.datos-usuario {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  .nombre {
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--texto);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .cedula {
+    margin-top: 2px;
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+  }
+}
+
+.contador {
+  flex-shrink: 0;
+  margin-left: auto;
+  text-align: right;
+
+  strong {
+    display: block;
+    font-size: 1.25rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--color-app);
+  }
+
+  span {
+    display: block;
+    margin-top: 2px;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+  }
+}
+
+// ---------- título de la lista ----------
+.titulo-lista {
+  position: relative;
+  margin: 4px 0 0;
+  padding-bottom: 10px;
+  font-size: 1.0625rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  text-align: center;
+  color: var(--texto);
+
+  &::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: 36px;
+    height: 3px;
+    border-radius: 999px;
+    background: var(--color-app);
+    transform: translateX(-50%);
+  }
+}
+
+// ---------- estados (cargando / error / vacío) ----------
+.estado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 52px 24px;
+  text-align: center;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+
+  ion-icon {
+    margin-bottom: 2px;
+    font-size: 2rem;
+    color: var(--color-app);
+  }
+
+  ion-spinner {
+    width: 36px;
+    height: 36px;
+    margin-bottom: 4px;
+    --color: var(--color-app);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: 1rem;
+    font-weight: 700;
+    color: var(--texto);
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--texto-suave);
+  }
+}
+
+.estado-error {
+  ion-icon {
+    color: var(--error);
+  }
+}
+
+.boton-reintentar {
+  min-height: 44px;
+  margin-top: 10px;
+  padding: 0 22px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--color-app-fuerte);
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+
+  &:hover {
+    background: var(--color-app-hover);
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-app);
+    outline-offset: 2px;
+  }
+}
+
+// ---------- lista de préstamos ----------
+.lista {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.prestamo {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  overflow: hidden;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+
+  &[open] {
+    border-color: var(--borde-activo);
+    box-shadow: 0 6px 18px rgba(16, 42, 46, 0.07);
+  }
+
+  &.anulado .prestamo-titulo .codigo {
+    color: var(--texto-suave);
+  }
+}
+
+.prestamo-cabecera {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 15px 16px;
+  cursor: pointer;
+  list-style: none;
+  -webkit-tap-highlight-color: transparent;
+
+  &::-webkit-details-marker {
+    display: none;
+  }
+
+  &::marker {
+    content: '';
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--color-app);
+    outline-offset: -2px;
+    border-radius: 14px;
+  }
+}
+
+.prestamo-titulo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+
+  .codigo {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: var(--texto);
+  }
+
+  .fecha {
+    flex-shrink: 0;
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+  }
+}
+
+.prestamo-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 4px 9px;
+    border-radius: 999px;
+    background: var(--chip-fondo);
+    color: var(--texto-suave);
+    font-size: 0.6875rem;
+    font-weight: 600;
+    white-space: nowrap;
+
+    ion-icon {
+      font-size: 0.8125rem;
+    }
+  }
+
+  .pastilla {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--chip-fondo);
+    color: var(--texto-suave);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
+
+    &.activa {
+      background: var(--color-app-suave);
+      color: var(--color-app);
+    }
+  }
+
+  .chevron {
+    margin-left: auto;
+    font-size: 1rem;
+    color: var(--texto-suave);
+    transition: transform 0.2s ease;
+  }
+}
+
+.prestamo[open] .chevron {
+  transform: rotate(180deg);
+}
+
+// ---------- detalle del préstamo ----------
+.prestamo-cuerpo {
+  padding: 14px 16px 16px;
+  border-top: 1px solid var(--borde-suave);
+}
+
+.fechas {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.dato {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: var(--fondo-sutil);
+
+  .dato-etiqueta {
+    display: block;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+  }
+
+  .dato-valor {
+    display: block;
+    margin-top: 3px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--texto);
+  }
+}
+
+.registrado {
+  margin: 12px 0 0;
+  font-size: 0.75rem;
+  color: var(--texto-suave);
+
+  strong {
+    font-weight: 600;
+    color: var(--texto);
+  }
+}
+
+.libros {
+  margin-top: 16px;
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--texto-suave);
+  }
+}
+
+.libro {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 0;
+  border-top: 1px solid var(--borde-suave);
+
+  &:first-of-type {
+    border-top: 0;
+  }
+
+  > ion-icon {
+    flex-shrink: 0;
+    font-size: 1rem;
+    color: var(--color-app);
+  }
+}
+
+.libro-datos {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+
+  .libro-titulo {
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--texto);
+  }
+
+  .libro-codigo {
+    margin-top: 1px;
+    font-size: 0.75rem;
+    color: var(--texto-suave);
+  }
+}
+
+.libro-estado {
+  flex-shrink: 0;
+  margin-left: auto;
+  padding: 3px 8px;
+  border-radius: 999px;
+  background: var(--color-app-suave);
+  color: var(--color-app);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  white-space: nowrap;
+
+  &.devuelto {
+    background: var(--chip-fondo);
+    color: var(--texto-suave);
+  }
+}
+
+.libro-vacio {
+  margin: 4px 0 0;
+  font-size: 0.8125rem;
+  color: var(--texto-suave);
+}
+
+// ---------- pantallas angostas ----------
+@media (max-width: 360px) {
+  .barra-contenido,
+  .contenedor {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  .fechas {
+    grid-template-columns: 1fr;
+  }
+}
