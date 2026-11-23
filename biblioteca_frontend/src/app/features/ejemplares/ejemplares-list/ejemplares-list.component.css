@@ -1,3 +1,30 @@
+/* =========================================================
+   ESTILOS DE TABLA (Fondo unificado)
+   ========================================================= */
+
+.table td, .table th {
+  vertical-align: middle;
+  background-color: #cbd3dd !important; 
+}
+
+.table th {
+  background-color: #1e2a38e7 !important; 
+  color: white !important;
+}
+
+/* Efecto hover para que al pasar el mouse se aclare un poco */
+.table-hover tbody tr:hover td {
+  background-color: #b3c0d1 !important; 
+}
+
+/* Fila seleccionada (el texto que eliges con el radio button) */
+.table-active td {
+  background-color: #9aaec5 !important; 
+}
+
+
+
+
 .ejemplares-container {
   padding: 20px;
   background: #cbd3dd;
@@ -8,7 +35,7 @@
 
 .table td, .table th {
   vertical-align: middle;
-  background: #f5f6f7;
+  background: #cbd3dd;
 }
 
 .table th {
@@ -308,4 +335,62 @@ tr.resaltado td {
   background-color: #f8f9fae7;
   border-bottom: 2px solid #cbd3dd; 
   color: #1e2a38e7;
+}
+
+/* =========================================================
+   BOTÓN NUEVO (Mismo diseño que Personal)
+   ========================================================= */
+
+.new-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 40px; /* Lo ajusté un poquito más pequeño para que encaje bien en el header de la tarjeta */
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.15);
+  background-color: rgba(37, 211, 101, 0.76);  
+  color: black;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s;
+}
+
+.new-button .text {
+  line-height: 1;
+}
+
+.new-button:hover {
+  background-color: rgb(37, 211, 102);        
+  box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.3);
+}
+
+.new-button:active {
+  transform: scale(0.95);
+}
+
+.new-button .plus {
+  font-size: 1.2rem;
+  font-weight: bold;
+}
+
+
+/* =========================================================
+   FONDO DE LAS TARJETAS Y CONTENEDORES
+   ========================================================= */
+
+.card {
+  background-color: #cbd3dd !important;
+  border: none !important;
+}
+
+.card-body {
+  background-color: #cbd3dd !important;
+}
+
+.card-header {
+  background-color: #cbd3dd !important;
+  border-bottom: 1px solid #1e2a38e7 !important; /* una línea divisoria sutil */
 }

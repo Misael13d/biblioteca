@@ -1,13 +1,13 @@
 <div class="ejemplares-container">
-  <h2 class="h4 mb-3">Gestion Ejemplares :</h2>
+  <h2 class="h4 mb-3">Gestión Ejemplares :</h2>
 
   <!-- ========================================== -->
   <!-- PANEL SUPERIOR: TEXTOS                     -->
   <!-- ========================================== -->
-  <div class="card mb-3 shadow-sm">
+  <div class="card mb-4 shadow-sm border-0">
     <div class="card-body">
       
-      <!-- Filtros -->
+      <!-- Filtros Textos -->
       <div class="row mb-3 g-2 align-items-end">
         <div class="col-md-2">
           <label class="form-label">Filtro:</label>
@@ -40,42 +40,73 @@
             <label class="form-check-label" for="txt-activos">Activos</label>
           </div>
           <div class="form-check">
+            <input class="form-check-input" type="radio" name="estadoT" [value]="0" [(ngModel)]="estadoTexto" (change)="aplicarFiltrosTextos()" id="txt-bajas">
+            <label class="form-check-label" for="txt-bajas">Bajas</label>
+          </div>
+          <div class="form-check">
             <input class="form-check-input" type="radio" name="estadoT" [value]="null" [(ngModel)]="estadoTexto" (change)="aplicarFiltrosTextos()" id="txt-todos">
             <label class="form-check-label" for="txt-todos">Todos</label>
           </div>
         </div>
       </div>
 
-      <!-- Tabla Textos -->
-      <div class="table-responsive" style="max-height: 250px; overflow-y: auto;">
-        <table class="table table-hover table-sm align-middle">
-          <thead class="table-dark sticky-top">
+      <!-- Tabla Textos (Sin scroll interno) -->
+      <div class="table-responsive">
+        <table class="table table-hover table-sm align-middle text-center">
+          <thead class="table-dark">
             <tr>
-              <th class="text-center" style="width: 40px;"></th>
+              <th style="width: 40px;"></th>
               <th>Título</th>
               <th>Área</th>
               <th>Editorial</th>
               <th>Tipos</th>
+              <th>Estado</th>
             </tr>
           </thead>
           <tbody>
+            @if (loadingTextos) {
+              <tr><td colspan="6" class="text-center py-3"><i class="fas fa-spinner fa-spin"></i> Cargando...</td></tr>
+            }
             @for (t of listaTextos; track t.codt) {
               <tr [class.table-active]="textoSeleccionado?.codt === t.codt" (click)="seleccionarTexto(t)" style="cursor: pointer;">
                 <td class="text-center">
                   <input type="radio" name="textoRadio" [checked]="textoSeleccionado?.codt === t.codt">
                 </td>
-                <td>{{ t.titulo }}</td>
+                <td class="text-start">{{ t.titulo }}</td>
                 <td>{{ t.areaNombre }}</td>
                 <td>{{ t.editorialNombre }}</td>
                 <td>{{ t.tipos }}</td>
+                <td class="text-center">
+                  <span class="sf-indicator">
+                    <span class="status-dot" [ngClass]="t.estado === 1 ? 'status-green' : 'status-red'"></span>
+                    <span class="status-text" [ngClass]="t.estado === 1 ? 'text-green' : 'text-red'">
+                      {{ t.estado === 1 ? 'Activo' : 'Inactivo' }}
+                    </span>
+                  </span>
+                </td>
               </tr>
             }
-            @if (listaTextos.length === 0) {
-              <tr><td colspan="5" class="text-center py-3 text-muted">No hay textos.</td></tr>
+            @if (listaTextos.length === 0 && !loadingTextos) {
+              <tr><td colspan="6" class="text-center py-3 text-muted">No hay textos con estos filtros.</td></tr>
             }
           </tbody>
         </table>
       </div>
+
+      <!-- Paginación Textos -->
+      @if (totalPaginasTextos > 1) {
+        <div class="d-flex flex-column align-items-center mt-3">
+          <div class="d-flex gap-1">
+            <button class="pagination-btn" (click)="irAPaginaTextos(pageTextos - 1)" [disabled]="pageTextos === 0"><<</button>
+            @for (p of paginasTextos; track p) {
+              <button class="pagination-btn" [class.active]="p === pageTextos" (click)="irAPaginaTextos(p)">{{ p + 1 }}</button>
+            }
+            <button class="pagination-btn" (click)="irAPaginaTextos(pageTextos + 1)" [disabled]="pageTextos >= totalPaginasTextos - 1">>></button>
+          </div>
+          <small class="text-muted mt-2">Mostrando pagina {{ pageTextos + 1 }} de {{ totalPaginasTextos }}</small>
+        </div>
+      }
+
     </div>
   </div>
 
@@ -84,34 +115,41 @@
   <!-- ========================================== -->
   @if (textoSeleccionado) {
     <div class="card shadow-sm">
-      <div class="card-header custom-header d-flex justify-content-between align-items-center">
+      <div class="card-header d-flex justify-content-between align-items-center" style="background-color: #f8f9fa;">
         <h5 class="mb-0">DETALLE DE EJEMPLARES: {{ textoSeleccionado.titulo }}</h5>
-        <button class="btn btn-success btn-sm" (click)="abrirCrear()">
-          <i class="fas fa-plus"></i> Nuevo Ejemplar
+        
+        <!-- BOTÓN CON EL DISEÑO DE PERSONAL -->
+        <button class="new-button" (click)="abrirCrear()">
+          <span class="plus">+</span>
+          <span class="text">Nuevo Ejemplar</span>
         </button>
+        
       </div>
       
       <div class="card-body">
         <!-- Filtros Ejemplar -->
         <div class="row mb-3">
-          <div class="col-md-6">
-            <div class="d-flex gap-3">
-              <div class="form-check">
-                <input class="form-check-input" type="radio" name="estadoE" [value]="1" [(ngModel)]="estadoEjemplar" (change)="aplicarFiltrosEjemplares()" id="ej-activos">
-                <label class="form-check-label" for="ej-activos">Activos</label>
-              </div>
-              <div class="form-check">
-                <input class="form-check-input" type="radio" name="estadoE" [value]="0" [(ngModel)]="estadoEjemplar" (change)="aplicarFiltrosEjemplares()" id="ej-bajas">
-                <label class="form-check-label" for="ej-bajas">Bajas</label>
-              </div>
+          <div class="col-md-12 d-flex gap-3 align-items-center">
+            <label class="form-label mb-0 fw-bold">Filtro:</label>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="estadoEj" [value]="1" [(ngModel)]="estadoEjemplar" (change)="aplicarFiltrosEjemplares()" id="ej-activos">
+              <label class="form-check-label" for="ej-activos">Activos</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="estadoEj" [value]="0" [(ngModel)]="estadoEjemplar" (change)="aplicarFiltrosEjemplares()" id="ej-bajas">
+              <label class="form-check-label" for="ej-bajas">Bajas</label>
+            </div>
+            <div class="form-check">
+              <input class="form-check-input" type="radio" name="estadoEj" [value]="null" [(ngModel)]="estadoEjemplar" (change)="aplicarFiltrosEjemplares()" id="ej-todos">
+              <label class="form-check-label" for="ej-todos">Todos</label>
             </div>
           </div>
         </div>
 
-        <!-- Tabla Ejemplares -->
+        <!-- Tabla Ejemplares (Sin scroll interno) -->
         <div class="table-responsive">
-          <table class="table table-hover table-sm align-middle">
-            <thead class="table-light">
+          <table class="table table-hover table-sm align-middle text-center">
+            <thead class="table-dark">
               <tr>
                 <th>CodInv.</th>
                 <th>Disponible</th>
@@ -123,7 +161,7 @@
             </thead>
             <tbody>
               @if (loadingEjemplares) {
-                <tr><td colspan="6" class="text-center py-3"><i class="fas fa-spinner fa-spin"></i></td></tr>
+                <tr><td colspan="6" class="text-center py-3"><i class="fas fa-spinner fa-spin"></i> Cargando...</td></tr>
               }
               @for (ej of listaEjemplares; track ej.codinv) {
                 <tr>
@@ -133,7 +171,7 @@
                       {{ ej.disponible === 1 ? 'Libre' : 'Ocupado' }}
                     </span>
                   </td>
-                  <td>
+                  <td class="text-center">
                     <span class="sf-indicator">
                       <span class="status-dot" [ngClass]="ej.estado === 1 ? 'status-green' : 'status-red'"></span>
                       <span class="status-text" [ngClass]="ej.estado === 1 ? 'text-green' : 'text-red'">
@@ -153,7 +191,7 @@
                 </tr>
               }
               @if (listaEjemplares.length === 0 && !loadingEjemplares) {
-                <tr><td colspan="6" class="text-center py-3 text-muted">No hay ejemplares para este texto.</td></tr>
+                <tr><td colspan="6" class="text-center py-3 text-muted">No hay ejemplares para este filtro.</td></tr>
               }
             </tbody>
           </table>
@@ -161,7 +199,7 @@
         
         <!-- Paginación Ejemplares -->
         @if (totalPaginasEjemplares > 1) {
-          <div class="d-flex justify-content-center mt-2">
+          <div class="d-flex flex-column align-items-center mt-3">
             <div class="d-flex gap-1">
               <button class="pagination-btn" (click)="irAPaginaEjemplares(pageEjemplares - 1)" [disabled]="pageEjemplares === 0"><<</button>
               @for (p of paginasEjemplares; track p) {
@@ -169,12 +207,13 @@
               }
               <button class="pagination-btn" (click)="irAPaginaEjemplares(pageEjemplares + 1)" [disabled]="pageEjemplares >= totalPaginasEjemplares - 1">>></button>
             </div>
+            <small class="text-muted mt-2">Mostrando pagina {{ pageEjemplares + 1 }} de {{ totalPaginasEjemplares }}</small>
           </div>
         }
       </div>
     </div>
   } @else {
-    <div class="alert alert-info text-center mt-3">
+    <div class="alert alert-info text-center mt-3 border-0 shadow-sm">
       <i class="fas fa-info-circle"></i> Seleccione un texto de la lista superior para ver sus ejemplares.
     </div>
   }
