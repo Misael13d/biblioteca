@@ -1,33 +1,37 @@
 
 :host {
-  --fondo-acceso: #f7f8f9;
-  --subtitulo-acceso: #55656a;
-  --etiqueta-acceso: #2c3e43;
-  --texto-acceso: #16262b;
-  --placeholder-acceso: #56666b;
-  --linea-acceso: #808d93;
-  --error-acceso: #a01e17;
+  // Paleta del sistema web de la biblioteca
+  --fondo-acceso: #cbd3dd;        // fondo general de la web
+  --subtitulo-acceso: #475569;    // texto secundario de la web
+  --etiqueta-acceso: #1e2a38;     // azul oscuro de la web
+  --texto-acceso: #1e2a38;
+  --placeholder-acceso: #475569;
+  --linea-acceso: #9aaec5;        // líneas de los campos
+  --error-acceso: #c51b1b;        // rojo de la web
   --fondo-error-acceso: #fdecea;
-  --borde-error-acceso: #c2655a;
-  --icono-acceso: #5c6d72;
+  --borde-error-acceso: #e08585;
+  --icono-acceso: #475569;
 
-  // Color de la aplicación (el mismo del sistema web)
-  --color-app: #068693;
-  --color-app-fuerte: #06717c;
+  // Color de la aplicación (azul oscuro del sistema web)
+  --color-app: #1e2a38;
+  --color-app-fuerte: #16202b;
 }
 
 @media (prefers-color-scheme: dark) {
   :host {
-    --fondo-acceso: #121212;
-    --subtitulo-acceso: #a8b8bd;
-    --etiqueta-acceso: #cfd8dc;
+    --fondo-acceso: #12161c;
+    --subtitulo-acceso: #b3c0d1;
+    --etiqueta-acceso: #cbd3dd;
     --texto-acceso: #ffffff;
-    --placeholder-acceso: #8a9ba1;
-    --linea-acceso: #6b7c82;
+    --placeholder-acceso: #7e8fa3;
+    --linea-acceso: #3a4c60;
     --error-acceso: #ff8a80;
     --fondo-error-acceso: #3a1a17;
     --borde-error-acceso: #b05246;
-    --icono-acceso: #90a4ae;
+    --icono-acceso: #9aaec5;
+
+    --color-app: #9aaec5;
+    --color-app-fuerte: #2c3b4c;
   }
 }
 
@@ -114,11 +118,11 @@ ion-content {
   font-size: 1rem;
   min-height: 52px;
   padding: 12px 2px;
-  border-bottom: 2px solid var(--linea-acceso);
+  border-bottom: 2px solid var(--linea-acceso);               
   transition: border-color 0.2s ease, color 0.2s ease;
 
   &:focus-within {
-    border-bottom-color: var(--color-app, #068693);
+    border-bottom-color: var(--color-app, #1e2a38);
   }
 
   ion-icon {
@@ -163,7 +167,7 @@ ion-content {
   }
 
   &:focus-visible {
-    outline: 2px solid var(--color-app, #068693);
+    outline: 2px solid var(--color-app, #1e2a38);
     outline-offset: -4px;
     border-radius: 6px;
   }
@@ -210,8 +214,8 @@ ion-content {
 }
 
 .boton {
-  --background: var(--color-app-fuerte, #06717c);
-  --background-hover: #055f69;
+  --background: var(--color-app-fuerte, #16202b);
+  --background-hover: #2c3b4c;
   --color: #ffffff;
   min-height: 52px;
   margin-top: 6px;

@@ -15,6 +15,10 @@ export class Conexion {
             login: xlogin,
             password: xpass
         };
-        return this.http.post(this.baseurl + '/auth/login', body);
+        return this.http.post(this.baseurl + '/auth/login', body, {
+            headers: {
+                'ngrok-skip-browser-warning': 'true'
+            }
+        });
     }
 }

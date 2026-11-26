@@ -1,4 +1,4 @@
 export const environment = {
   production: false,
-  apiUrl: 'http://172.17.64.41:8080'
+  apiUrl: 'https://phoniness-upstream-aorta.ngrok-free.dev'
 };

@@ -1,41 +1,42 @@
 :host {
-  --fondo-pagina: #f7f8f9;
+  // Paleta del sistema web de la biblioteca
+  --fondo-pagina: #cbd3dd;        // fondo general de la web
   --superficie: #ffffff;
-  --borde: #e2e7e8;
-  --borde-suave: #edf1f2;
-  --borde-activo: rgba(6, 134, 147, 0.45);
-  --texto: #16262b;
-  --texto-suave: #55656a;
-  --chip-fondo: #eef2f3;
-  --fondo-sutil: #f3f6f6;
+  --borde: #b3c0d1;               // bordes suaves (hover de la web)
+  --borde-suave: #cbd3dd;         // divisores internos
+  --borde-activo: rgba(30, 42, 56, 0.55);
+  --texto: #1e2a38;               // azul oscuro de la web
+  --texto-suave: #475569;         // texto secundario de la web
+  --chip-fondo: #cbd3dd;
+  --fondo-sutil: #f8f9fa;         // cabecera clara de la web
 
-  // Color de la aplicación (el mismo del login y del sistema web)
-  --color-app: #068693;
-  --color-app-fuerte: #06717c;
-  --color-app-hover: #055f69;
-  --color-app-suave: rgba(6, 134, 147, 0.1);
+  // Color de la aplicación (azul oscuro del sistema web)
+  --color-app: #1e2a38;
+  --color-app-fuerte: #16202b;
+  --color-app-hover: #2c3b4c;
+  --color-app-suave: rgba(30, 42, 56, 0.1);
 
-  --error: #a01e17;
+  --error: #c51b1b;               // rojo de la web
   --fondo-error: #fdecea;
-  --borde-error: #c2655a;
+  --borde-error: #e08585;
 }
 
 @media (prefers-color-scheme: dark) {
   :host {
-    --fondo-pagina: #121212;
-    --superficie: #1c1f20;
-    --borde: #2f3638;
-    --borde-suave: #262c2e;
-    --borde-activo: rgba(95, 208, 224, 0.4);
-    --texto: #ffffff;
-    --texto-suave: #a8b8bd;
-    --chip-fondo: #262c2e;
-    --fondo-sutil: #222728;
+    --fondo-pagina: #12161c;
+    --superficie: #1e2a38;        // el azul oscuro de la web como tarjeta
+    --borde: #2c3b4c;
+    --borde-suave: #263341;
+    --borde-activo: rgba(154, 174, 197, 0.5);
+    --texto: #f4f6f8;
+    --texto-suave: #b3c0d1;
+    --chip-fondo: #263341;
+    --fondo-sutil: #16202b;
 
-    --color-app: #5fd0e0;
-    --color-app-fuerte: #068693;
-    --color-app-hover: #0b96a4;
-    --color-app-suave: rgba(95, 208, 224, 0.14);
+    --color-app: #9aaec5;
+    --color-app-fuerte: #2c3b4c;
+    --color-app-hover: #3a4c60;
+    --color-app-suave: rgba(154, 174, 197, 0.14);
 
     --error: #ff8a80;
     --fondo-error: #3a1a17;
@@ -315,7 +316,7 @@ ion-content {
 
   &[open] {
     border-color: var(--borde-activo);
-    box-shadow: 0 6px 18px rgba(16, 42, 46, 0.07);
+    box-shadow: 0 6px 18px rgba(30, 42, 56, 0.12);
   }
 
   &.anulado .prestamo-titulo .codigo {

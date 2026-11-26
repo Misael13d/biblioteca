@@ -21,7 +21,8 @@ export class PrestamosService {
 
         const headers = new HttpHeaders({
             'Content-type': 'application/json',
-            'Authorization': 'Bearer ' + token
+            'Authorization': 'Bearer ' + token,
+            'ngrok-skip-browser-warning': 'true'
         });
 
         return this.http.get(

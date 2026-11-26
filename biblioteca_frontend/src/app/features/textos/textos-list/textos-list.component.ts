@@ -267,6 +267,73 @@ mostrarVerModal = false;
   }
 
   onImprimir() {
-    window.print();
-  }
+  const texto = this.textoVer;
+  if (!texto) return;
+
+  const fecha = new Date().toLocaleDateString('es');
+
+  // Si quedó un iframe de una impresión anterior, se elimina
+  const previo = document.getElementById('iframeImpresion');
+  if (previo) previo.remove();
+
+  // iframe OCULTO en la misma pestaña (no abre ventana ni pestaña nueva)
+  const iframe = document.createElement('iframe');
+  iframe.id = 'iframeImpresion';
+  iframe.style.position = 'fixed';
+  iframe.style.right = '0';
+  iframe.style.bottom = '0';
+  iframe.style.width = '0';
+  iframe.style.height = '0';
+  iframe.style.border = '0';
+  document.body.appendChild(iframe);
+
+  const doc = iframe.contentWindow?.document;
+  if (!doc) return;
+
+  doc.open();
+  doc.write(`
+    <html>
+      <head>
+        <title>Detalle del Texto</title>
+        <style>
+          body { font-family: Arial, Helvetica, sans-serif; margin: 30px 40px; color: #1e2a38; }
+          .encabezado { text-align: center; border-bottom: 2px solid #1e2a38; padding-bottom: 8px; margin-bottom: 20px; }
+          .encabezado h1 { font-size: 20px; margin: 0; letter-spacing: 2px; }
+          .encabezado p { margin: 4px 0 0; font-size: 12px; color: #555555; }
+          h2 { font-size: 15px; background: #1e2a38; color: #ffffff; padding: 6px 10px; margin: 18px 0 10px; }
+          .info { border-collapse: collapse; width: 100%; }
+          .info td { padding: 6px 10px; font-size: 13px; border-bottom: 1px solid #9aaec5; }
+          .info .etiqueta { font-weight: bold; width: 140px; color: #1e2a38; }
+          .pie { margin-top: 30px; font-size: 11px; color: #777777; text-align: center; }
+        </style>
+      </head>
+      <body>
+        <div class="encabezado">
+          <h1>BIBLIOTECA</h1>
+          <p>Detalle del Texto</p>
+        </div>
+
+        <h2>DATOS DEL TEXTO</h2>
+        <table class="info">
+          <tr><td class="etiqueta">Título:</td><td>${texto.titulo}</td></tr>
+          <tr><td class="etiqueta">Área:</td><td>${texto.areaNombre}</td></tr>
+          <tr><td class="etiqueta">Editorial:</td><td>${texto.editorialNombre}</td></tr>
+          <tr><td class="etiqueta">Tipos:</td><td>${texto.tipos}</td></tr>
+          <tr><td class="etiqueta">ISBN:</td><td>${texto.isbn || 'N/A'}</td></tr>
+          <tr><td class="etiqueta">Fecha Pub:</td><td>${texto.fechapub || 'N/A'}</td></tr>
+          <tr><td class="etiqueta">Estado:</td><td>${texto.estado === 1 ? 'Activo' : 'Inactivo'}</td></tr>
+        </table>
+
+        <div class="pie">Fecha de impresión: ${fecha}</div>
+      </body>
+    </html>
+  `);
+  doc.close();
+
+  // Pequeña espera para que el contenido del iframe esté listo antes de imprimir
+  setTimeout(() => {
+    iframe.contentWindow?.focus();
+    iframe.contentWindow?.print();
+  }, 100);
+}
 }

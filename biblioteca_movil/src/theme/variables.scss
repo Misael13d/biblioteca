@@ -1,2 +1,66 @@
-// For information on how to create your own theme, please refer to:
-// https://ionicframework.com/docs/theming/
+// ============================================================
+// PALETA DE LA APP (la misma del sistema web de la biblioteca)
+// ============================================================
+:root {
+  // --- Colores base de la web ---
+  --bib-azul-oscuro: #1e2a38;      // cabeceras de tabla, bordes, botones
+  --bib-fondo: #cbd3dd;            // fondo general de la web
+  --bib-hover: #b3c0d1;            // hover de filas
+  --bib-seleccion: #9aaec5;        // filas seleccionadas / acentos
+  --bib-verde: #0bbf0b;            // estado "Activo"
+  --bib-verde-boton: #25d365;      // botón nuevo
+  --bib-rojo: #c51b1b;             // estado "Inactivo" / errores
+  --bib-rojo-claro: #ff5f5f;       // botón dar de baja
+  --bib-azul-accion: #069ff7;      // botón modificar
+  --bib-azul-paginador: #1e293b;   // paginación
+  --bib-header-claro: #f8f9fa;     // cabecera clara de tarjetas
+  --bib-texto-suave: #475569;      // texto secundario
+
+  // --- Color primario de Ionic = azul oscuro de la web ---
+  --ion-color-primary: #1e2a38;
+  --ion-color-primary-rgb: 30, 42, 56;
+  --ion-color-primary-contrast: #ffffff;
+  --ion-color-primary-contrast-rgb: 255, 255, 255;
+  --ion-color-primary-shade: #1b2632;
+  --ion-color-primary-tint: #343f4c;
+
+  // --- Estados (los mismos colores que usa la web) ---
+  --ion-color-success: #0bbf0b;
+  --ion-color-success-rgb: 11, 191, 11;
+  --ion-color-success-contrast: #ffffff;
+  --ion-color-success-contrast-rgb: 255, 255, 255;
+  --ion-color-success-shade: #0aac0a;
+  --ion-color-success-tint: #23c523;
+
+  --ion-color-danger: #c51b1b;
+  --ion-color-danger-rgb: 197, 27, 27;
+  --ion-color-danger-contrast: #ffffff;
+  --ion-color-danger-contrast-rgb: 255, 255, 255;
+  --ion-color-danger-shade: #b11818;
+  --ion-color-danger-tint: #cb3232;
+
+  // --- Fondo y texto general ---
+  --ion-background-color: #cbd3dd;
+  --ion-background-color-rgb: 203, 211, 221;
+  --ion-text-color: #1e2a38;
+  --ion-text-color-rgb: 30, 42, 56;
+}
+
+// ============================================================
+// MODO OSCURO (tonos azul marino de la misma paleta)
+// ============================================================
+@media (prefers-color-scheme: dark) {
+  :root {
+    --ion-background-color: #12161c;
+    --ion-background-color-rgb: 18, 22, 28;
+    --ion-text-color: #f4f6f8;
+    --ion-text-color-rgb: 244, 246, 248;
+
+    --ion-color-primary: #9aaec5;
+    --ion-color-primary-rgb: 154, 174, 197;
+    --ion-color-primary-contrast: #16202b;
+    --ion-color-primary-contrast-rgb: 22, 32, 43;
+    --ion-color-primary-shade: #8a9db1;
+    --ion-color-primary-tint: #a4b6cb;
+  }
+}

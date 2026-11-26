@@ -48,6 +48,7 @@ export class EjemplaresListComponent implements OnInit {
 
   // Modales
   mostrarConfirmModal: boolean = false;
+  mostrarVerModal: boolean = false;
   tituloModal: string = '';
   mensajeModal: string = '';
   textoConfirmarModal: string = '';
@@ -173,6 +174,15 @@ export class EjemplaresListComponent implements OnInit {
     this.modoForm = 'crear';
     this.ejemplarSeleccionado = null;
     this.mostrarFormModal = true;
+  }
+
+  abrirVer(texto: TextosDTO) {
+  this.textoSeleccionado = texto;
+  this.mostrarVerModal = true;
+}
+
+  onCancelarVer() {
+    this.mostrarVerModal = false;
   }
 
   abrirModificar(ejemplar: EjemplaresDTO) {
