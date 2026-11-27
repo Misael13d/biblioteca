@@ -1,209 +1,155 @@
-/* =========================================================
-   CONTENEDOR PRINCIPAL
-   ========================================================= */
+:host{display:block;height:100%}
 
-.welcome-container {
-  padding: 40px 50px;
-  min-height: calc(100vh - 100px);
-  width: 100%;
-  display: flex;
-  flex-direction: column;
-  box-sizing: border-box;
+.welcome-page{
+  height:100%;
+  display:flex;
+  flex-direction:column;
+  box-sizing:border-box;
+  color:#2d3748;
+  overflow:hidden;                     /* ← sin scroll */
 }
 
-/* =========================================================
-   ENCABEZADO
-   ========================================================= */
+/* ---------- HERO ---------- */
+.hero{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:2vw;
+  padding:2vh 2.4vw;                   /* alinea con secciones (2vw margin + 2.4vw) */
+  border-radius:14px;
+  margin:1.6vh 2vw 0;
+  background:linear-gradient(120deg,#1e2a38 0%,#2c4257 60%,#36536e 100%);
+  color:#fff;
+  position:relative;
+  overflow:hidden;
+}
+.hero-copy{flex:1 1 620px;min-width:0;position:relative;z-index:1}
+.hero h1{font-size:clamp(1.2rem,3.4vh,2.8rem);font-weight:700;margin:0 0 1vh;line-height:1.1}
+.hero-lead{max-width:640px;font-size:clamp(.8rem,1.8vh,.98rem);line-height:1.45;color:#dce5ee;margin:0 0 1.2vh}
+.hero-actions{display:flex;flex-wrap:wrap;gap:1vw}
+.hero-actions .btn{padding:.6vh 1.2vw;font-size:clamp(.78rem,1.7vh,.92rem)}
+.hero-actions .btn-primary{background:#d9b779;border-color:#d9b779;color:#1e2a38;font-weight:600}
+.hero-actions .btn-primary:hover{background:#c9a464;border-color:#c9a464;color:#1e2a38}
 
-.welcome-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 40px;
-  margin-bottom: 30px;
+.quote-content{flex:0 1 380px;max-width:380px;min-width:0;position:relative;z-index:1}
+.quote-icon{display:block;font-size:clamp(.9rem,2.2vh,1.3rem);color:#d9b779;margin-bottom:.6vh}
+.quote-content p{font-size:clamp(.85rem,2vh,1.15rem);font-style:italic;line-height:1.4;margin:0}
+
+/* ---------- HEADINGS ---------- */
+.welcome-section{padding:1.6vh 4.4vw}
+.section-heading{margin-bottom:.8vh}
+.section-kicker{display:inline-block;font-size:clamp(.6rem,1.4vh,.7rem);font-weight:700;letter-spacing:2px;text-transform:uppercase;color:#b08538;margin-bottom:.4vh}
+.section-heading h2{font-size:clamp(1rem,2.6vh,1.45rem);font-weight:700;color:#1e2a38;margin:0;line-height:1.2}
+
+/* ---------- INFO GRID ---------- */
+.info-grid{
+  flex:1 1 auto;
+  min-height:0;                        /* ← deja que grid se contraiga */
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+  gap:0 4vw;
+  padding:1.6vh 4.4vw;
+  overflow:hidden;
 }
 
-.header-left {
-  flex-shrink: 0;
+.info-column{
+  min-width:0;
+  min-height:0;
+  overflow:hidden;
+  display:flex;
+  flex-direction:column;
 }
 
-.welcome-title {
-  font-size: 5.5rem;
-  font-weight: 700;
-  color: #1e2a38;
-  margin: 0;
-  line-height: 1;
-  letter-spacing: 2px;
+/* ---------- QUIÉNES SOMOS (lista compacta) ---------- */
+.about-cards{
+  flex:1 1 auto;
+  min-height:0;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-evenly;        /* reparte sin desbordar */
+  gap:0;
+  overflow:hidden;
+}
+.about-cards .service-item{
+  display:block;                       /* h3 y p apilados */
+  flex:0 1 auto;
+  min-height:0;
+  padding:.6vh 0 .6vh 1vw;
+  background:none;
+  border:none;
+  border-left:3px solid #d9b779;
+  border-radius:0;
+  box-shadow:none;
+}
+.about-cards .service-item h3{font-size:clamp(.85rem,2vh,.98rem);font-weight:700;color:#1e2a38;margin:0 0 .3vh}
+.about-cards .service-item p{font-size:clamp(.75rem,1.7vh,.88rem);line-height:1.4;color:#5b6775;margin:0}
+
+/* ---------- SERVICIOS (LISTA VERTICAL, no tarjetas) ---------- */
+.service-items{
+  flex:1 1 auto;
+  min-height:0;
+  display:flex;
+  flex-direction:column;               /* ← lista vertical */
+  justify-content:space-evenly;        /* reparte sin desbordar */
+  gap:0;
+  overflow:hidden;
+}
+.service-items .service-item{
+  display:flex;
+  gap:.9vw;
+  align-items:center;
+  flex:0 1 auto;
+  min-height:0;
+  padding:.6vh 0;
+  background:none;
+  border:none;
+  border-bottom:1px solid #edf2f7;     /* separador de lista */
+  border-radius:0;
+  box-shadow:none;
+  overflow:hidden;
+}
+.service-items .service-item:last-child{border-bottom:none}
+
+.service-icon{
+  flex:0 0 auto;
+  width:clamp(24px,4.4vh,40px);
+  height:clamp(24px,4.4vh,40px);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  background:#edf2f7;
+  color:#1e2a38;
+  font-size:clamp(.72rem,1.7vh,1rem);
+}
+.service-items .service-item h3{font-size:clamp(.85rem,2vh,.98rem);font-weight:700;color:#1e2a38;margin:0 0 .2vh}
+.service-items .service-item p{font-size:clamp(.75rem,1.7vh,.88rem);line-height:1.4;color:#5b6775;margin:0}
+
+/* ---------- CONTACTO ---------- */
+#contacto{flex:0 0 auto;padding:1.4vh 4.4vw}
+.contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:1.4vw}
+.contact-item h3{font-size:clamp(.85rem,2vh,1rem);font-weight:700;color:#1e2a38;margin:0 0 .4vh}
+.contact-item p{font-size:clamp(.75rem,1.7vh,.9rem);line-height:1.4;color:#5b6775;margin:0}
+
+/* ---------- FOOTER ---------- */
+.welcome-footer{
+  flex:0 0 auto;
+  padding:1vh 4.4vw;
+  border-top:1px solid #e2e8f0;
+  font-size:clamp(.68rem,1.4vh,.78rem);
+  color:#8492a2;
+  text-align:center;
 }
 
-.welcome-subtitle {
-  font-size: 1.25rem;
-  font-weight: 400;
-  color: #4a5568;
-  margin: 8px 0 0 0;
-  letter-spacing: 4px;
-  width: 100%;
+/* ---------- RESPONSIVE ---------- */
+@media(max-width:992px){
+  .hero{flex-direction:column;align-items:flex-start}
+  .quote-content{flex:0 0 auto;max-width:640px;width:100%}
 }
-
-
-
-/* =========================================================
-   CONTENIDO: IMAGEN Y FRASE EN HORIZONTAL
-   ========================================================= */
-
-.welcome-content {
-  flex: 1;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;   /* ← separa imagen a la izquierda y frase a la derecha */
-  gap: 60px;
-  width: 100%;
-}
-/* =========================================================
-   IMAGEN Y NOMBRE
-   ========================================================= */
-
-.welcome-image-wrapper {
-  flex: 1;                          /* ← ocupa el espacio disponible */
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 20px 0;
-}
-
-.welcome-image-wrapper img {
-  display: block;
-  max-width: 100%;
-  max-height: 500px;                /* ← aumentado para que crezca más */
-  width: auto;
-  height: auto;
-  object-fit: contain;
-}
-
-.autor-nombre {
-  font-size: 1.4rem;
-  font-weight: 700;
-  color: #1e2a38;
-  margin: 15px 0 0 0;
-  letter-spacing: 1px;
-  text-align: center;
-}
-
-/* =========================================================
-   FRASE AL LADO DERECHO DE LA IMAGEN
-   ========================================================= */
-
-.welcome-footer {
-  flex: 1;                          /* ← ocupa el espacio restante */
-  min-width: 0;
-  display: flex;
-  align-items: center;
-  justify-content: flex-end;        /* ← pegado a la derecha */
-}
-
-.frase {      
-  text-align: center;                /* ← alineada a la derecha */
-}
-
-.frase p {
-  font-size: 2.5rem;                /* ← texto más grande */
-  font-style: italic;
-  color: #4a5568;
-  margin: 0;
-  line-height: 1.6;
-}
-
-/* =========================================================
-   RESPONSIVE
-   ========================================================= */
-@media (max-width: 1230px) {
-  .welcome-container {
-    padding: 25px 20px;
-  }
-
-  .welcome-header {
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  .welcome-title {
-    font-size: 4.2rem;
-    letter-spacing: 1px;
-  }
-
-  .welcome-subtitle {
-    font-size: 1.10rem;
-    letter-spacing: 2px;
-  }
-  
-.frase p {
-    font-size: 1.3rem;
-  }
-
-}
-
-
-@media (max-width: 768px) {
-
-  .welcome-container {
-    padding: 25px 20px;
-  }
-
-  .welcome-header {
-    flex-direction: column;
-    gap: 15px;
-  }
-
-  .welcome-title {
-    font-size: 2.2rem;
-    letter-spacing: 1px;
-  }
-
-  .welcome-subtitle {
-    font-size: 0.85rem;
-    letter-spacing: 2px;
-  }
-
-  /* REGLA frase */
-  .welcome-content {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 20px;
-  }
-
-  .welcome-image-wrapper {
-    order: 2;
-    width: 100%;
-    padding: 10px 0;
-  }
-  .welcome-image-wrapper {
-  padding: 0;                   /* ← sin padding */
-}
-
-  .welcome-image-wrapper img {
-    max-width: 100%;
-    max-height: 300px;
-  }
-
-  .autor-nombre {
-    font-size: 1.1rem;
-  }
-
-  .welcome-footer {
-    order: 1;
-    flex: none;
-    width: 100%;
-    justify-content: flex-start;
-  }
-
-  .frase {
-    max-width: 100%;
-    text-align: left;
-  }
-
-  .frase p {
-    font-size: 1.1rem;
-  }
+@media(max-width:720px){
+  .info-grid{grid-template-columns:1fr;gap:1.2vh 0}
+  .about-cards{flex:0 0 auto;justify-content:flex-start}
+  .service-items{flex:0 0 auto;justify-content:flex-start}
+  .about-cards .service-item,
+  .service-items .service-item{padding:.4vh 0 .4vh 1vw}
 }

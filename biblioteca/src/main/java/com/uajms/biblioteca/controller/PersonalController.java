@@ -77,4 +77,9 @@ public class PersonalController {
     public ResponseEntity<List<PersonalResponseDTO>> listarEstudiantes() {
         return ResponseEntity.ok(personalService.listarEstudiantes());
     }
+
+    @GetMapping("/prestatarios")
+    public ResponseEntity<List<PersonalResponseDTO>> listarPrestatarios() {
+        return ResponseEntity.ok(personalService.listarPrestatarios());
+    }
 }

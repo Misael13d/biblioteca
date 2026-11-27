@@ -6,12 +6,27 @@
   border: 2px solid #1e2a38e7;
 }
 
-/* B-20: tarjeta de filtros mas angosta y centrada */
+/* B-20: filtros a la izquierda, resultados a la derecha */
+.busqueda-layout {
+  display: grid;
+  grid-template-columns: minmax(260px, 340px) minmax(0, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
 .card-filtros {
-  max-width: 620px;
   width: 100%;
-  margin-left: auto;
-  margin-right: auto;
+  margin: 0;
+}
+
+.resultados-column {
+  min-width: 0;
+}
+
+@media (max-width: 900px) {
+  .busqueda-layout {
+    grid-template-columns: 1fr;
+  }
 }
 
 .table td, .table th {

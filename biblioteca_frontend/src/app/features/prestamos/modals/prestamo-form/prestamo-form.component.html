@@ -48,16 +48,15 @@
           </div>
         </div>
 
-        <!-- Estudiante -->
+        <!-- Prestatario: público o administrativo -->
         <div class="row mb-4">
-          <label class="col-sm-4 col-form-label">Estudiante:</label>
+          <label class="col-sm-4 col-form-label">Prestatario:</label>
           <div class="col-sm-8">
             <select class="form-select form-select-sm" [(ngModel)]="ciSeleccionada">
-            <option [ngValue]="null" disabled>Seleccionar Estudiante</option>
-            @for (est of listaEstudiantes; track est.codper) {
-                <!-- Si no tiene cedula, la opción se deshabilita y se avisa -->
-                <option [ngValue]="est.cedula" [disabled]="!est.cedula">
-                {{ est.nombre }} {{ est.ap }} {{ !est.cedula ? '(Sin cédula)' : '' }}
+            <option [ngValue]="null" disabled>Seleccionar Prestatario</option>
+            @for (prest of listaPrestatarios; track prest.codper) {
+                <option [ngValue]="prest.cedula" [disabled]="!prest.cedula">
+                {{ prest.nombre }} {{ prest.ap }} ({{ prest.tipoper === 'A' ? 'Administrativo' : 'Público' }})
                 </option>
             }
             </select>

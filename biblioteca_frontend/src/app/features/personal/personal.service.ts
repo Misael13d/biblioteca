@@ -21,6 +21,13 @@ export class PersonalService {
     });
   }
 
+  // Público y administrativo con cédula (para préstamos)
+  listarPrestatarios(): Observable<PersonalDTO[]> {
+    return this.http.get<PersonalDTO[]>(`${this.apiUrl}/prestatarios`, {
+      headers: this.getAuthHeaders()
+    });
+  }
+
   //listar con filtros
   listar(
     filtro?: string,

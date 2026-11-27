@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { AsignacionesService } from '../asignaciones.service';
 import { RolesService } from '../../roles/roles.service';
 import { MenuAsignacionDTO } from '../../../core/models/api-response.model';
+import { PermisosService } from '../../../core/services/permisos.service';
+import { ORDEN_MENUS, ORDEN_ROLES, ordenarPor } from '../../../core/constants/orden-menu';
 
 type FiltroAsignacion = 'todos' | 'si' | 'no';
 
@@ -37,12 +39,13 @@ export class AsignarMenusComponent implements OnInit {
 
   constructor(
     private asignacionesService: AsignacionesService,
-    private rolesService: RolesService
+    private rolesService: RolesService,
+    private permisosService: PermisosService
   ) {}
 
   ngOnInit(): void {
     this.rolesService.listar(undefined, 1, 0, 100).subscribe(data => {
-      this.listaRoles = data;
+      this.listaRoles = ordenarPor(data, r => r.codr, ORDEN_ROLES);
       this.pageRoles = 0;
       if (this.listaRoles.length > 0) {
         this.seleccionarRol(this.listaRoles[0].codr);
@@ -62,7 +65,7 @@ export class AsignarMenusComponent implements OnInit {
     this.loading = true;
     this.asignacionesService.listarMenusDeRol(this.rolSeleccionado).subscribe({
       next: (data) => {
-        this.listaMenus = data;
+        this.listaMenus = ordenarPor(data, m => m.codm, ORDEN_MENUS);
         this.pageMenus = 0;
         this.loading = false;
       },
@@ -82,6 +85,7 @@ export class AsignarMenusComponent implements OnInit {
 
     this.asignacionesService.toggleMenuRol(this.rolSeleccionado, menu.codm, menu.asignado).subscribe({
       next: () => {
+        this.permisosService.notificarCambio();
         this.ajustarPaginaMenus();
       },
       error: () => {

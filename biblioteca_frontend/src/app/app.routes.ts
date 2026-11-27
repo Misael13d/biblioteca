@@ -19,6 +19,7 @@ import { AsignarMenusComponent } from './features/asignaciones/asignar-menus/asi
 import { AsignarRolesComponent } from './features/asignaciones/asignar-roles/asignar-roles.component';
 import { BusquedaComponent } from './features/busqueda/busqueda.component';
 import { DevolucionListComponent } from './features/devoluciones/devolucion-list/devolucion-list.component';
+import { WelcomeComponent } from './features/welcome/welcome.component';
 import { AnulacionDevolucionComponent } from './features/devoluciones/anulacion-devolucion/anulacion-devolucion.component';
 
 export const routes: Routes = [
@@ -26,7 +27,8 @@ export const routes: Routes = [
     path: '',
     component: MainLayoutComponent,
     children: [
-      { path: '', component: BusquedaComponent },
+      { path: '', component: WelcomeComponent },
+      // La búsqueda queda disponible en /busqueda hasta definir su ubicación definitiva
       { path: 'busqueda', component: BusquedaComponent },
       { path: 'personal', component: PersonalListComponent, canActivate: [authGuard] },
       { path: 'areas', component: AreasListComponent, canActivate: [authGuard] },

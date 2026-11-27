@@ -26,7 +26,7 @@ export class PrestamoFormComponent implements OnInit {
   tipopres: number = 1; // 1 = Sala, 2 = Domicilio
   ciSeleccionada: any = null;
 
-  listaEstudiantes: any[] = [];
+  listaPrestatarios: any[] = [];
   listaEjemplaresDisponibles: any[] = [];
   detalles: any[] = []; // Arreglo dinámico para los ejemplares seleccionados
 
@@ -39,8 +39,8 @@ export class PrestamoFormComponent implements OnInit {
 
   ngOnInit(): void {
     this.detalles = [{ codinv: null }]; 
-    // Listamos a TODOS, sin filtros
-    this.personalService.listarEstudiantes().subscribe(data => this.listaEstudiantes = data);
+    // Público y administrativo con cédula
+    this.personalService.listarPrestatarios().subscribe(data => this.listaPrestatarios = data);
     this.cargarEjemplaresDisponibles();
   }
 
@@ -59,7 +59,7 @@ export class PrestamoFormComponent implements OnInit {
   onGuardar() {
     // Validación robusta (revisa si es nulo o si es texto vacío)
     if (!this.ciSeleccionada || this.ciSeleccionada.toString().trim() === '') { 
-      this.errorMessage = 'Seleccione un estudiante.'; 
+      this.errorMessage = 'Seleccione un prestatario.'; 
       return; 
     }
     

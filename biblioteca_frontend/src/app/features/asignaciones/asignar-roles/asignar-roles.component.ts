@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { AsignacionesService } from '../asignaciones.service';
 import { PersonalService } from '../../personal/personal.service';
 import { RolAsignacionDTO } from '../../../core/models/api-response.model';
+import { PermisosService } from '../../../core/services/permisos.service';
+import { ORDEN_ROLES, ordenarPor } from '../../../core/constants/orden-menu';
 
 type FiltroAsignacion = 'todos' | 'si' | 'no';
 
@@ -37,7 +39,8 @@ export class AsignarRolesComponent implements OnInit {
 
   constructor(
     private asignacionesService: AsignacionesService,
-    private personalService: PersonalService
+    private personalService: PersonalService,
+    private permisosService: PermisosService
   ) {}
 
   ngOnInit(): void {
@@ -63,7 +66,7 @@ export class AsignarRolesComponent implements OnInit {
     this.loading = true;
     this.asignacionesService.listarRolesDeUsuario(this.usuarioSeleccionado).subscribe({
       next: (data) => {
-        this.listaRoles = data;
+        this.listaRoles = ordenarPor(data, r => r.codr, ORDEN_ROLES);
         this.pageRoles = 0;
         this.loading = false;
       },
@@ -83,6 +86,7 @@ export class AsignarRolesComponent implements OnInit {
 
     this.asignacionesService.toggleRolUsuario(this.usuarioSeleccionado, rol.codr, rol.asignado).subscribe({
       next: () => {
+        this.permisosService.notificarCambio();
         this.ajustarPaginaRoles();
       },
       error: () => {

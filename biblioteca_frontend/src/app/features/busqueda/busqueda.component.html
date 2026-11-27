@@ -37,8 +37,9 @@
       </div>
     </div>
   } @else {
+    <div class="busqueda-layout">
     <!-- B-20: parametros de busqueda (todos opcionales) -->
-    <div class="card shadow-sm border-0 mb-4 card-filtros">
+    <div class="card shadow-sm border-0 card-filtros">
       <div class="card-header bg-dark text-white text-center py-2">
         <h5 class="mb-0 fw-bold">Buscar Ejemplares por :</h5>
       </div>
@@ -107,6 +108,7 @@
     </div>
 
     <!-- resultados de la busqueda -->
+    <div class="resultados-column">
     @if (buscado) {
       <div class="card shadow-sm border-0">
         <div class="card-header bg-secondary text-white py-2">
@@ -187,6 +189,8 @@
         }
       </div>
     }
+    </div>
+    </div>
   }
 
 </div>

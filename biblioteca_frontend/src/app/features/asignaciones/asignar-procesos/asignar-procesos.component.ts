@@ -4,6 +4,8 @@ import { FormsModule } from '@angular/forms';
 import { AsignacionesService } from '../asignaciones.service';
 import { MenusService } from '../../menus/menus.service';
 import { ProcesoAsignacionDTO } from '../../../core/models/api-response.model';
+import { PermisosService } from '../../../core/services/permisos.service';
+import { ORDEN_MENUS, ORDEN_PROCESOS, ordenarPor } from '../../../core/constants/orden-menu';
 
 type FiltroAsignacion = 'todos' | 'si' | 'no';
 
@@ -37,13 +39,14 @@ export class AsignarProcesosComponent implements OnInit {
 
   constructor(
     private asignacionesService: AsignacionesService,
-    private menusService: MenusService
+    private menusService: MenusService,
+    private permisosService: PermisosService
   ) {}
 
   ngOnInit(): void {
     // cargar menus activos
     this.menusService.listar(undefined, 1, 0, 100).subscribe(data => {
-      this.listaMenus = data;
+      this.listaMenus = ordenarPor(data, m => m.codm, ORDEN_MENUS);
       this.pageMenus = 0;
       // seleccionar el primero por defecto
       if (this.listaMenus.length > 0) {
@@ -64,7 +67,7 @@ export class AsignarProcesosComponent implements OnInit {
     this.loading = true;
     this.asignacionesService.listarProcesosDeMenu(this.menuSeleccionado).subscribe({
       next: (data) => {
-        this.listaProcesos = data;
+        this.listaProcesos = ordenarPor(data, p => p.codp, ORDEN_PROCESOS);
         this.pageProcesos = 0;
         this.loading = false;
       },
@@ -84,6 +87,7 @@ export class AsignarProcesosComponent implements OnInit {
 
     this.asignacionesService.toggleProcesoMenu(this.menuSeleccionado, proceso.codp, proceso.asignado).subscribe({
       next: () => {
+        this.permisosService.notificarCambio();
         // si el filtro es "SI" o "NO", la fila sale de la lista: evitar pagina vacia
         this.ajustarPaginaProcesos();
       },

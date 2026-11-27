@@ -6,6 +6,8 @@ import { LoginComponent } from '../../features/auth/login/login.component';
 import { AuthService } from '../../features/auth/auth.service';
 import { RolDTO, MenuDTO } from '../../core/models/api-response.model';
 import { AuthImageDirective } from '../../shared/directives/auth-image.directive';   // ← NUEVO
+import { PermisosService } from '../../core/services/permisos.service';
+import { ORDEN_MENUS, ORDEN_PROCESOS, ORDEN_ROLES, ordenarPor } from '../../core/constants/orden-menu';
 
 @Component({
   selector: 'app-main-layout',
@@ -46,7 +48,8 @@ export class MainLayoutComponent implements OnInit {
 
   constructor(
     private router: Router,
-    private authService: AuthService
+    private authService: AuthService,
+    private permisosService: PermisosService
   ) {}
 
   ngOnInit(): void {
@@ -57,6 +60,9 @@ export class MainLayoutComponent implements OnInit {
     if (this.usuarioConectado !== 'Invitado') {
       this.cargarRoles();
     }
+
+    // Recargar roles y menús cuando cambian las asignaciones, sin recargar la página
+    this.permisosService.cambios$.subscribe(() => this.recargarPermisos());
   }
 
   // ============================
@@ -146,10 +152,27 @@ export class MainLayoutComponent implements OnInit {
     //this.varUsuario = varStorage || ''; // ← NUEVO: asignar el valor de "var" a la propiedad
   }
 
+  // Recarga roles y menús del usuario logueado al cambiar una asignación
+  private recargarPermisos(): void {
+    if (this.usuarioConectado === 'Invitado') return;
+
+    this.authService.obtenerRoles().subscribe({
+      next: (roles) => {
+        this.roles = ordenarPor(roles, r => r.codr, ORDEN_ROLES);
+        const codr = this.rolSeleccionado !== null &&
+          roles.some(r => r.codr === this.rolSeleccionado)
+          ? this.rolSeleccionado
+          : roles.length > 0 ? roles[0].codr : null;
+
+        if (codr !== null) this.cambiarRol(codr);
+      }
+    });
+  }
+
   cargarRoles() {
     this.authService.obtenerRoles().subscribe({
       next: (data) => {
-        this.roles = data;
+        this.roles = ordenarPor(data, r => r.codr, ORDEN_ROLES);
         if (this.roles.length > 0) {
           this.cambiarRol(this.roles[0].codr);
         }
@@ -164,7 +187,10 @@ export class MainLayoutComponent implements OnInit {
     this.rolSeleccionado = codr;
     this.authService.obtenerMenus(codr).subscribe({
       next: (data) => {
-        this.menus = data;
+        this.menus = ordenarPor(data, m => m.codm, ORDEN_MENUS);
+        this.menus.forEach(m => {
+          m.procesos = ordenarPor(m.procesos, p => p.codp, ORDEN_PROCESOS);
+        });
 
         const rutasPermitidas = this.menus.flatMap(m => m.procesos.map(p => p.enlace));
         localStorage.setItem('rutasPermitidas', JSON.stringify(rutasPermitidas));

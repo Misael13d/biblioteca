@@ -195,6 +195,14 @@ public class PersonalService {
                 .collect(Collectors.toList());
     }
 
+    // Préstamos: público (P) y administrativo (A) con cédula registrada
+    public List<PersonalResponseDTO> listarPrestatarios() {
+        return personasRepo.findPrestatariosActivos().stream()
+                .map(this::construirDTO)
+                .filter(p -> p.getCedula() != null && !p.getCedula().isEmpty())
+                .collect(Collectors.toList());
+    }
+
     private PersonalResponseDTO construirDTO(PersonasE persona) {
         String cedula = datosRepo.findByPersona_Codper(persona.getCodper()).map(d -> d.getCi().toString()).orElse("");
         List<String> telefonos = telefonosRepo.findByPersona_Codper(persona.getCodper()).stream()

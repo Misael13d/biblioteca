@@ -1,33 +1,89 @@
-<div class="welcome-container">
+<div class="welcome-page">
 
-  <!-- ENCABEZADO -->
-  <div class="welcome-header">
-
-    <!-- Bloque izquierdo -->
-    <div class="header-left">
-      <h1 class="welcome-title">BIENVENIDO</h1>
-      <p class="welcome-subtitle">Sistema Bibliotecario</p>
-    </div>
-
-
-  </div>
-
-  <!-- CONTENIDO: IMAGEN Y FRASE -->
-  <div class="welcome-content">
-
-    <!-- Imagen y nombre -->
-    <div class="welcome-image-wrapper">
-      <img src="ae.svg" alt="Albert Einstein">
-      <p class="autor-nombre">Albert Einstein</p>
-    </div>
-
-    <!-- Frase al lado de la imagen -->
-    <div class="welcome-footer">
-      <div class="frase">
-        <p>{{ fraseAleatoria }}</p>
+  <!-- PORTADA -->
+  <section class="hero">
+    <div class="hero-copy">
+      <h1>Bienvenido a la Biblioteca</h1>
+      <p class="hero-lead">
+        Consulte el catálogo, registre préstamos y devoluciones, y acceda a los
+        ejemplares digitales desde un solo lugar.
+      </p>
+      <div class="hero-actions">
+        <button type="button" class="btn btn-primary" routerLink="/busqueda">
+          Consultar Catalogo
+        </button>
       </div>
     </div>
+    <div class="quote-content">
+      <i class="fas fa-quote-left quote-icon"></i>
+      <p>{{ fraseAleatoria }}</p>
+    </div>
+  </section>
 
+  <!-- QUIÉNES SOMOS Y SERVICIOS -->
+  <div class="info-grid">
+    <section id="quienes-somos" class="info-column welcome-section">
+      <div class="section-heading">
+        <span class="section-kicker">Quiénes somos</span>
+        <h2>La biblioteca como sistema de información</h2>
+      </div>
+      <div class="about-cards">
+          <div class="service-item">
+            <h3>Misión</h3>
+            <p>Organizar y difundir el acervo bibliográfico.</p>
+          </div>
+          <div class="service-item">
+            <h3>Visión</h3>
+            <p>Ofrecer un servicio bibliotecario accesible y actualizado.</p>
+          </div>
+          <div class="service-item">
+            <h3>Compromiso</h3>
+            <p>Cuidar los materiales y mantener los registros al día.</p>
+          </div>
+      </div>
+    </section>
+
+    <section id="servicios" class="info-column welcome-section">
+      <div class="section-heading">
+        <span class="section-kicker">Servicios</span>
+        <h2>Lo que puede hacer desde el sistema</h2>
+      </div>
+      <div class="service-items">
+        <div class="service-item" *ngFor="let servicio of servicios">
+          <span class="service-icon"><i [class]="servicio.icono"></i></span>
+          <div>
+            <h3>{{ servicio.titulo }}</h3>
+            <p>{{ servicio.descripcion }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="welcome-section">
+    <div class="section-heading">
+      <span class="section-kicker">Contacto</span>
+      <h2>Atención al usuario</h2>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-item">
+        <h3>Horario</h3>
+        <p>Lunes a viernes: 8:00 - 16:00.</p>
+      </div>
+      <div class="contact-item">
+        <h3>Ubicación</h3>
+        <p>Biblioteca UAJMS - Campus El Tejar.</p>
+      </div>
+      <div class="contact-item">
+        <h3>Contacto</h3>
+        <p>biblioteca.uajms@edu.bo - Telefono: 666555.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="welcome-footer">
+    <span>Sistema de Control e Inventario Bibliotecario · UAJMS</span>
+  </footer>
 
 </div>

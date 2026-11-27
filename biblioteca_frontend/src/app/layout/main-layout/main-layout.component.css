@@ -243,6 +243,8 @@
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
   border-bottom: 1px solid #ddd;
+  position: relative;
+  z-index: 1030;
 }
 
 .fecha {
@@ -328,7 +330,7 @@
   background: #fff;
   border-radius: 8px;
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
-  z-index: 1000;
+  z-index: 1080;
   animation: fadeInDown 0.2s ease;
 }
 
@@ -427,7 +429,7 @@
   list-style: none;
   padding: 5px 0;
   margin: 6px 0 0 0;
-  z-index: 1001;
+  z-index: 1070;
   animation: fadeInDown 0.2s ease;
 }
 
@@ -529,6 +531,8 @@
     max-height: 500px;
   }
 }
+
+
 
 /* =========================================================
    RESPONSIVE

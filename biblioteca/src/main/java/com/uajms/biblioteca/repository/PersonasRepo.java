@@ -25,6 +25,10 @@ public interface PersonasRepo extends JpaRepository<PersonasE, Integer> {
     // busqueda solo por estado
     Page<PersonasE> findByEstado(Integer estado, Pageable pageable);
 
+    // prestatarios habilitados: público (P) y administrativo (A)
+    @Query("SELECT p FROM PersonasE p WHERE p.estado = 1 AND p.tipoper IN ('P','A') ORDER BY p.nombre, p.ap, p.am")
+    java.util.List<PersonasE> findPrestatariosActivos();
+
     // busqueda combinada texto  tipo  estado
     @Query("SELECT p FROM PersonasE p " +
             "WHERE (LOWER(p.nombre) LIKE :patron OR LOWER(p.ap) LIKE :patron OR LOWER(p.am) LIKE :patron) " +

@@ -46,7 +46,8 @@
           </div>
         </div>
 
-        <!-- Editorial y Tipo (Radio Buttons) -->
+
+        <!-- Editorial y Tipo (Selects) -->
         <div class="row mb-2">
           <div class="col-md-6">
             <label class="form-label">Editorial: <span class="text-danger">*</span></label>
@@ -58,18 +59,13 @@
             </select>
           </div>
           <div class="col-md-6">
-            <label class="form-label d-block">Tipo: <span class="text-danger">*</span></label>
-            @for (tipo of listaTiposDisponibles; track tipo.codtipo) {
-              <div class="form-check">
-                <input class="form-check-input" type="radio" name="tipoRadio" 
-                       [id]="'tipo-' + tipo.codtipo" 
-                       [value]="tipo" 
-                       [(ngModel)]="tipoSeleccionado">
-                <label class="form-check-label" [for]="'tipo-' + tipo.codtipo">
-                  {{ tipo.nombre }}
-                </label>
-              </div>
-            }
+            <label class="form-label">Tipo: <span class="text-danger">*</span></label>
+            <select class="form-select form-select-sm" [(ngModel)]="tipoSeleccionado">
+              <option [ngValue]="null" disabled>Tipo ...</option>
+              @for (tipo of listaTiposDisponibles; track tipo.codtipo) {
+                <option [ngValue]="tipo">{{ tipo.nombre }}</option>
+              }
+            </select>
           </div>
         </div>
 
