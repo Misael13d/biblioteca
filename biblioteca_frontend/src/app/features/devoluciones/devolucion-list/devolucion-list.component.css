@@ -16,7 +16,7 @@
   color: white;
 }
 
-/* =========================================================
+/* ==========================================
    INDICADOR DE ESTADO
    ========================================================= */
 
@@ -72,7 +72,7 @@
 .status-green { background-color: var(--sf-indicator-green); }
 .status-red   { background-color: var(--sf-indicator-red); }
 
-/* Colores del texto (igual que el punto) */
+/* Colores del texto */
 .status-text {
   font-size: 0.8rem;
   font-weight: 600;

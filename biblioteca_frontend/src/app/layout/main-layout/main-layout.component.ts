@@ -5,7 +5,7 @@ import { FormsModule } from '@angular/forms';
 import { LoginComponent } from '../../features/auth/login/login.component';
 import { AuthService } from '../../features/auth/auth.service';
 import { RolDTO, MenuDTO } from '../../core/models/api-response.model';
-import { AuthImageDirective } from '../../shared/directives/auth-image.directive';   // ← NUEVO
+import { AuthImageDirective } from '../../shared/directives/auth-image.directive';   
 import { PermisosService } from '../../core/services/permisos.service';
 import { ORDEN_MENUS, ORDEN_PROCESOS, ORDEN_ROLES, ordenarPor } from '../../core/constants/orden-menu';
 
@@ -19,7 +19,7 @@ import { ORDEN_MENUS, ORDEN_PROCESOS, ORDEN_ROLES, ordenarPor } from '../../core
     LoginComponent, 
     RouterLink, 
     RouterLinkActive,
-    AuthImageDirective               // ← NUEVO
+    AuthImageDirective             
   ],
   templateUrl: './main-layout.component.html',
   styleUrls: ['./main-layout.component.css']
@@ -35,9 +35,7 @@ export class MainLayoutComponent implements OnInit {
   rolSeleccionado: number | null = null;
   menus: MenuDTO[] = [];
   rolesAbierto: boolean = false;
-  //varUsuario: string = ''; // ← NUEVO: propiedad para almacenar el valor de "var" del usuario
 
-  // ← CAMBIO: ahora guarda solo el NOMBRE del archivo, no la URL
   fotoUsuarioNombre: string = '';
 
   mostrarMensaje: boolean = false;
@@ -61,7 +59,6 @@ export class MainLayoutComponent implements OnInit {
       this.cargarRoles();
     }
 
-    // Recargar roles y menús cuando cambian las asignaciones, sin recargar la página
     this.permisosService.cambios$.subscribe(() => this.recargarPermisos());
   }
 
@@ -73,7 +70,7 @@ export class MainLayoutComponent implements OnInit {
   }
 
   // ============================
-  // DROPDOWN DE USUARIO (B-3)
+  // DROPDOWN DE USUARIO 
   // ============================
   toggleUserMenu() {
     this.mostrarModalB3 = !this.mostrarModalB3;
@@ -134,7 +131,6 @@ export class MainLayoutComponent implements OnInit {
   obtenerUsuarioConectado() {
     const user = localStorage.getItem('user');
     const foto = localStorage.getItem('foto');
-    //const varStorage = localStorage.getItem('var'); // ← NUEVO: obtener el valor de "var" desde localStorage
 
     if (user) {
       this.usuarioConectado = user;
@@ -142,17 +138,14 @@ export class MainLayoutComponent implements OnInit {
       this.usuarioConectado = 'Invitado';
     }
 
-    // ← CAMBIO: guardar solo el nombre, sin construir la URL
     if (foto && foto.trim() !== '') {
       this.fotoUsuarioNombre = foto;
     } else {
       this.fotoUsuarioNombre = '';
     }
 
-    //this.varUsuario = varStorage || ''; // ← NUEVO: asignar el valor de "var" a la propiedad
   }
 
-  // Recarga roles y menús del usuario logueado al cambiar una asignación
   private recargarPermisos(): void {
     if (this.usuarioConectado === 'Invitado') return;
 

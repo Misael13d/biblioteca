@@ -41,7 +41,7 @@
 
 /* Estilo para la tarjeta de búsqueda */
 .card-header.bg-dark {
-  background-color: #1e2a38e7 !important; /* El azul oscuro de tu sistema */
+  background-color: #1e2a38e7 !important; 
 }
 
 /* Hover de las filas de resultados */
@@ -49,7 +49,6 @@
   background-color: #b3c0d1;
 }
 
-/* enlace del ejemplar digital (B-20) */
 .ejemplar-enlace {
   color: #0d3b66;
   text-decoration: underline;
@@ -60,8 +59,8 @@
   color: #1e2a38e7;
 }
 
-/* =========================================================
-   B-20.1 VISOR DEL EJEMPLAR
+/* ==========================
+  VISOR DEL EJEMPLAR
    ========================================================= */
 .visor-pdf {
   width: 100%;
@@ -80,8 +79,8 @@
   display: block;
 }
 
-/* =========================================================
-   PAGINADOR (mismo estilo que personal y asignaciones)
+/* ======================================
+   PAGINADOR 
    ========================================================= */
 .pagination-btn {
   min-width: 36px;

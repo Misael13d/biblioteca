@@ -28,7 +28,6 @@ export class EditorialesFormComponent implements OnInit {
   }
 
   onGuardar() {
-    // nombre obligatorio
     if (!this.nombre || !this.nombre.trim()) {
       this.errorMessage = 'El nombre de la editorial es obligatorio.';
       return;

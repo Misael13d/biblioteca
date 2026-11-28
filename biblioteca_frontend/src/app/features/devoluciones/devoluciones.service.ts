@@ -10,7 +10,6 @@ export class DevolucionesService {
 
   constructor(private http: HttpClient) { }
 
-  // EL RETORNO DEBE SER DEVOLUCION DTO
   listar(filtro?: string, fini?: string, ffin?: string, estado?: number, page: number = 0, size: number = 10): Observable<DevolucionDTO[]> {
     let params = new HttpParams().set('page', page.toString()).set('size', size.toString());
     if (filtro) params = params.set('filtro', filtro);

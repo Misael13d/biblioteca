@@ -88,11 +88,11 @@ public class DevolucionService {
         for (DdevolE det : detalles) {
             EjemplaresE ejemplar = det.getEjemplar();
 
-            //Volver a marcarlo como NO DISPONIBLE (Prestado)
+
             ejemplar.setDisponible(0);
             ejemplaresRepo.save(ejemplar);
 
-            //Volver a marcar el detalle del préstamo como ESTADO = 1 (Prestado)
+
             DprestamoId dpId = new DprestamoId(devolucion.getPrestamo().getCodp(), ejemplar.getCodinv());
             DprestamoE dprestamo = dprestamoRepo.findById(dpId).orElse(null);
             if (dprestamo != null) {
@@ -101,7 +101,7 @@ public class DevolucionService {
             }
         }
 
-        //Marcar la cabecera de la devolución como inactiva (ESTADO = 0)
+
         devolucion.setEstado(0);
         mdevolRepo.save(devolucion);
 

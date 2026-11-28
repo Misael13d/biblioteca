@@ -28,7 +28,7 @@
         <div class="row mb-2">
           <label class="col-sm-4 col-form-label">Fecha Fin:</label>
           <div class="col-sm-8">
-            <!-- El [min]="fini" bloquea las fechas anteriores en el calendario -->
+            <!-- bloquea las fechas anteriores en el calendario -->
             <input type="date" class="form-control form-control-sm" [(ngModel)]="ffin" [min]="fini">
           </div>
         </div>
@@ -48,7 +48,7 @@
           </div>
         </div>
 
-        <!-- Prestatario: público o administrativo -->
+        <!-- público o administrativo -->
         <div class="row mb-4">
           <label class="col-sm-4 col-form-label">Prestatario:</label>
           <div class="col-sm-8">
@@ -92,7 +92,6 @@
                 
                 @for (det of detalles; track $index; let i = $index) {
                   <tr>
-                    <!-- Botón + solo en la primera fila -->
                     <td>
                       @if (i === 0) {
                         <button class="btn btn-sm btn-primary rounded-0 p-1" (click)="agregarDetalle()" title="Agregar fila" style="width: 28px; height: 28px;">
@@ -102,12 +101,10 @@
                     </td>
                     <td>{{ i + 1 }}</td>
                     
-                    <!-- Columna Cod.Inv -->
                     <td>
                       <input type="text" class="form-control form-control-sm text-center bg-light" [value]="det.codinv || ''" readonly placeholder="-">
                     </td>
                     
-                    <!-- Columna Título Ejemplar -->
                     <td>
                       <select class="form-select form-select-sm" [(ngModel)]="det.codinv">
                         <option [ngValue]="null" disabled>Seleccione un ejemplar</option>

@@ -23,12 +23,12 @@ export class PrestamoFormComponent implements OnInit {
   fecha: string = new Date().toISOString().split('T')[0];
   fini: string = new Date().toISOString().split('T')[0];
   ffin: string = '';
-  tipopres: number = 1; // 1 = Sala, 2 = Domicilio
+  tipopres: number = 1; 
   ciSeleccionada: any = null;
 
   listaPrestatarios: any[] = [];
   listaEjemplaresDisponibles: any[] = [];
-  detalles: any[] = []; // Arreglo dinámico para los ejemplares seleccionados
+  detalles: any[] = []; 
 
   errorMessage: string = '';
 
@@ -57,7 +57,7 @@ export class PrestamoFormComponent implements OnInit {
   }
 
   onGuardar() {
-    // Validación robusta (revisa si es nulo o si es texto vacío)
+    // Validación robusta 
     if (!this.ciSeleccionada || this.ciSeleccionada.toString().trim() === '') { 
       this.errorMessage = 'Seleccione un prestatario.'; 
       return; 
@@ -89,15 +89,13 @@ export class PrestamoFormComponent implements OnInit {
       fini: formatDate(this.fini),
       ffin: formatDate(this.ffin),
       tipopres: Number(this.tipopres),
-      ci: Number(this.ciSeleccionada), // <-- AQUÍ convertimos a número justo antes de enviar
+      ci: Number(this.ciSeleccionada), 
       listaCodinv: ejemplaresValidos
     });
   }
-    // Método para validar si el usuario cambia la fecha de inicio
   validarFechaInicio() {
-    // Si ya hay una fecha fin seleccionada y la nueva fecha inicio es mayor
     if (this.ffin && this.fini && this.ffin < this.fini) {
-      this.ffin = ''; // Borramos la fecha fin para que el usuario la vuelva a elegir
+      this.ffin = ''; 
       this.errorMessage = 'La fecha fin no puede ser anterior a la nueva fecha de inicio.';
     } else {
       this.errorMessage = '';

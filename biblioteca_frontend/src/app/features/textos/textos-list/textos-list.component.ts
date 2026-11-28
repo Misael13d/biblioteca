@@ -78,11 +78,11 @@ mostrarVerModal = false;
   cargarListado() {
     this.loading = true;
     this.textosService.listar(
-      this.filtro || undefined,       // 1. filtro
-      this.code || undefined,         // 2. Editorial (code)
-      this.coda || undefined,         // 3. Área (coda)
-      this.codtipo || undefined,      // 4. Tipo (codtipo)
-      this.estado !== null ? this.estado : undefined, // 5. Estado
+      this.filtro || undefined,      
+      this.code || undefined,        
+      this.coda || undefined,        
+      this.codtipo || undefined,      
+      this.estado !== null ? this.estado : undefined,
       this.page,
       this.size
     ).subscribe({
@@ -161,7 +161,6 @@ mostrarVerModal = false;
           
           this.sincronizarAutores(actualizado.codt, autoresIds);
           
-          // Quitar el tipo anterior y poner el nuevo (por si cambió)
           this.textosService.obtenerTipos(actualizado.codt).subscribe(tipos => {
             tipos.forEach(t => {
               if (t.codtipo !== tipoId) {
@@ -189,7 +188,6 @@ mostrarVerModal = false;
         }
       },
       error: () => {
-        // Si ya existía (error 400 por duplicado), igual intentamos subir el archivo
         if (archivo) {
           this.textosService.subirDocumento(codt, tipoId, archivo).subscribe();
         }
@@ -197,19 +195,14 @@ mostrarVerModal = false;
     });
   }
 
-  // Mantén sincronizarAutores como estaba
 
-  // Mantén tu método sincronizarAutores tal como lo tenías
 
-  // Método privado para comparar quién entró y quién salió
   private sincronizarAutores(codt: number, nuevosIds: number[]) {
     this.textosService.obtenerAutores(codt).subscribe({
       next: (autoresActuales) => {
         const actualesIds = autoresActuales.map(a => a.coda);
 
-        // Quiénes están en la BD pero no en la nueva lista (para eliminar)
         const aEliminar = actualesIds.filter(id => !nuevosIds.includes(id));
-        // Quiénes están en la nueva lista pero no en la BD (para agregar)
         const aAgregar = nuevosIds.filter((id: number) => !actualesIds.includes(id));
 
         aEliminar.forEach((id: number) => {
@@ -272,11 +265,9 @@ mostrarVerModal = false;
 
   const fecha = new Date().toLocaleDateString('es');
 
-  // Si quedó un iframe de una impresión anterior, se elimina
   const previo = document.getElementById('iframeImpresion');
   if (previo) previo.remove();
 
-  // iframe OCULTO en la misma pestaña (no abre ventana ni pestaña nueva)
   const iframe = document.createElement('iframe');
   iframe.id = 'iframeImpresion';
   iframe.style.position = 'fixed';
@@ -330,7 +321,6 @@ mostrarVerModal = false;
   `);
   doc.close();
 
-  // Pequeña espera para que el contenido del iframe esté listo antes de imprimir
   setTimeout(() => {
     iframe.contentWindow?.focus();
     iframe.contentWindow?.print();

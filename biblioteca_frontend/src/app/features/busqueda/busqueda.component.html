@@ -1,7 +1,6 @@
 <div class="busqueda-container">
 
   @if (ejemplarSeleccionado) {
-    <!-- B-20.1: visualizar un ejemplar (misma pantalla, area de contenidos) -->
     <div class="card shadow-sm border-0">
       <div class="card-header bg-dark text-white py-2 d-flex justify-content-between align-items-center">
         <h5 class="mb-0 fw-bold">Vista Ejemplar:</h5>
@@ -38,7 +37,6 @@
     </div>
   } @else {
     <div class="busqueda-layout">
-    <!-- B-20: parametros de busqueda (todos opcionales) -->
     <div class="card shadow-sm border-0 card-filtros">
       <div class="card-header bg-dark text-white text-center py-2">
         <h5 class="mb-0 fw-bold">Buscar Ejemplares por :</h5>
@@ -107,7 +105,6 @@
       </div>
     </div>
 
-    <!-- resultados de la busqueda -->
     <div class="resultados-column">
     @if (buscado) {
       <div class="card shadow-sm border-0">
@@ -166,7 +163,6 @@
           </table>
         </div>
 
-        <!-- paginador -->
         @if (!loading && resultados.length > 0) {
           <div class="d-flex flex-column align-items-center mt-3 mb-3">
             <div class="d-flex gap-1">

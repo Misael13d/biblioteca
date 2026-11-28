@@ -52,10 +52,8 @@ export class PrestamosPage implements OnInit {
     this.mensajeError = '';
     this.cdr.detectChanges();
 
-    // false = todos los préstamos del usuario
     this.apiService.getMisPrestamos(false).subscribe(
       (data: any) => {
-        // La biblioteca responde un array directo, no { data: [...] }
         console.log('Préstamos recibidos:', data);
         this.listaPrestamos = data || [];
         this.cargando = false;
@@ -64,7 +62,6 @@ export class PrestamosPage implements OnInit {
       (error: any) => {
         this.cargando = false;
 
-        // Token vencido o inválido: la biblioteca responde 403 (y podría 401)
         if (error?.status === 401 || error?.status === 403) {
           localStorage.removeItem('currentUser');
           this.router.navigate(['/home'], { queryParams: { expirado: '1' } });

@@ -99,7 +99,7 @@
                 <td>{{ det.codinv }}</td>
                 <td>{{ det.tituloEjemplar }}</td>
                 <td>
-                  <!-- checkbox con el diseño del PDF, deshabilitado si ya fue devuelto -->
+                  <!-- deshabilitado si ya fue devuelto -->
                   @if (det.estado === 1) {
                     <input type="checkbox" class="form-check-input fs-5" [(ngModel)]="librosSeleccionados[det.codinv]">
                   } @else {

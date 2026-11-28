@@ -21,7 +21,7 @@ export class AsignarRolesComponent implements OnInit {
   // filas por pagina, igual que personal
   size: number = 10;
 
-  // lista izquierda de usuarios (personal con credenciales)
+  // lista izquierda de usuarios 
   listaUsuarios: any[] = [];
   usuarioSeleccionado: string | null = null;
   filtroUsuario: string = '';
@@ -32,7 +32,7 @@ export class AsignarRolesComponent implements OnInit {
   filtroRol: string = '';
   pageRoles: number = 0;
 
-  // filtro por estado de asignacion (Todos / SI / NO)
+  // filtro por estado de asignacion 
   filtroAsignacion: FiltroAsignacion = 'todos';
 
   loading: boolean = false;
@@ -44,7 +44,6 @@ export class AsignarRolesComponent implements OnInit {
   ) {}
 
   ngOnInit(): void {
-    // listar personal y quedarse solo con los que tienen credenciales de acceso
     this.personalService.listar(undefined, undefined, 1, 0, 1000).subscribe(data => {
       this.listaUsuarios = data.filter(p => p.tieneAcceso);
       this.pageUsuarios = 0;
@@ -56,7 +55,6 @@ export class AsignarRolesComponent implements OnInit {
 
   seleccionarUsuario(login: string) {
     this.usuarioSeleccionado = login;
-    // al cambiar de usuario, la lista derecha vuelve a la primera pagina
     this.pageRoles = 0;
     this.cargarRoles();
   }
@@ -78,7 +76,6 @@ export class AsignarRolesComponent implements OnInit {
     });
   }
 
-  // guardado inmediato (sin modal), igual que B-17
   cambiarEstado(rol: RolAsignacionDTO) {
     if (!this.usuarioSeleccionado) return;
 
@@ -90,14 +87,12 @@ export class AsignarRolesComponent implements OnInit {
         this.ajustarPaginaRoles();
       },
       error: () => {
-        // revertir el checkbox si falla el backend
         rol.asignado = !rol.asignado;
         this.ajustarPaginaRoles();
       }
     });
   }
 
-  // metodo vacio para el (keyup.enter) del HTML
   aplicarFiltro() { }
 
   // ================= FILTROS =================
@@ -129,7 +124,7 @@ export class AsignarRolesComponent implements OnInit {
     );
   }
 
-  // filtro por nombre del rol + estado de asignacion
+  // filtro por nombre del rol y estado de asignacion
   get rolesFiltrados(): RolAsignacionDTO[] {
     const texto = this.filtroRol.trim().toLowerCase();
 
@@ -145,7 +140,6 @@ export class AsignarRolesComponent implements OnInit {
     });
   }
 
-  // ================= PAGINACION (10 por lista, logica de personal) =================
 
   // ----- usuarios -----
   get totalPaginasUsuarios(): number {

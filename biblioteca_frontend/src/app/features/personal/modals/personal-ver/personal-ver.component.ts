@@ -27,7 +27,6 @@ export class PersonalVerComponent {
   }
 
   onImprimir() {
-    // Abrir el diálogo de impresión del navegador
     window.print();
   }
 }

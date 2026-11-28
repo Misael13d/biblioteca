@@ -16,7 +16,7 @@ import { Conexion } from '../servicios/conexion.service';
     IonContent,
     IonInput,
     IonIcon,
-    IonButton,
+    IonButton
   ],
 })
 export class HomePage implements OnInit {
@@ -113,7 +113,6 @@ export class HomePage implements OnInit {
           this.errorLogin =
             'No se pudo conectar con el servidor. Revisa la IP en src/environments/environment.ts';
         } else {
-          // El backend responde 404 con { statusCode, message }
           this.errorLogin =
             error?.error?.message || 'Credenciales incorrectas, o el usuario no existe.';
         }

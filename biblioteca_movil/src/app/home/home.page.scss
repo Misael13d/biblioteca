@@ -1,18 +1,16 @@
 
 :host {
-  // Paleta del sistema web de la biblioteca
-  --fondo-acceso: #cbd3dd;        // fondo general de la web
-  --subtitulo-acceso: #475569;    // texto secundario de la web
-  --etiqueta-acceso: #1e2a38;     // azul oscuro de la web
+  --fondo-acceso: #cbd3dd;       
+  --subtitulo-acceso: #475569;    
+  --etiqueta-acceso: #1e2a38;    
   --texto-acceso: #1e2a38;
   --placeholder-acceso: #475569;
-  --linea-acceso: #9aaec5;        // líneas de los campos
-  --error-acceso: #c51b1b;        // rojo de la web
+  --linea-acceso: #9aaec5;      
+  --error-acceso: #c51b1b;       
   --fondo-error-acceso: #fdecea;
   --borde-error-acceso: #e08585;
   --icono-acceso: #475569;
 
-  // Color de la aplicación (azul oscuro del sistema web)
   --color-app: #1e2a38;
   --color-app-fuerte: #16202b;
 }
@@ -46,7 +44,6 @@ ion-content {
   background: var(--fondo-acceso);
 }
 
-// ---------- logo superior (sin fondo adicional) ----------
 .marca {
   flex-shrink: 0;
   display: flex;
@@ -56,7 +53,7 @@ ion-content {
 
 .logo-biblioteca {
   display: block;
-  height: 140px; // el SVG es vertical (viewBox 2600x4000): se fija el alto
+  height: 140px; 
   width: auto;
 }
 
@@ -230,7 +227,6 @@ ion-content {
   }
 }
 
-// pantallas bajas: el logo y los espacios se reducen
 @media (max-height: 640px) {
   .marca {
     padding-top: calc(10px + var(--ion-safe-area-top, 0px));
@@ -255,5 +251,5 @@ ion-content {
   display: block;
   height: 160px;
   width: auto;
-  transform: translateY(80px);   // ← aquí juegas: 10px, 24px, 40px…
+  transform: translateY(80px);   
 }

@@ -17,7 +17,7 @@ import { AreasDTO, BusquedaDTO, EditorialesDTO, TiposDTO } from '../../core/mode
 })
 export class BusquedaComponent implements OnInit, OnDestroy {
 
-  // parametros de busqueda (todos opcionales)
+  // parametros de busqueda
   titulo: string = '';
   autor: string = '';
   coda: number | null = null;
@@ -36,12 +36,12 @@ export class BusquedaComponent implements OnInit, OnDestroy {
   loading: boolean = false;
   mensajeError: string = '';
 
-  // B-20.1: ejemplar que se esta visualizando en el area de contenidos
+  // ejemplar que se esta visualizando en el area de contenidos
   ejemplarSeleccionado: BusquedaDTO | null = null;
   pdfSeguro: SafeResourceUrl | null = null;
   cargandoPdf: boolean = false;
 
-  // paginacion en memoria (el endpoint devuelve la lista completa)
+  // paginacion en memoria 
   page: number = 0;
   readonly pageSize: number = 10;
   totalRegistros: number = 0;
@@ -61,7 +61,6 @@ export class BusquedaComponent implements OnInit, OnDestroy {
   ) {}
 
   ngOnInit(): void {
-    // B-20 es la presentacion del sitio: si no hay sesion no se consulta nada
     if (!this.haySesion()) return;
     this.cargarCombos();
     this.buscar();
@@ -72,7 +71,7 @@ export class BusquedaComponent implements OnInit, OnDestroy {
     this.liberarPdf();
   }
 
-  // ============================
+  // ===================
   // BUSQUEDA
   // ============================
   buscar(): void {
@@ -120,14 +119,13 @@ export class BusquedaComponent implements OnInit, OnDestroy {
     });
   }
 
-  // espera 400 ms desde la ultima tecla para no lanzar una peticion por letra
   programarBusqueda(): void {
     if (this.temporizador) clearTimeout(this.temporizador);
     this.temporizador = setTimeout(() => this.buscar(), 400);
   }
 
-  // ============================
-  // B-20.1 VISUALIZAR UN EJEMPLAR (en el area de contenidos, sin pestañas)
+ 
+  //  VISUALIZAR UN EJEMPLAR 
   // ============================
   abrirEjemplar(res: BusquedaDTO): void {
     if (!res.docum) return;
@@ -138,8 +136,6 @@ export class BusquedaComponent implements OnInit, OnDestroy {
     this.mensajeError = '';
     this.liberarPdf();
 
-    // el iframe no puede enviar la cabecera Authorization: se descarga con el token
-    // y se sirve al visor nativo del navegador como blob
     this.busquedaService.verDocumento(res.docum).subscribe({
       next: (blob) => {
         const pdf = new Blob([blob], { type: 'application/pdf' });
@@ -168,7 +164,6 @@ export class BusquedaComponent implements OnInit, OnDestroy {
     }
   }
 
-  // ============================
   // PAGINACION
   // ============================
   private actualizarPaginas(): void {
@@ -203,7 +198,6 @@ export class BusquedaComponent implements OnInit, OnDestroy {
 
   // ============================
   // APOYO
-  // ============================
   formatearFecha(fecha: string): string {
     if (!fecha) return '';
     const partes = fecha.split('-'); // el back devuelve aaaa-mm-dd

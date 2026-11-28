@@ -337,15 +337,15 @@ tr.resaltado td {
   color: #1e2a38e7;
 }
 
-/* =========================================================
-   BOTÓN NUEVO (Mismo diseño que Personal)
+/* ============================================
+   BOTÓN 
    ========================================================= */
 
 .new-button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  height: 40px; /* Lo ajusté un poquito más pequeño para que encaje bien en el header de la tarjeta */
+  height: 40px; 
   padding: 0 14px;
   border-radius: 10px;
   border: 2px solid rgba(255, 255, 255, 0.15);
@@ -377,7 +377,7 @@ tr.resaltado td {
 }
 
 
-/* =========================================================
+/* ============================================
    FONDO DE LAS TARJETAS Y CONTENEDORES
    ========================================================= */
 
@@ -392,5 +392,5 @@ tr.resaltado td {
 
 .card-header {
   background-color: #cbd3dd !important;
-  border-bottom: 1px solid #1e2a38e7 !important; /* una línea divisoria sutil */
+  border-bottom: 1px solid #1e2a38e7 !important; 
 }

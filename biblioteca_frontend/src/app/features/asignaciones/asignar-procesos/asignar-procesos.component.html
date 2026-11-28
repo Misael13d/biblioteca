@@ -47,7 +47,7 @@
         </div>
       </div>
 
-      <!-- paginacion de menus (independiente: pageMenus) -->
+      <!-- paginacion de menus -->
       @if (menusFiltrados.length > 0) {
         <div class="d-flex flex-column align-items-center mt-3">
           <div class="d-flex gap-1">
@@ -80,7 +80,7 @@
     <div class="col-md-6">
       <h5 class="fw-bold text-center mb-3">Lista de Procesos</h5>
 
-      <!-- filtro de procesos + estado de asignacion -->
+      <!-- filtro de procesos y estado de asignacion -->
       <div class="row g-2 align-items-end mb-2">
         <div class="col-md-5">
           <label class="form-label mb-1">Filtro:</label>
@@ -133,7 +133,6 @@
               @for (proceso of procesosPagina; track proceso.codp) {
                 <tr>
                   <td>
-                    <!-- checkbox para marcar el proceso -->
                     <input type="checkbox" [checked]="proceso.asignado" (change)="cambiarEstado(proceso)">
                   </td>
                   <td class="text-start">{{ proceso.nombre }}</td>
@@ -156,7 +155,7 @@
         </div>
       </div>
 
-      <!-- paginacion de procesos (independiente: pageProcesos) -->
+      <!-- paginacion de procesos -->
       @if (!loading && procesosFiltrados.length > 0) {
         <div class="d-flex flex-column align-items-center mt-3">
           <div class="d-flex gap-1">
@@ -184,7 +183,6 @@
         </div>
       }
 
-      <!-- referencia del total, sin importar la pagina -->
       <div class="text-end mt-2 small text-muted">
         {{ totalAsignados }} de {{ listaProcesos.length }} procesos asignados
       </div>

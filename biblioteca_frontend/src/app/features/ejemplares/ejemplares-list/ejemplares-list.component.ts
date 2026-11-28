@@ -28,17 +28,17 @@ export class EjemplaresListComponent implements OnInit {
   code: number | null = null;
   coda: number | null = null;
   codtipo: number | null = null;
-  estadoTexto: number | null = 1; // Por defecto activos
+  estadoTexto: number | null = 1; 
 
   pageTextos: number = 0;
   totalPaginasTextos: number = 0;
   paginasTextos: number[] = [];
   
-  textoSeleccionado: TextosDTO | null = null; // El radio button
+  textoSeleccionado: TextosDTO | null = null; 
 
-  // Panel inferior (Ejemplares)
+  // Panel inferior 
   listaEjemplares: EjemplaresDTO[] = [];
-  estadoEjemplar: number | null = 1; // Activos por defecto
+  estadoEjemplar: number | null = 1; 
   pageEjemplares: number = 0;
   totalPaginasEjemplares: number = 0;
   paginasEjemplares: number[] = [];
@@ -98,11 +98,9 @@ export class EjemplaresListComponent implements OnInit {
         this.actualizarPaginasTextos();
         this.loadingTextos = false;
         
-        // Si no hay texto seleccionado y hay datos, seleccionar el primero por defecto
         if (!this.textoSeleccionado && this.listaTextos.length > 0) {
           this.seleccionarTexto(this.listaTextos[0]);
         } else if (this.textoSeleccionado) {
-          // Si el texto seleccionado aún está en la lista, recargar sus ejemplares
           this.cargarEjemplares();
         }
       },
@@ -168,7 +166,7 @@ export class EjemplaresListComponent implements OnInit {
     this.cargarEjemplares();
   }
 
-  // --- ACCIONES CRUD EJEMPLARES ---
+  // ---  CRUD EJEMPLARES ---
   abrirCrear() {
     if (!this.textoSeleccionado) return;
     this.modoForm = 'crear';
@@ -244,7 +242,6 @@ export class EjemplaresListComponent implements OnInit {
     });
   }
 
-  // Helpers de mensajes
   abrirConfirmacion(titulo: string, mensaje: string, textoConfirmar: string, tipo: 'danger' | 'success' | 'warning' | 'info', accion: () => void, soloAceptar: boolean = false) {
     this.tituloModal = titulo; this.mensajeModal = mensaje; this.textoConfirmarModal = textoConfirmar;
     this.tipoModal = tipo; this.accionPendiente = accion; this.soloAceptarModal = soloAceptar;

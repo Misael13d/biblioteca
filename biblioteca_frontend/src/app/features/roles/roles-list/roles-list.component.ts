@@ -7,7 +7,7 @@ import { ConfirmModalComponent } from '../../../shared/components/confirm-modal/
 import { RolesFormComponent } from '../modals/roles-form/roles-form.component';
 
 @Component({
-  selector: 'app-roles-list', // <-- Corregido
+  selector: 'app-roles-list', 
   standalone: true,
   imports: [CommonModule, FormsModule, ConfirmModalComponent, RolesFormComponent],
   templateUrl: './roles-list.component.html',
@@ -45,7 +45,7 @@ export class RolesListComponent implements OnInit {
   rolSeleccionado: RolesDTO | null = null;
 
   // resaltado
-  codrResaltada: number | null = null; // <-- Corregido
+  codrResaltada: number | null = null; 
 
   constructor(private rolesService: RolesService) {}
 
@@ -170,7 +170,6 @@ export class RolesListComponent implements OnInit {
     } else {
       if (!this.rolSeleccionado) return;
 
-      // Corregido: usar this.rolSeleccionado.codr en lugar de this.rolesService.codr
       this.rolesService.modificar(this.rolSeleccionado.codr, datos).subscribe({
         next: (rolActualizado) => {
           this.mostrarFormModal = false;
@@ -180,7 +179,7 @@ export class RolesListComponent implements OnInit {
             this.listaRoles[idx] = rolActualizado;
           }
 
-          this.resaltarRol(rolActualizado.codr); // Corregido
+          this.resaltarRol(rolActualizado.codr); 
           this.mostrarMensajeExito('Rol modificado correctamente.');
         },
         error: (err) => {
@@ -190,7 +189,6 @@ export class RolesListComponent implements OnInit {
     }
   }
 
-  // Corregido: el parametro es 'rol' y usamos 'RolesDTO'
   onEliminar(rol: RolesDTO) {
     this.abrirConfirmacion(
       'Eliminar Rol',
@@ -215,7 +213,6 @@ export class RolesListComponent implements OnInit {
     );
   }
 
-  // Corregido: el parametro es 'rol' y usamos 'RolesDTO'
   onHabilitar(rol: RolesDTO) {
     this.abrirConfirmacion(
       'Habilitar Rol',
@@ -248,18 +245,15 @@ export class RolesListComponent implements OnInit {
     this.abrirConfirmacion('Error', mensaje, 'Aceptar', 'danger', () => {}, true);
   }
 
-  // Corregido: busca en listaRoles usando codr
   private encontrarIndice(codr: number): number {
     return this.listaRoles.findIndex(r => r.codr === codr);
   }
 
-  // Corregido: nombre del metodo y variable
   private resaltarRol(codr: number) {
     this.codrResaltada = codr;
     this.limpiarResaltadoDespuesDe(5000);
   }
 
-  // Corregido: usa codrResaltada
   private limpiarResaltadoDespuesDe(ms: number) {
     const codrActual = this.codrResaltada;
     setTimeout(() => {

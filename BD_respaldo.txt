@@ -1,7 +1,4 @@
--- ============================================================
--- SISTEMA BIBLIOTECARIO - Script de Creación + Poblado Completo
--- Contraseña por defecto para TODOS los usuarios: 123456
--- ============================================================
+
 
 CREATE EXTENSION IF NOT EXISTS pgcrypto;
 
@@ -508,7 +505,7 @@ INSERT INTO DPRESTAMO (CODP, CODINV, ESTADO) VALUES
 (7, 1009, 0);   -- detalle anulado
 
 -- ============================================================
--- 12. DEVOLUCIONES (solo de los préstamos 5 y 6)
+-- 12. DEVOLUCIONES 
 -- ============================================================
 
 INSERT INTO MDEVOL (CODD, FECHA, ESTADO, LOGIN, CODP) VALUES

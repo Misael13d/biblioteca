@@ -18,7 +18,7 @@ type FiltroAsignacion = 'todos' | 'si' | 'no';
 })
 export class AsignarMenusComponent implements OnInit {
 
-  // filas por pagina, igual que personal
+  // filas por pagina
   size: number = 10;
 
   // lista izquierda de roles
@@ -32,7 +32,7 @@ export class AsignarMenusComponent implements OnInit {
   filtroMenu: string = '';
   pageMenus: number = 0;
 
-  // filtro por estado de asignacion (Todos / SI / NO)
+  // filtro por estado de asignacion
   filtroAsignacion: FiltroAsignacion = 'todos';
 
   loading: boolean = false;
@@ -55,7 +55,6 @@ export class AsignarMenusComponent implements OnInit {
 
   seleccionarRol(codr: number) {
     this.rolSeleccionado = codr;
-    // al cambiar de rol, la lista derecha vuelve a la primera pagina
     this.pageMenus = 0;
     this.cargarMenus();
   }
@@ -77,7 +76,6 @@ export class AsignarMenusComponent implements OnInit {
     });
   }
 
-  // guardado inmediato (sin modal), igual que B-17
   cambiarEstado(menu: MenuAsignacionDTO) {
     if (!this.rolSeleccionado) return;
 
@@ -89,14 +87,12 @@ export class AsignarMenusComponent implements OnInit {
         this.ajustarPaginaMenus();
       },
       error: () => {
-        // revertir el checkbox si falla el backend
         menu.asignado = !menu.asignado;
         this.ajustarPaginaMenus();
       }
     });
   }
 
-  // metodo vacio para el (keyup.enter) del HTML
   aplicarFiltro() { }
 
   // ================= FILTROS =================
@@ -123,7 +119,7 @@ export class AsignarMenusComponent implements OnInit {
     return this.listaRoles.filter(r => (r.nombre || '').toLowerCase().includes(texto));
   }
 
-  // filtro por nombre del menu + estado de asignacion
+  // filtro por nombre del menu y estado de asignacion
   get menusFiltrados(): MenuAsignacionDTO[] {
     const texto = this.filtroMenu.trim().toLowerCase();
 

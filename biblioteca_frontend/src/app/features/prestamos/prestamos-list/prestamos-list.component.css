@@ -32,7 +32,7 @@ i[role="button"]:hover {
 }
 
 
-/* =========================================================
+/* ============================================
    PAGINADOR
    ========================================================= */
 .pagination-btn {
@@ -66,7 +66,7 @@ i[role="button"]:hover {
   cursor: pointer;
 }
 
-/* =========================================================
+/* ==========================================
    ACCESO
    ========================================================= */
 
@@ -125,7 +125,7 @@ i[role="button"]:hover {
   }
 }
 
-/* =========================================================
+/* ================================================
    BOTÓN EDITAR
    ========================================================= */
 
@@ -172,7 +172,7 @@ i[role="button"]:hover {
   transform: scale(0.95);
 }
 
-/* =========================================================
+/* ============================================
    BOTÓN ELIMINAR
    ========================================================= */
 
@@ -217,7 +217,7 @@ i[role="button"]:hover {
 
 /* =========================================================
     NUEVO PERSONAL
-   ========================================================= */
+   =============================================== */
 
 .new-button {
   display: inline-flex;
@@ -327,7 +327,7 @@ i[role="button"]:hover {
 
 /* =========================================================
    INDICADOR DE ESTADO
-   ========================================================= */
+   ============================================= */
 
 .sf-indicator {
   --sf-indicator-size: 8px;
@@ -377,11 +377,9 @@ i[role="button"]:hover {
   }
 }
 
-/* Colores del punto */
 .status-green { background-color: var(--sf-indicator-green); }
 .status-red   { background-color: var(--sf-indicator-red); }
 
-/* Colores del texto (igual que el punto) */
 .status-text {
   font-size: 0.8rem;
   font-weight: 600;
@@ -391,7 +389,7 @@ i[role="button"]:hover {
 .text-red   { color: var(--sf-indicator-red); }
 
 
-/* =========================================================
+/* =============================================
    BOTÓN HABILITAR
    ========================================================= */
 
@@ -499,7 +497,6 @@ tr.resaltado td {
   .modal-dialog {
     margin: 0 !important;
     max-width: 100% !important;
-    /* Esto quita la animación de centrado de Bootstrap que desplaza el texto */
     transform: none !important; 
   }
 
@@ -509,12 +506,10 @@ tr.resaltado td {
     background: white !important;
   }
 
-  /* 5. Ocultar los botones de Cerrar e Imprimir */
   .modal-footer, .btn-close {
     display: none !important;
   }
   
-  /* 6. Evitar que el fondo negro del modal se imprima */
   .modal-backdrop {
     display: none !important;
   }

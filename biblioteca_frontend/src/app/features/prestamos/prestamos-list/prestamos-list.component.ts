@@ -57,7 +57,7 @@ export class PrestamosListComponent implements OnInit {
     this.loading = true;
     this.prestamosService.listar(
       this.filtro || undefined,
-      undefined, // codp: la lista general no filtra por código de préstamo
+      undefined, 
       this.fini || undefined,
       this.ffin || undefined,
       this.estado !== null ? this.estado : undefined,

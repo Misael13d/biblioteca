@@ -21,12 +21,10 @@ export class PersonalAccesoComponent implements OnInit {
   password: string = '';
   repetirPassword: string = '';
 
-  // Nombre completo de la persona (solo lectura)
   nombreCompleto: string = '';
 
   errorMessage: string = '';
 
-  // true = B-4.5 (asignar), false = B-4.6 (modificar password)
   get esAsignar(): boolean {
     return !this.personal.tieneAcceso;
   }
@@ -34,7 +32,6 @@ export class PersonalAccesoComponent implements OnInit {
     ngOnInit(): void {
     this.nombreCompleto = `${this.personal.nombre} ${this.personal.ap || ''} ${this.personal.am || ''}`.trim();
 
-    //cargar el login y bloquearlo
     if (this.personal.tieneAcceso) {
         this.login = this.personal.login || '';
     }

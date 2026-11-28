@@ -1,22 +1,20 @@
 :host {
-  // Paleta del sistema web de la biblioteca
-  --fondo-pagina: #cbd3dd;        // fondo general de la web
+  --fondo-pagina: #cbd3dd;       
   --superficie: #ffffff;
-  --borde: #b3c0d1;               // bordes suaves (hover de la web)
-  --borde-suave: #cbd3dd;         // divisores internos
+  --borde: #b3c0d1;              
+  --borde-suave: #cbd3dd;        
   --borde-activo: rgba(30, 42, 56, 0.55);
-  --texto: #1e2a38;               // azul oscuro de la web
-  --texto-suave: #475569;         // texto secundario de la web
+  --texto: #1e2a38;             
+  --texto-suave: #475569;        
   --chip-fondo: #cbd3dd;
-  --fondo-sutil: #f8f9fa;         // cabecera clara de la web
+  --fondo-sutil: #f8f9fa;       
 
-  // Color de la aplicación (azul oscuro del sistema web)
   --color-app: #1e2a38;
   --color-app-fuerte: #16202b;
   --color-app-hover: #2c3b4c;
   --color-app-suave: rgba(30, 42, 56, 0.1);
 
-  --error: #c51b1b;               // rojo de la web
+  --error: #c51b1b;            
   --fondo-error: #fdecea;
   --borde-error: #e08585;
 }
@@ -24,7 +22,7 @@
 @media (prefers-color-scheme: dark) {
   :host {
     --fondo-pagina: #12161c;
-    --superficie: #1e2a38;        // el azul oscuro de la web como tarjeta
+    --superficie: #1e2a38;        
     --borde: #2c3b4c;
     --borde-suave: #263341;
     --borde-activo: rgba(154, 174, 197, 0.5);
@@ -137,7 +135,6 @@ ion-content {
   gap: 14px;
 }
 
-// ---------- tarjeta del usuario ----------
 .tarjeta-usuario {
   display: flex;
   align-items: center;
@@ -230,7 +227,7 @@ ion-content {
   }
 }
 
-// ---------- estados (cargando / error / vacío) ----------
+// ---------- estados------
 .estado {
   display: flex;
   flex-direction: column;

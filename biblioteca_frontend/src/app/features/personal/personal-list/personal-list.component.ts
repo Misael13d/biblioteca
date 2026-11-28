@@ -122,7 +122,7 @@ export class PersonalListComponent implements OnInit {
   }
 
   // Propiedades adicionales para el paginador
-  paginas: number[] = [];   // numeros de página a mostrar
+  paginas: number[] = [];  
   totalPaginas: number = 0;
 
   // Actualizar lista
@@ -427,7 +427,6 @@ export class PersonalListComponent implements OnInit {
     this.limpiarResaltadoDespuesDe(5000);
   }
 
-  // Limpiar el resaltado después de  ms
   private limpiarResaltadoDespuesDe(ms: number) {
     const codperActual = this.codperResaltado;
     setTimeout(() => {

@@ -37,15 +37,14 @@ public class PrestamoService {
         }).collect(Collectors.toList());
     }
 
-    // NUEVO (sección 8.2): préstamos del usuario autenticado, para el módulo móvil
+
     public List<MprestamoResponseDTO> listarPorLogin(String loginUsuario, boolean soloActivos) {
         UsuariosE usuario = usuariosRepo.findByLogin(loginUsuario)
                 .orElseThrow(() -> new RuntimeException("Usuario logueado no encontrado."));
 
-        // login -> usuarios.codper -> datos.ci (MPRESTAMO guarda la CI, no el login)
+
         DatosE datos = datosRepo.findByPersona_Codper(usuario.getPersona().getCodper()).orElse(null);
 
-        // Un usuario sin ficha de estudiante (por ejemplo, un bibliotecario sin DATOS) no tiene préstamos.
         if (datos == null) return List.of();
 
         List<MprestamoResponseDTO> prestamos = prestamoRepo.findByDatos_CiOrderByCodpDesc(datos.getCi())
@@ -53,8 +52,6 @@ public class PrestamoService {
 
         if (!soloActivos) return prestamos;
 
-        // "Activo" = préstamo no anulado (estado 1) y con al menos un ejemplar no devuelto (detalle estado 1).
-        // OJO: la devolución no cambia MPRESTAMO.ESTADO, solo DPRESTAMO.ESTADO (ver DevolucionService).
         return prestamos.stream()
                 .filter(p -> p.getEstado() != null && p.getEstado() == 1)
                 .filter(p -> p.getDetalles() != null && p.getDetalles().stream()
@@ -105,7 +102,7 @@ public class PrestamoService {
 
         dprestamoRepo.findByPrestamo_Codp(codp).forEach(detalle -> {
             EjemplaresE ejemplar = detalle.getEjemplar();
-            ejemplar.setDisponible(1); // Vuelve a estar libre
+            ejemplar.setDisponible(1);
             ejemplaresRepo.save(ejemplar);
             detalle.setEstado(0);
             dprestamoRepo.save(detalle);

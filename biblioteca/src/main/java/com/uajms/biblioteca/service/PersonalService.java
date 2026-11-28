@@ -189,13 +189,12 @@ public class PersonalService {
     }
 
     public List<PersonalResponseDTO> listarEstudiantes() {
-        // Trae solo personas de tipo p
+
         return personasRepo.findByTipoperAndEstado("P", 1, PageRequest.of(0, 1000)).stream()
                 .map(this::construirDTO)
                 .collect(Collectors.toList());
     }
 
-    // Préstamos: público (P) y administrativo (A) con cédula registrada
     public List<PersonalResponseDTO> listarPrestatarios() {
         return personasRepo.findPrestatariosActivos().stream()
                 .map(this::construirDTO)

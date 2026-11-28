@@ -23,8 +23,7 @@ export class AnulacionDevolucionComponent implements OnInit {
   fini: string = '';
   ffin: string = '';
   filtro: string = '';
-  estado: number | null = 1; // 1 = activas, 0 = bajas, null = todas
-
+  estado: number | null = 1; 
   // paginación
   page = 0;
   size = 10;
@@ -86,7 +85,6 @@ export class AnulacionDevolucionComponent implements OnInit {
     this.cargarDevoluciones();
   }
 
-  // El input type="date" entrega yyyy-MM-dd; el backend espera dd/MM/yyyy
   private formatearFecha(fecha: string): string | undefined {
     if (!fecha) return undefined;
     if (fecha.includes('/')) return fecha;

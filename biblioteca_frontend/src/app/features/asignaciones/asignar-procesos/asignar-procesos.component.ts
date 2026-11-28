@@ -32,7 +32,6 @@ export class AsignarProcesosComponent implements OnInit {
   filtroProceso: string = '';
   pageProcesos: number = 0;
 
-  // filtro por estado de asignacion (Todos / SI / NO)
   filtroAsignacion: FiltroAsignacion = 'todos';
 
   loading: boolean = false;
@@ -57,7 +56,6 @@ export class AsignarProcesosComponent implements OnInit {
 
   seleccionarMenu(codm: number) {
     this.menuSeleccionado = codm;
-    // al cambiar de menu, la lista derecha vuelve a la primera pagina
     this.pageProcesos = 0;
     this.cargarProcesos();
   }
@@ -79,7 +77,6 @@ export class AsignarProcesosComponent implements OnInit {
     });
   }
 
-  // guardar el cambio inmediato en la base de datos
   cambiarEstado(proceso: ProcesoAsignacionDTO) {
     if (!this.menuSeleccionado) return;
 
@@ -88,7 +85,6 @@ export class AsignarProcesosComponent implements OnInit {
     this.asignacionesService.toggleProcesoMenu(this.menuSeleccionado, proceso.codp, proceso.asignado).subscribe({
       next: () => {
         this.permisosService.notificarCambio();
-        // si el filtro es "SI" o "NO", la fila sale de la lista: evitar pagina vacia
         this.ajustarPaginaProcesos();
       },
       error: () => {
@@ -99,7 +95,6 @@ export class AsignarProcesosComponent implements OnInit {
     });
   }
 
-  // metodo vacio para el (keyup.enter) del HTML
   aplicarFiltro() { }
 
   // ================= FILTROS =================
@@ -126,7 +121,7 @@ export class AsignarProcesosComponent implements OnInit {
     return this.listaMenus.filter(m => (m.nombre || '').toLowerCase().includes(texto));
   }
 
-  // filtro por nombre del proceso + estado de asignacion
+  // filtro por nombre del proceso yestado de asignacion
   get procesosFiltrados(): ProcesoAsignacionDTO[] {
     const texto = this.filtroProceso.trim().toLowerCase();
 
@@ -142,7 +137,7 @@ export class AsignarProcesosComponent implements OnInit {
     });
   }
 
-  // ================= PAGINACION (10 por lista, logica de personal) =================
+  // ================= PAGINACION ============
 
   // ----- menus -----
   get totalPaginasMenus(): number {
@@ -226,7 +221,6 @@ export class AsignarProcesosComponent implements OnInit {
     }
   }
 
-  // contador de referencia para el usuario (sobre la lista completa, no la pagina)
   get totalAsignados(): number {
     return this.listaProcesos.filter(p => p.asignado).length;
   }

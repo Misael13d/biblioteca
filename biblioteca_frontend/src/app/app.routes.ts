@@ -28,7 +28,6 @@ export const routes: Routes = [
     component: MainLayoutComponent,
     children: [
       { path: '', component: WelcomeComponent },
-      // La búsqueda queda disponible en /busqueda hasta definir su ubicación definitiva
       { path: 'busqueda', component: BusquedaComponent },
       { path: 'personal', component: PersonalListComponent, canActivate: [authGuard] },
       { path: 'areas', component: AreasListComponent, canActivate: [authGuard] },
@@ -46,7 +45,6 @@ export const routes: Routes = [
       { path: 'devoluciones', component: DevolucionListComponent, canActivate: [authGuard] },
       { path: 'anular-devoluciones', component: AnulacionDevolucionComponent, canActivate: [authGuard] }
 
-      // falta: /misPrestamos (PROCESOS 8) y /clientes (PROCESOS 7)
     ]
   },
   {

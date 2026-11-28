@@ -21,12 +21,11 @@ export class DevolucionListComponent implements OnInit {
 
   loading: boolean = false;
 
-  // filtros exactos del pdf
   fini: string = '';
   ffin: string = '';
   filtro: string = '';
   nroPrestamo: number | null = null;
-  estadoFiltro: number = 1; // 1 = prestados, 0 = devueltos
+  estadoFiltro: number = 1;
 
   // modal
   mostrarConfirmModal = false;
@@ -47,7 +46,6 @@ export class DevolucionListComponent implements OnInit {
 
   cargarPrestamos() {
     this.loading = true;
-    // se asume que el backend ahora acepta el parametro nroPrestamo
     this.prestamosService.listar(
       this.filtro || undefined,
       this.nroPrestamo || undefined,
@@ -68,7 +66,6 @@ export class DevolucionListComponent implements OnInit {
   seleccionarPrestamo(p: PrestamoDTO) {
     this.prestamoSeleccionado = p;
     this.librosSeleccionados = {};
-    // marcar por defecto los que aun estan prestados
     p.detalles.forEach(det => {
       if (det.estado === 1) this.librosSeleccionados[det.codinv] = true;
     });
@@ -129,7 +126,6 @@ export class DevolucionListComponent implements OnInit {
     });
   }
 
-  // solo mostramos en el detalle los que aun no han sido devueltos
   get librosParaDevolver() {
     return this.prestamoSeleccionado?.detalles || [];
   }
